@@ -1,0 +1,7 @@
+import {requireAdminUser} from '../../../lib/admin-auth';
+import {isOwner} from '../../../lib/admin';
+export const dynamic='force-dynamic';
+export default async function GoogleCheck(){
+ const user=await requireAdminUser('/admin/google-check');if(!isOwner(user))return <p>Access denied</p>;
+ return <main style={{maxWidth:760,margin:'auto',padding:24,fontFamily:'Arial',lineHeight:1.6}}><a href="/admin/google-tracking">← Google purchase evidence</a><h1>Google connection check</h1><p>This sends one event named tekoto_tracking_check, not a purchase. No payment, revenue or queue place is created. Look for this event in the Tekoto property’s Realtime report.</p><form method="post" action="/api/admin/google-tracking"><input type="hidden" name="action" value="probe"/><button>Send a no-payment connection check</button></form><h2>Original purchase report evidence</h2><p>Queue #14: the GA4 Transactions report for 17 November shows transaction 290bbccd-8da0-4fd2-a0ab-cc37cdd9976f once, for £99. Recording this evidence prevents a replay; it does not send a Google event or change payment or consent records.</p><form method="post" action="/api/admin/google-tracking"><input type="hidden" name="queue" value="14"/><input type="hidden" name="report" value="confirmed"/><button name="action" value="report-verified">Record the independently verified original receipt — no event sent</button></form></main>;
+}

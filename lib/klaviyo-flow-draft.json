@@ -1,0 +1,274 @@
+{
+  "data": {
+    "type": "flow",
+    "attributes": {
+      "name": "Tekoto · Brochure nurture · PAUSED REVIEW",
+      "definition": {
+        "triggers": [
+          {
+            "type": "metric",
+            "id": null
+          }
+        ],
+        "profile_filter": {
+          "condition_groups": [
+            {
+              "conditions": [
+                {
+                  "type": "profile-property",
+                  "property": "properties['tekoto_nurture_paused']",
+                  "filter": {
+                    "type": "boolean",
+                    "operator": "equals",
+                    "value": false
+                  }
+                }
+              ]
+            },
+            {
+              "conditions": [
+                {
+                  "type": "profile-property",
+                  "property": "properties['tekoto_marketing_permission']",
+                  "filter": {
+                    "type": "string",
+                    "operator": "equals",
+                    "value": "confirmed"
+                  }
+                }
+              ]
+            },
+            {
+              "conditions": [
+                {
+                  "type": "profile-property",
+                  "property": "properties['tekoto_reserved']",
+                  "filter": {
+                    "type": "boolean",
+                    "operator": "equals",
+                    "value": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "actions": [
+          {
+            "temporary_id": "delay-0",
+            "type": "time-delay",
+            "links": {
+              "next": "email-0"
+            },
+            "data": {
+              "value": 1,
+              "unit": "days",
+              "timezone": "Europe/London"
+            }
+          },
+          {
+            "temporary_id": "email-0",
+            "type": "send-email",
+            "links": {
+              "next": "delay-1"
+            },
+            "data": {
+              "status": "draft",
+              "message": {
+                "name": "Van fit",
+                "template_id": "REVIEW_TEMPLATE_02-fit",
+                "from_email": "info@tekoto.com",
+                "from_label": "Tekoto",
+                "reply_to_email": "info@tekoto.com",
+                "subject_line": "Start with your van: check the fit",
+                "preview_text": "Enter your registration number and see which checks your setup needs.",
+                "smart_sending_enabled": true,
+                "transactional": false,
+                "additional_filters": {
+                  "condition_groups": [
+                    {
+                      "conditions": [
+                        {
+                          "type": "profile-property",
+                          "property": "properties['tekoto_fit_checked']",
+                          "filter": {
+                            "type": "boolean",
+                            "operator": "equals",
+                            "value": false
+                          }
+                        },
+                        {
+                          "type": "profile-property",
+                          "property": "properties['tekoto_fit_checked']",
+                          "filter": {
+                            "type": "existence",
+                            "operator": "not-set"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "temporary_id": "delay-1",
+            "type": "time-delay",
+            "links": {
+              "next": "email-1"
+            },
+            "data": {
+              "value": 2,
+              "unit": "days",
+              "timezone": "Europe/London"
+            }
+          },
+          {
+            "temporary_id": "email-1",
+            "type": "send-email",
+            "links": {
+              "next": "delay-2"
+            },
+            "data": {
+              "status": "draft",
+              "message": {
+                "name": "Book a call",
+                "template_id": "REVIEW_TEMPLATE_03-call",
+                "from_email": "info@tekoto.com",
+                "from_label": "Tekoto",
+                "reply_to_email": "info@tekoto.com",
+                "subject_line": "Make the most of your free 15-minute Tekoto call",
+                "preview_text": "Bring your van details and your questions. We’ll help you understand your next step.",
+                "smart_sending_enabled": true,
+                "transactional": false
+              }
+            }
+          },
+          {
+            "temporary_id": "delay-2",
+            "type": "time-delay",
+            "links": {
+              "next": "email-2"
+            },
+            "data": {
+              "value": 2,
+              "unit": "days",
+              "timezone": "Europe/London"
+            }
+          },
+          {
+            "temporary_id": "email-2",
+            "type": "send-email",
+            "links": {
+              "next": "delay-3"
+            },
+            "data": {
+              "status": "draft",
+              "message": {
+                "name": "Included features",
+                "template_id": "REVIEW_TEMPLATE_04-included",
+                "from_email": "info@tekoto.com",
+                "from_label": "Tekoto",
+                "reply_to_email": "info@tekoto.com",
+                "subject_line": "What your Tekoto system includes",
+                "preview_text": "Living, sleeping, kitchen and washing space, with the standard equipment explained.",
+                "smart_sending_enabled": true,
+                "transactional": false
+              }
+            }
+          },
+          {
+            "temporary_id": "delay-3",
+            "type": "time-delay",
+            "links": {
+              "next": "email-3"
+            },
+            "data": {
+              "value": 3,
+              "unit": "days",
+              "timezone": "Europe/London"
+            }
+          },
+          {
+            "temporary_id": "email-3",
+            "type": "send-email",
+            "links": {
+              "next": "delay-4"
+            },
+            "data": {
+              "status": "draft",
+              "message": {
+                "name": "Price and payment plan",
+                "template_id": "REVIEW_TEMPLATE_05-price",
+                "from_email": "info@tekoto.com",
+                "from_label": "Tekoto",
+                "reply_to_email": "info@tekoto.com",
+                "subject_line": "Save £2,000 with Tekoto’s Black Friday offer",
+                "preview_text": "Reserve for £99 by 31 December, then start your instalments within seven days.",
+                "smart_sending_enabled": true,
+                "transactional": false,
+                "additional_filters": {
+                  "condition_groups": [
+                    {
+                      "conditions": [
+                        {
+                          "type": "profile-property",
+                          "property": "properties['tekoto_black_friday_deadline']",
+                          "filter": {
+                            "type": "date",
+                            "operator": "in-the-next",
+                            "unit": "day",
+                            "quantity": 400
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "temporary_id": "delay-4",
+            "type": "time-delay",
+            "links": {
+              "next": "email-4"
+            },
+            "data": {
+              "value": 4,
+              "unit": "days",
+              "timezone": "Europe/London"
+            }
+          },
+          {
+            "temporary_id": "email-4",
+            "type": "send-email",
+            "links": {
+              "next": null
+            },
+            "data": {
+              "status": "draft",
+              "message": {
+                "name": "What would help?",
+                "template_id": "REVIEW_TEMPLATE_06-question",
+                "from_email": "info@tekoto.com",
+                "from_label": "Tekoto",
+                "reply_to_email": "info@tekoto.com",
+                "subject_line": "What do you still need to know about Tekoto?",
+                "preview_text": "Send us the question that matters most to your decision.",
+                "smart_sending_enabled": true,
+                "transactional": false
+              }
+            }
+          }
+        ],
+        "entry_action_id": "delay-0",
+        "reentry_criteria": {
+          "duration": 1,
+          "unit": "alltime"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Your two-module system",
+  "modules": [
+    {
+      "id": "living",
+      "title": "Living & sleeping",
+      "image": "/storefront/assets/catalogue-03c8d9d0143b421f856772b958f3c54e.jpg",
+      "alt": "Tekoto sofa, dining table and storage",
+      "features": [
+        "Upholstered two-seat sofa and folding dining table",
+        "Fold-out double bed with foam mattress",
+        "Storage cabinets and shelves",
+        "White cabinet finish"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "title": "Kitchen & shower",
+      "image": "/storefront/assets/tekoto-shower.jpg",
+      "alt": "Tekoto folding shower tray beside the sink and storage",
+      "features": [
+        "40 L portable fridge",
+        "Stainless-steel sink with electric tap",
+        "30 L fresh-water tank",
+        "40 L grey-water tank with drain valve and discharge hose",
+        "Fold-away indoor shower with hose and shower head",
+        "Separate shower water supply: two 11 L containers",
+        "Portable toilet"
+      ]
+    }
+  ],
+  "shared": [
+    "Two removable, expandable modules with steel frames",
+    "Side and rear polycarbonate bifold doors",
+    "Divider between sleeping area and kitchen",
+    "Vinyl flooring and LED strip lighting",
+    "External loading rails, tools and standard securing hardware",
+    "Dry-powder fire extinguisher and carbon monoxide alarm",
+    "Standard electrical connections"
+  ],
+  "dimensions": [
+    "Combined folded size: 2,800 × 1,300 × 1,730 mm (L × W × H)",
+    "Height on loading rails: 1,750 mm",
+    "Expanded width: 1,780 mm",
+    "Operating heights: 1,860 / 1,910 / 1,960 mm",
+    "Approx. 580 kg installed; approx. 700 kg with external loading equipment"
+  ]
+}

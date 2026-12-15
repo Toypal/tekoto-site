@@ -1,0 +1,7 @@
+'use client';
+import {useState,type FormEvent} from 'react';
+export default function TallyImport(){
+ const [busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if(busy)return;const data=new FormData(e.currentTarget);setBusy(true);setMessage('Importing Tally leads…');try{const response=await fetch('/api/admin/tally-leads',{method:'POST',credentials:'same-origin',body:data}),result=await response.json() as {message?:string;added?:number;alreadyPresent?:number};if(!response.ok)throw Error(result.message||'Import failed.');window.location.assign(`/admin/catalogue?tallyAdded=${result.added||0}&existing=${result.alreadyPresent||0}`)}catch(e){setMessage(e instanceof Error?e.message:'Import failed. Please try again.');setBusy(false)}}
+ return <details className="admin-meta-import"><summary>Import Tally leads</summary><p>Upload the LZXARz Tally submissions CSV export. Submission IDs prevent repeated imports. Importing saves enquiries without sending emails or changing opt-ins.</p><form onSubmit={submit}><label htmlFor="tally-lead-export">Tally CSV or TSV file</label><input id="tally-lead-export" type="file" name="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" required/><button type="submit" disabled={busy}>{busy?'Importing…':'Save Tally enquiries'}</button><p role="status">{message}</p></form></details>;
+}

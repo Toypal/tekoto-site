@@ -1,0 +1,1 @@
+Payment brand artwork from Font Awesome Free Brands 7.3.1 (@fortawesome/free-brands-svg-icons), icons licensed CC BY 4.0. https://fontawesome.com/license/free. Logos are trademarks of their respective owners. Card processing remains with the existing Tekoto Stripe integration; PayPal uses the existing PayPal integration. No new payment method has been enabled.

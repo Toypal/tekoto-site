@@ -1,0 +1,3 @@
+import {brochureFormOrigin as requestIsSameOrigin} from '../../../../../lib/brochure';
+import {revokeAdminSession,clearAdminSessionCookie,clearAdminChallengeCookie} from '../../../../../lib/admin-auth';
+export async function POST(request:Request){if(!requestIsSameOrigin(request))return new Response('Invalid request origin',{status:403});await revokeAdminSession(request);const response=new Response(null,{status:303,headers:{Location:new URL('/admin/login',request.url).toString(),'Cache-Control':'private, no-store','Set-Cookie':clearAdminSessionCookie()}});response.headers.append('Set-Cookie',clearAdminChallengeCookie());return response}

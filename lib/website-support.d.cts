@@ -1,0 +1,1 @@
+export function request(input:Record<string,unknown>): {id:string;reference:string;name:string;email:string;phone:string;time:string;message:string;van:string;createdAt:string;ownerEmail:{subject:string;body:string}};

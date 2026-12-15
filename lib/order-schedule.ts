@@ -1,0 +1,12 @@
+export function validDay(value:string){return /^\d{4}-\d{2}-\d{2}$/.test(value)&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;}
+export function londonDay(value:string|Date=new Date()){return new Date(value).toLocaleDateString('en-CA',{timeZone:'Europe/London'});}
+export function londonDeadline(day:string){const noon=new Date(day+'T12:00:00Z');const offset=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',timeZoneName:'shortOffset'}).formatToParts(noon).find(p=>p.type==='timeZoneName')?.value==='GMT+1'?1:0;return Date.parse(day+'T23:59:59Z')-offset*3600000;}
+export function shiftDays(day:string,days:number){if(!validDay(day))throw Error('Invalid calendar date');const date=new Date(day+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+days);return date.toISOString().slice(0,10);}
+export function workingDays(day:string,count:number,holidays:string[]){let result=day,left=Math.abs(count);const direction=count<0?-1:1;while(left){result=shiftDays(result,direction);const weekday=new Date(result+'T12:00:00Z').getUTCDay();if(weekday!==0&&weekday!==6&&!holidays.includes(result))left--;}return result;}
+export function instalments(total:number,stock=false){if(stock){if(total!==999500)throw Error('Invalid ready-stock price');return {first:total-9900,second:0,final:0};}if(!Number.isSafeInteger(total)||total<22000)throw Error('Invalid product total');const first=Math.round(total*.45),second=Math.round(total*.45);return {first:first-9900,second,final:total-first-second};}
+export async function ukHolidays(){const r=await fetch('https://www.gov.uk/bank-holidays.json',{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('UK bank-holiday calendar unavailable; schedule not issued');const data=await r.json() as Record<string,{events:{date:string}[]}>;const dates=data['england-and-wales']?.events?.map(e=>e.date);if(!dates?.length)throw Error('UK bank-holiday calendar unavailable');return dates;}
+export function supplierSchedule(firstCustomerPaid:string,supplierDepositPaid:string,holidays:string[],rolling=false){
+  const supplierDepositDeadline=workingDays(firstCustomerPaid,3,holidays);
+  const supplierBalanceDue=shiftDays(supplierDepositPaid,45);
+  return {supplierDepositDeadline,supplierBalanceDue,secondCustomerDue:workingDays(supplierBalanceDue,-3,holidays),estimatedUkArrival:rolling?shiftDays(supplierBalanceDue,45):shiftDays(workingDays(supplierBalanceDue,-3,holidays),60),calendar:'England and Wales bank holidays'};
+}

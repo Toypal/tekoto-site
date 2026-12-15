@@ -1,0 +1,1193 @@
+{
+  "version": "2026-11-29-van-fit-1",
+  "families": [
+    "Mercedes-Benz Sprinter",
+    "Ford Transit (full-size)",
+    "Volkswagen Crafter",
+    "Citroën Relay",
+    "Fiat Ducato",
+    "Peugeot Boxer",
+    "Ford Transit Custom",
+    "Vauxhall Movano",
+    "Renault Master",
+    "Renault Trafic",
+    "Vauxhall Vivaro",
+    "Volkswagen Transporter",
+    "Iveco Daily",
+    "MAN TGE",
+    "Peugeot Expert"
+  ],
+  "additionalFamilies": [
+    "Nissan Interstar",
+    "Nissan Interstar-e"
+  ],
+  "profiles": [
+    {
+      "id": "sprinter-7",
+      "family": "Mercedes-Benz Sprinter",
+      "firstYear": 2006,
+      "lastYear": 2018,
+      "body": "Diesel · W906 • medium, long or extra-long • High / Super-high • ordinary single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "The 1,350 mm arch gap clears the base. Maximum interior width is exactly 1,780 mm. Measure the width where the cabinets sit.",
+      "check": "Measure across the finished walls where the cabinet opens. You need 1,780 mm and the published maximum is exactly 1,780 mm.",
+      "sources": [
+        "https://xr793.com/wp-content/uploads/2022/12/2011-Mercedes-Benz-Sprinter-Panel-Van-UK.pdf",
+        "https://manuals.plus/m/4779b7b60f02f61381beba1517d63220f456afeaa4c4fc69a64624ecee69ec9a"
+      ]
+    },
+    {
+      "id": "sprinter-8",
+      "family": "Mercedes-Benz Sprinter",
+      "firstYear": 2006,
+      "lastYear": 2018,
+      "body": "Diesel · W906 • 4.6 t super-single or 5 t twin rear wheels",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "Mercedes gives separate arch geometry for these axles. The 1,350 mm ordinary-single figure does not establish their clearance.",
+      "check": "",
+      "sources": [
+        "https://xr793.com/wp-content/uploads/2022/12/2011-Mercedes-Benz-Sprinter-Panel-Van-UK.pdf"
+      ]
+    },
+    {
+      "id": "sprinter-9",
+      "family": "Mercedes-Benz Sprinter",
+      "firstYear": 2018,
+      "lastYear": 2026,
+      "body": "Diesel · Third generation • L2/L3/L4 H2 • 3.5–4 t rear drive • ordinary singles",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "1,350 mm between arches and a 1,846 mm rear opening. Only 7 mm remains at the maximum 1,787 mm cabin width.",
+      "check": "Measure across the finished walls where the cabinet opens. You need 1,780 mm. The published maximum leaves 7 mm before lining.",
+      "sources": [
+        "https://nd-mediagallery2-public-production.s3.amazonaws.com/4f8185b62b5a0bcfaad4bfb4f3a5e49e/sprinter_van_price_list_january_2025_1.pdf",
+        "https://www.discountvansales.co.uk/wp-content/uploads/2024/12/sprinter-panel-van.pdf"
+      ]
+    },
+    {
+      "id": "sprinter-10",
+      "family": "Mercedes-Benz Sprinter",
+      "firstYear": 2024,
+      "lastYear": 2026,
+      "body": "Diesel · Third generation • L2/L3/L4 H2 • 5 t rear drive • twin wheels",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The documented 978 mm arch gap is 322 mm below the base width.",
+      "check": "",
+      "sources": [
+        "https://nd-mediagallery2-public-production.s3.amazonaws.com/4f8185b62b5a0bcfaad4bfb4f3a5e49e/sprinter_van_price_list_january_2025_1.pdf",
+        "https://www.discountvansales.co.uk/wp-content/uploads/2024/12/sprinter-panel-van.pdf"
+      ]
+    },
+    {
+      "id": "sprinter-11",
+      "family": "Mercedes-Benz Sprinter",
+      "firstYear": 2018,
+      "lastYear": 2026,
+      "body": "Diesel · Other raised-roof body, including front drive or an unlisted super-high or 5 t variant",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "Identify the exact body, axle and load floor. The rear-drive single-wheel figures only cover the versions listed above.",
+      "check": "",
+      "sources": [
+        "https://www.mercedes-benz.co.uk/vans/models/sprinter/panel-van/overview.html",
+        "https://nd-mediagallery2-public-production.s3.amazonaws.com/4f8185b62b5a0bcfaad4bfb4f3a5e49e/sprinter_van_price_list_january_2025_1.pdf"
+      ]
+    },
+    {
+      "id": "sprinter-12",
+      "family": "Mercedes-Benz Sprinter",
+      "firstYear": 2020,
+      "lastYear": 2024,
+      "body": "Electric · eSprinter • first-generation L2 high roof • front drive",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "The electric model record lacks the clear rear opening. Check the door and cabinet-level width.",
+      "check": "",
+      "sources": [
+        "https://device.report/m/b0e938397a07d15db444fbd044827830c6d944b3b5468d009e78f3df6d681529"
+      ]
+    },
+    {
+      "id": "sprinter-13",
+      "family": "Mercedes-Benz Sprinter",
+      "firstYear": 2024,
+      "lastYear": 2026,
+      "body": "Electric · eSprinter • L2/L3 high roof • rear drive",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "Rear opening needs confirmation. The listed 3.5 t versions also have insufficient published payload for the module. Check the heavier versions separately.",
+      "check": "",
+      "sources": [
+        "https://manuals.plus/m/ff1616fbb61a28159677dba0005e815c14ba0e081bcf1e861e16b3ffc9381e70"
+      ]
+    },
+    {
+      "id": "transit-14",
+      "family": "Ford Transit (full-size)",
+      "firstYear": 2006,
+      "lastYear": 2014,
+      "body": "Diesel · Mk7 • medium / long High, or extended High • single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Too narrow open",
+      "result": "excluded",
+      "detail": "The high doors clear the closed box. Maximum cabin width is 1,762 mm, 18 mm below full expansion.",
+      "check": "",
+      "sources": [
+        "https://xr793.com/wp-content/uploads/2022/09/2012-Ford-Transit-UK.pdf"
+      ]
+    },
+    {
+      "id": "transit-15",
+      "family": "Ford Transit (full-size)",
+      "firstYear": 2006,
+      "lastYear": 2014,
+      "body": "Diesel · Mk7 • extended High • twin rear wheels",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The 1,140 mm wheel-arch gap blocks the 1,300 mm base.",
+      "check": "",
+      "sources": [
+        "https://xr793.com/wp-content/uploads/2022/09/2012-Ford-Transit-UK.pdf"
+      ]
+    },
+    {
+      "id": "transit-16",
+      "family": "Ford Transit (full-size)",
+      "firstYear": 2006,
+      "lastYear": 2014,
+      "body": "Diesel · Mk7 • medium roof • medium / long wheelbase",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "Rear opening is 1,666 mm with front drive or 1,566 mm with rear drive.",
+      "check": "",
+      "sources": [
+        "https://xr793.com/wp-content/uploads/2022/09/2012-Ford-Transit-UK.pdf"
+      ]
+    },
+    {
+      "id": "transit-17",
+      "family": "Ford Transit (full-size)",
+      "firstYear": 2014,
+      "lastYear": 2026,
+      "body": "Diesel · Mk8 • L2/L3 H2 • front-wheel drive • single rear wheels",
+      "closed": "Check box height",
+      "operation": "Check clearance",
+      "result": "checkDoor",
+      "detail": "1,748 mm rear opening. Clears the website height by 18 mm, or falls 2 mm short of the manual height. Maximum cabin width is 1,784 mm.",
+      "check": "The drawing height of 1,730 mm leaves 18 mm at the published 1,748 mm rear door. The supplier manual gives 1,750 mm. Measure your clear door height. You also need 1,780 mm across the finished walls where the cabinet opens.",
+      "sources": [
+        "https://globalvans.co.uk/avm/images/vans/FOTH/Ford%20Transit%20Brochure%202025.pdf",
+        "https://www.discountvansales.co.uk/wp-content/uploads/2024/08/Ford-Transit-Brochure.pdf"
+      ]
+    },
+    {
+      "id": "transit-18",
+      "family": "Ford Transit (full-size)",
+      "firstYear": 2014,
+      "lastYear": 2026,
+      "body": "Diesel · Mk8 • L2/L3 H2 • rear or all-wheel drive",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "1,648 mm rear door is 82 mm below the drawing. Interior height of 1,786 mm also falls short of the 1,860 mm operating setting.",
+      "check": "",
+      "sources": [
+        "https://globalvans.co.uk/avm/images/vans/FOTH/Ford%20Transit%20Brochure%202025.pdf",
+        "https://www.discountvansales.co.uk/wp-content/uploads/2024/08/Ford-Transit-Brochure.pdf"
+      ]
+    },
+    {
+      "id": "transit-19",
+      "family": "Ford Transit (full-size)",
+      "firstYear": 2014,
+      "lastYear": 2026,
+      "body": "Diesel · Mk8 • L2/L3 H3 or L4H3 rear drive • single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "The documented H3 doors clear both product heights. Maximum cabin width is 1,784 mm, only 4 mm above full expansion.",
+      "check": "Measure across the finished walls where the cabinet opens. You need 1,780 mm. The published maximum leaves 4 mm before lining.",
+      "sources": [
+        "https://globalvans.co.uk/avm/images/vans/FOTH/Ford%20Transit%20Brochure%202025.pdf",
+        "https://www.discountvansales.co.uk/wp-content/uploads/2024/08/Ford-Transit-Brochure.pdf"
+      ]
+    },
+    {
+      "id": "transit-20",
+      "family": "Ford Transit (full-size)",
+      "firstYear": 2014,
+      "lastYear": 2026,
+      "body": "Diesel · Mk8 • L4H3 • twin rear wheels",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "1,154 mm between the arches, 146 mm short.",
+      "check": "",
+      "sources": [
+        "https://globalvans.co.uk/avm/images/vans/FOTH/Ford%20Transit%20Brochure%202025.pdf"
+      ]
+    },
+    {
+      "id": "transit-21",
+      "family": "Ford Transit (full-size)",
+      "firstYear": 2022,
+      "lastYear": 2026,
+      "body": "Electric · E-Transit • L2/L3 H2 • rear drive",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The electric H2 rear opening is 1,648 mm.",
+      "check": "",
+      "sources": [
+        "https://www.ford.co.uk/content/dam/guxeu/uk/documents/feature-pdfs/FT-E_Transit.pdf"
+      ]
+    },
+    {
+      "id": "transit-22",
+      "family": "Ford Transit (full-size)",
+      "firstYear": 2022,
+      "lastYear": 2026,
+      "body": "Electric · E-Transit • listed L2/L3/L4 H3 • single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "Rear opening clears the box. Check usable width where the cabinet slides out. Maximum width is 1,784 mm.",
+      "check": "Measure across the finished walls where the cabinet opens. You need 1,780 mm. The published maximum leaves 4 mm before lining.",
+      "sources": [
+        "https://www.ford.co.uk/content/dam/guxeu/uk/documents/feature-pdfs/FT-E_Transit.pdf"
+      ]
+    },
+    {
+      "id": "crafter-23",
+      "family": "Volkswagen Crafter",
+      "firstYear": 2006,
+      "lastYear": 2017,
+      "body": "Diesel · Crafter I • medium / long / Maxi • High or Super-high • singles",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "1,350 mm at the arches. Maximum interior width equals the 1,780 mm expanded box.",
+      "check": "Measure across the finished walls where the cabinet opens. You need 1,780 mm and the published maximum is exactly 1,780 mm.",
+      "sources": [
+        "https://xr793.com/wp-content/uploads/2022/12/2014-VW-Crafter-UK.pdf"
+      ]
+    },
+    {
+      "id": "crafter-24",
+      "family": "Volkswagen Crafter",
+      "firstYear": 2006,
+      "lastYear": 2017,
+      "body": "Diesel · Crafter I • High or Super-high • twin rear wheels",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The listed twin-wheel body has 978 mm between the arches.",
+      "check": "",
+      "sources": [
+        "https://xr793.com/wp-content/uploads/2022/12/2014-VW-Crafter-UK.pdf"
+      ]
+    },
+    {
+      "id": "crafter-25",
+      "family": "Volkswagen Crafter",
+      "firstYear": 2017,
+      "lastYear": 2026,
+      "body": "Diesel · Crafter II • CR30/35 front drive • singles • medium High, long/Maxi High or Super-high",
+      "closed": "Fits on paper",
+      "operation": "Pass on paper",
+      "result": "fits",
+      "detail": "1,380 mm between arches, 1,840 mm rear height and 1,832 mm maximum cabin width. Applies to the specified factory body.",
+      "check": "",
+      "sources": [
+        "https://www.volkswagen-vans.co.uk/idhub/content/dam/onehub_nfz/importers/gb/downloads/brochures/crafter/crafter_panel_van-brochure.pdf",
+        "https://vandimensions.com/media/pages/database/volkswagen/crafter-2017/e590bbfac3-1788466525/my_18_crafter_brochure.pdf"
+      ]
+    },
+    {
+      "id": "crafter-26",
+      "family": "Volkswagen Crafter",
+      "firstYear": 2017,
+      "lastYear": 2026,
+      "body": "Diesel · Crafter II • rear drive / 4MOTION • ordinary singles • High or Super-high",
+      "closed": "Unconfirmed",
+      "operation": "Check clearance",
+      "result": "review",
+      "detail": "Check the actual rear opening on the raised floor. UK dimensions vary with drive and equipment. On the High body the nominal interior height is only 1,861 mm.",
+      "check": "",
+      "sources": [
+        "https://www.volkswagen-vans.co.uk/idhub/content/dam/onehub_nfz/importers/gb/downloads/brochures/crafter/crafter_panel_van-brochure.pdf",
+        "https://www.volkswagen-vans.co.uk/en/new-vehicles/crafter-panel-van.html/__layer/layers/showrooms/crafter_panel_van/crafter-panel-dimensions-and-tech-specs/master.layer"
+      ]
+    },
+    {
+      "id": "crafter-27",
+      "family": "Volkswagen Crafter",
+      "firstYear": 2017,
+      "lastYear": 2026,
+      "body": "Diesel · Crafter II • CR50 twin rear wheels • High or Super-high",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "1,030 mm between arches, 270 mm short of the closed box.",
+      "check": "",
+      "sources": [
+        "https://www.volkswagen-vans.co.uk/idhub/content/dam/onehub_nfz/importers/gb/downloads/brochures/crafter/crafter_panel_van-brochure.pdf"
+      ]
+    },
+    {
+      "id": "crafter-28",
+      "family": "Volkswagen Crafter",
+      "firstYear": 2018,
+      "lastYear": 2024,
+      "body": "Electric · e-Crafter • medium High",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "Obtain electric-specific rear aperture and arch measurements for the exact van.",
+      "check": "",
+      "sources": [
+        "https://www.volkswagen-vans.co.uk/idhub/content/dam/onehub_nfz/importers/gb/downloads/brochures/crafter/crafter_panel_van-brochure.pdf",
+        "https://www.man.eu/ntg_media/media/en/content_medien/doc/bw_master/van_1/man-tge-etge.pdf"
+      ]
+    },
+    {
+      "id": "relay-29",
+      "family": "Citroën Relay",
+      "firstYear": 2006,
+      "lastYear": 2007,
+      "body": "Diesel · X250 • listed raised-roof diesel bodies",
+      "closed": "Conditional fit",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "The later body is documented. We still need the rear opening and interior measurements for this earlier version.",
+      "check": "",
+      "sources": [
+        "https://manualzz.com/doc/67739718/citroen-relay-01-02-2008---31-08-2008-owner-s-manual",
+        "https://www.media.stellantis.com/uk-en/fiat-professional/press/psa-peugeot-citro-n-and-fiat-unveil-their-new-compact-vans"
+      ]
+    },
+    {
+      "id": "relay-30",
+      "family": "Citroën Relay",
+      "firstYear": 2008,
+      "lastYear": 2026,
+      "body": "Diesel · L2H2, L3H2, L3H3, L4H2 or L4H3 • front drive • single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Pass on paper",
+      "result": "fits",
+      "detail": "Maximum cabin width is 1,870 mm and the arch gap is 1,422 mm. H2 rear opening is 1,790 mm, H3 is 2,030 mm.",
+      "check": "",
+      "sources": [
+        "https://manualzz.com/doc/67739718/citroen-relay-01-02-2008---31-08-2008-owner-s-manual",
+        "https://www.citroenvansales.com/wp-content/uploads/2024/10/e-relay-and-relay-price-specifications-March-26.pdf"
+      ]
+    },
+    {
+      "id": "relay-31",
+      "family": "Citroën Relay",
+      "firstYear": 2020,
+      "lastYear": 2026,
+      "body": "Electric · ë-Relay • listed L3/L4 H2 or H3 bodies",
+      "closed": "Fits on paper",
+      "operation": "Unconfirmed",
+      "result": "paper",
+      "detail": "The published dimensions clear both stages. Confirm exact electric body, build year and available payload.",
+      "check": "Check the electric body matches the selected size and the remaining payload covers the modules, occupants, water and luggage.",
+      "sources": [
+        "https://www.citroen.co.uk/content/dam/citroen/uk/b2c/tools/brochure/pdf/price-lists/07-24/e-relay-and-relay-price-specifications_4.pdf",
+        "https://www.citroen.co.uk/content/dam/citroen/uk/b2c/tools/brochure/pdf/van-range/e-relay-and-relay-price-specifications.pdf"
+      ]
+    },
+    {
+      "id": "ducato-32",
+      "family": "Fiat Ducato",
+      "firstYear": 2006,
+      "lastYear": 2026,
+      "body": "Diesel · L2H2, L3H2, L4H2 or L4H3 • front drive • single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Pass on paper",
+      "result": "fits",
+      "detail": "Maximum cabin width is 1,870 mm and the arch gap is 1,422 mm. H2 rear opening is 1,790 mm, H3 is 2,030 mm.",
+      "check": "",
+      "sources": [
+        "https://www.media.stellantis.com/uploads/uk/UK/2006/FIAT_PROF/SPECIFICATIONS/061011_f_ducato_dimensions.pdf",
+        "https://www.fiat.co.uk/content/dam/fiat2023/professional/uk/tools/pricelist/ducato-and-e-ducato-van.pdf"
+      ]
+    },
+    {
+      "id": "ducato-33",
+      "family": "Fiat Ducato",
+      "firstYear": 2006,
+      "lastYear": 2013,
+      "body": "Diesel · L3H3 • early body",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "We need the rear opening and interior measurements for this early L3H3 body.",
+      "check": "",
+      "sources": [
+        "https://www.media.stellantis.com/uploads/uk/UK/2006/FIAT_PROF/SPECIFICATIONS/061011_f_ducato_dimensions.pdf",
+        "https://www.media.stellantis.com/uploads/em/2014/schede_tecniche/DucatoMerciConv_CT_ENG.pdf"
+      ]
+    },
+    {
+      "id": "ducato-34",
+      "family": "Fiat Ducato",
+      "firstYear": 2014,
+      "lastYear": 2026,
+      "body": "Diesel · L3H3 • front drive • single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Pass on paper",
+      "result": "fits",
+      "detail": "Maximum cabin width is 1,870 mm and the arch gap is 1,422 mm. H2 rear opening is 1,790 mm, H3 is 2,030 mm.",
+      "check": "",
+      "sources": [
+        "https://www.media.stellantis.com/uploads/em/2014/schede_tecniche/DucatoMerciConv_CT_ENG.pdf",
+        "https://www.fiat.co.uk/content/dam/fiat2023/professional/uk/tools/pricelist/ducato-and-e-ducato-van.pdf"
+      ]
+    },
+    {
+      "id": "ducato-35",
+      "family": "Fiat Ducato",
+      "firstYear": 2021,
+      "lastYear": 2026,
+      "body": "Electric · E-Ducato • listed L3/L4 H2 or H3 bodies",
+      "closed": "Fits on paper",
+      "operation": "Unconfirmed",
+      "result": "paper",
+      "detail": "Dimensions pass on paper. Confirm the electric body, build year and available payload.",
+      "check": "Check the electric body matches the selected size and the remaining payload covers the modules, occupants, water and luggage.",
+      "sources": [
+        "https://www.fiat.co.uk/content/dam/fiat2023/professional/uk/tools/pricelist/ducato-and-e-ducato-van.pdf"
+      ]
+    },
+    {
+      "id": "boxer-36",
+      "family": "Peugeot Boxer",
+      "firstYear": 2006,
+      "lastYear": 2009,
+      "body": "Diesel · X250 • listed raised-roof diesel bodies",
+      "closed": "Conditional fit",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "We need the rear opening and interior measurements for this earlier body.",
+      "check": "",
+      "sources": [
+        "https://www.media.stellantis.com/uk-en/fiat-professional/press/psa-peugeot-citro-n-and-fiat-unveil-their-new-compact-vans",
+        "https://www.carmanualsonline.info/peugeot-boxer-2010-owner-s-manual/16"
+      ]
+    },
+    {
+      "id": "boxer-37",
+      "family": "Peugeot Boxer",
+      "firstYear": 2010,
+      "lastYear": 2026,
+      "body": "Diesel · L2H2, L3H2, L3H3, L4H2 or L4H3 • front drive • single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Pass on paper",
+      "result": "fits",
+      "detail": "Maximum cabin width is 1,870 mm and the arch gap is 1,422 mm. H2 rear opening is 1,790 mm, H3 is 2,030 mm.",
+      "check": "",
+      "sources": [
+        "https://www.carmanualsonline.info/peugeot-boxer-2010-owner-s-manual/16",
+        "https://www.discountvansales.co.uk/wp-content/uploads/2024/11/Boxer-brochure-2026-March.pdf"
+      ]
+    },
+    {
+      "id": "boxer-38",
+      "family": "Peugeot Boxer",
+      "firstYear": 2021,
+      "lastYear": 2026,
+      "body": "Electric · E-Boxer • listed L3/L4 H2 or H3 bodies",
+      "closed": "Fits on paper",
+      "operation": "Unconfirmed",
+      "result": "paper",
+      "detail": "Dimensions pass on paper. Confirm the electric body, age and available payload.",
+      "check": "Check the electric body matches the selected size and the remaining payload covers the modules, occupants, water and luggage.",
+      "sources": [
+        "https://www.media.stellantis.com/uk-en/peugeot/press/peugeot-launches-e-boxer-van-in-the-uk-1632601901",
+        "https://www.media.stellantis.com/uploads/uk/attachment/5192/peugeot_boxer_specification_guide_20240129-65f019bd2ad0a.pdf"
+      ]
+    },
+    {
+      "id": "boxer-39",
+      "family": "Peugeot Boxer",
+      "firstYear": 2021,
+      "lastYear": 2023,
+      "body": "Electric · E-Boxer • launch L2H2 candidate",
+      "closed": "Conditional fit",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "We need the clear door opening and interior dimensions for this electric L2H2.",
+      "check": "",
+      "sources": [
+        "https://www.media.stellantis.com/uk-en/peugeot/press/peugeot-launches-e-boxer-van-in-the-uk-1632601901",
+        "https://www.peugeot.co.uk/content/dam/peugeot/uk/b2b/buy/price---spec/pdfs/boxer.pdf"
+      ]
+    },
+    {
+      "id": "custom-40",
+      "family": "Ford Transit Custom",
+      "firstYear": 2012,
+      "lastYear": 2023,
+      "body": "First generation • L1/L2 • H2, also H1",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The H2 rear opening is 1,706 mm, 24 mm too low even at the website height. H1 is lower.",
+      "check": "",
+      "sources": [
+        "https://www.ford.co.uk/content/dam/guxeu/uk/documents/feature-pdfs/FT-Transit_Custom_new.pdf"
+      ]
+    },
+    {
+      "id": "custom-41",
+      "family": "Ford Transit Custom",
+      "firstYear": 2023,
+      "lastYear": 2026,
+      "body": "New generation • L1H1 / L2H1",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "Ford UK gives a rear opening of about 1,315 mm. Both lengths fail.",
+      "check": "",
+      "sources": [
+        "https://www.ford.co.uk/content/dam/guxeu/uk/documents/price-list/commercial-vehicles/PL-New_Transit_Custom.pdf",
+        "https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/commercial-vehicles/BRO-transit_custom_new.pdf"
+      ]
+    },
+    {
+      "id": "custom-42",
+      "family": "Ford Transit Custom",
+      "firstYear": 2023,
+      "lastYear": 2026,
+      "body": "New generation • high roof, if specified",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "We need the clear opening and interior dimensions for the high-roof version.",
+      "check": "",
+      "sources": [
+        "https://www.ford.co.uk/content/dam/guxeu/uk/documents/price-list/commercial-vehicles/PL-New_Transit_Custom.pdf"
+      ]
+    },
+    {
+      "id": "movano-43",
+      "family": "Vauxhall Movano",
+      "firstYear": 2010,
+      "lastYear": 2021,
+      "body": "Diesel · Movano B • L2/L3 H2 or H3 • front drive • singles",
+      "closed": "Fits on paper",
+      "operation": "Too narrow open",
+      "result": "excluded",
+      "detail": "1,820 mm rear opening. Maximum load width is 1,765 mm, 15 mm short when fully expanded.",
+      "check": "",
+      "sources": [
+        "https://www.vauxhall.co.uk/content/dam/vauxhall/Home/e-brochures/range/commerical/20my/brochures/12th_June_2020.pdf",
+        "https://www.vauxhall.co.uk/content/dam/vauxhall/Home/e-brochures/range/commerical/20my/brochures/1st_April_2020.pdf"
+      ]
+    },
+    {
+      "id": "movano-44",
+      "family": "Vauxhall Movano",
+      "firstYear": 2010,
+      "lastYear": 2021,
+      "body": "Diesel · Movano B • L3/L4 H2 or H3 • rear drive",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The 1,724 mm rear opening is 6 mm too low at the website height. The interior is also only 1,765 mm wide.",
+      "check": "",
+      "sources": [
+        "https://www.vauxhall.co.uk/content/dam/vauxhall/Home/e-brochures/range/commerical/20my/brochures/1st_April_2020.pdf",
+        "https://www.vauxhall.co.uk/content/dam/vauxhall/Home/e-brochures/range/commerical/20my/brochures/24th_July_2019.pdf"
+      ]
+    },
+    {
+      "id": "movano-45",
+      "family": "Vauxhall Movano",
+      "firstYear": 2021,
+      "lastYear": 2026,
+      "body": "Diesel · Movano C • L2H2, L3H2, L3H3, L4H2 or L4H3 • front drive • single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Pass on paper",
+      "result": "fits",
+      "detail": "Maximum cabin width is 1,870 mm and the arch gap is 1,422 mm. H2 rear opening is 1,790 mm, H3 is 2,030 mm. Check which body a 2021 van has.",
+      "check": "",
+      "sources": [
+        "https://www.media.stellantis.com/uk-en/vauxhall/press/orders-open-for-vauxhall-s-all-new-movano-e-and-movano",
+        "https://www.media.stellantis.com/uploads/uk/model-pricelist/new_movano_psg16thdecmy25_library-67a5e7ff3a1d5.pdf"
+      ]
+    },
+    {
+      "id": "movano-46",
+      "family": "Vauxhall Movano",
+      "firstYear": 2021,
+      "lastYear": 2026,
+      "body": "Electric · Movano Electric • listed L3/L4 H2 or H3 bodies",
+      "closed": "Fits on paper",
+      "operation": "Unconfirmed",
+      "result": "paper",
+      "detail": "Published sizes clear the box. Confirm electric body, build year and available payload.",
+      "check": "Check the electric body matches the selected size and the remaining payload covers the modules, occupants, water and luggage.",
+      "sources": [
+        "https://www.media.stellantis.com/uploads/uk/model-pricelist/new_movano_psg16thdecmy25_library-67a5e7ff3a1d5.pdf",
+        "https://www.vauxhall.co.uk/content/dam/vauxhall/Home/PDFs/Vans/new-movano/price-guides/Movano_PSG_19_February_2026-March_Update_Library.pdf"
+      ]
+    },
+    {
+      "id": "master-47",
+      "family": "Renault Master",
+      "firstYear": 2010,
+      "lastYear": 2024,
+      "body": "Diesel · Master III / X62 • L2/L3 H2 or H3 • front drive • singles",
+      "closed": "Fits on paper",
+      "operation": "Too narrow open",
+      "result": "excluded",
+      "detail": "1,820 mm rear opening and 1,380 mm arch gap. Maximum width is 1,765 mm, 15 mm short at full expansion.",
+      "check": "",
+      "sources": [
+        "https://www.rhcv.co.uk/wp-content/uploads/2021/04/Product-Brochure-Master.pdf",
+        "https://www.diacfa.com/wp-content/uploads/RENAULT_MASTER_ENG.pdf"
+      ]
+    },
+    {
+      "id": "master-48",
+      "family": "Renault Master",
+      "firstYear": 2010,
+      "lastYear": 2024,
+      "body": "Diesel · Master III / X62 • L3/L4 H2 or H3 • rear drive",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The 1,724 mm rear door is 6 mm too low at the website height. Published twin-wheel examples also have only 1,080 mm at the arches.",
+      "check": "",
+      "sources": [
+        "https://www.rhcv.co.uk/wp-content/uploads/2021/04/Product-Brochure-Master.pdf",
+        "https://www.diacfa.com/wp-content/uploads/RENAULT_MASTER_ENG.pdf"
+      ]
+    },
+    {
+      "id": "master-49",
+      "family": "Renault Master",
+      "firstYear": 2024,
+      "lastYear": 2026,
+      "body": "Diesel · Master IV / XDD • L2H2, L3H2 or L3H3 • front drive",
+      "closed": "Conditional fit",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "Published comparison gives 1,755 mm rear height and 1,789 mm maximum width. Confirm UK body and usable width. The door clears the manual height by just 5 mm.",
+      "check": "Check for more than 1,750 mm of clear rear-door height and at least 1,780 mm of finished width where the cabinet opens.",
+      "sources": [
+        "https://cdn.group.renault.com/ren/gb/transversal-assets/brochures/van-ebrochures/MASTER-eBrochure.pdf.asset.pdf/8f28821a79.pdf",
+        "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/neuer-master/neuer-Master-kastenwagen-e-tech-preisliste.pdf"
+      ]
+    },
+    {
+      "id": "master-50",
+      "family": "Renault Master",
+      "firstYear": 2018,
+      "lastYear": 2024,
+      "body": "Electric · Master Z.E. / E-Tech • older X62 electric body",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "The related shell is 1,765 mm wide. Obtain the electric body’s rear aperture, arch gap and operating width.",
+      "check": "",
+      "sources": [
+        "https://www.diacfa.com/wp-content/uploads/RENAULT_MASTER_ENG.pdf",
+        "https://business.renault.co.uk/master-range/master-panel-electric/configurator.html"
+      ]
+    },
+    {
+      "id": "master-51",
+      "family": "Renault Master",
+      "firstYear": 2024,
+      "lastYear": 2026,
+      "body": "Electric · Master E-Tech • new XDD electric • L2H2/L3H2/L3H3",
+      "closed": "Conditional fit",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "Comparison dimensions suggest 1,755 mm at the door and 1,789 mm maximum width. Confirm the exact UK electric van.",
+      "check": "Check the electric body matches the selected size. Measure more than 1,750 mm at the rear door and at least 1,780 mm where the cabinet opens.",
+      "sources": [
+        "https://business.renault.co.uk/master-range/master-panel-electric/configurator.html",
+        "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/neuer-master/neuer-Master-kastenwagen-e-tech-preisliste.pdf"
+      ]
+    },
+    {
+      "id": "trafic-52",
+      "family": "Renault Trafic",
+      "firstYear": 2010,
+      "lastYear": 2014,
+      "body": "Trafic II • earlier UK factory panel van",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "We need the dimensions for this earlier Trafic. The later body has different specifications.",
+      "check": "",
+      "sources": []
+    },
+    {
+      "id": "trafic-53",
+      "family": "Renault Trafic",
+      "firstYear": 2014,
+      "lastYear": 2026,
+      "body": "Trafic III • listed L1/L2 low and high roofs",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "1,268 mm between wheel arches. A taller roof still leaves the base 32 mm too wide.",
+      "check": "",
+      "sources": [
+        "https://globalvans.co.uk/avm/images/vans/RE009462/Renault-traficvan-brochure-may-16.pdf",
+        "https://www.renault-trucks.co.uk/sites/default/files/2024-05/Technicals-informations_TRAFIC_RED_EDITION_2024_EN.pdf"
+      ]
+    },
+    {
+      "id": "vivaro-54",
+      "family": "Vauxhall Vivaro",
+      "firstYear": 2010,
+      "lastYear": 2014,
+      "body": "Vivaro A • factory panel van, including high roof",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The UK owner’s manual lists 1,268 mm between arches.",
+      "check": "",
+      "sources": [
+        "https://www.manuals.co.uk/vauxhall/vivaro-2012/manual?p=158"
+      ]
+    },
+    {
+      "id": "vivaro-55",
+      "family": "Vauxhall Vivaro",
+      "firstYear": 2014,
+      "lastYear": 2019,
+      "body": "Vivaro B • L1/L2 H1 or H2",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The 1,268 mm arch gap is 32 mm too narrow.",
+      "check": "",
+      "sources": [
+        "https://www.vauxhall.co.uk/content/dam/vauxhall/Home/PDFs/historical-brochures/discounted-models/vivaro/Vivaro_4_October_2016.pdf"
+      ]
+    },
+    {
+      "id": "vivaro-56",
+      "family": "Vauxhall Vivaro",
+      "firstYear": 2019,
+      "lastYear": 2026,
+      "body": "Vivaro C • listed factory panel vans",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The maximum load height is 1,397 mm and the arch gap is 1,258 mm.",
+      "check": "",
+      "sources": [
+        "https://www.vauxhall.co.uk/content/dam/vauxhall/Home/e-brochures/range/commerical/20my/brochures/24th_July_2019.pdf"
+      ]
+    },
+    {
+      "id": "transporter-57",
+      "family": "Volkswagen Transporter",
+      "firstYear": 2010,
+      "lastYear": 2015,
+      "body": "Transporter T5 facelift • factory panel van",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "VW’s bodybuilder guide gives a minimum cargo width of 1,244 mm between the arches.",
+      "check": "",
+      "sources": [
+        "https://www.yumpu.com/de/document/view/18985419/aufbaurichtlinie-t5-der-neue-transporter-umbauportal/35"
+      ]
+    },
+    {
+      "id": "transporter-58",
+      "family": "Volkswagen Transporter",
+      "firstYear": 2015,
+      "lastYear": 2019,
+      "body": "Transporter T6 • factory panel van",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The arch gap is 1,244 mm, 56 mm too narrow.",
+      "check": "",
+      "sources": [
+        "https://fr.scribd.com/document/968879687/22695-TransporterT6brochure26719"
+      ]
+    },
+    {
+      "id": "transporter-59",
+      "family": "Volkswagen Transporter",
+      "firstYear": 2019,
+      "lastYear": 2024,
+      "body": "Transporter T6.1 • including long High roof",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "1,244 mm between the arches. Even the high-roof rear opening is only 1,694 mm.",
+      "check": "",
+      "sources": [
+        "https://puregreenvans.co.uk/wp-content/uploads/2022/12/Volkswagen_Transporter_6.1_Brochure_2022.pdf"
+      ]
+    },
+    {
+      "id": "transporter-60",
+      "family": "Volkswagen Transporter",
+      "firstYear": 2025,
+      "lastYear": 2026,
+      "body": "New Transporter • short / long • normal roof",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "UK dimensions give a 1,316 mm rear opening.",
+      "check": "",
+      "sources": [
+        "https://www.volkswagen-vans.co.uk/idhub/content/dam/onehub_nfz/importers/gb/downloads/brochures/transporter-panel-van/transporter-brochure.pdf"
+      ]
+    },
+    {
+      "id": "transporter-61",
+      "family": "Volkswagen Transporter",
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "body": "New Transporter • high roof",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "Outside the target size class. VW lists the high roof separately. Its clear opening and usable dimensions need confirmation.",
+      "check": "",
+      "sources": [
+        "https://www.volkswagen-vans.co.uk/en/new-vehicles/transporter-panel-van.html",
+        "https://www.volkswagen-vans.co.uk/idhub/content/dam/onehub_nfz/importers/gb/downloads/brochures/transporter-panel-van/transporter-brochure.pdf"
+      ]
+    },
+    {
+      "id": "daily-62",
+      "family": "Iveco Daily",
+      "firstYear": 2010,
+      "lastYear": 2014,
+      "body": "Diesel · Earlier Daily • H2/H3 • 3,300 or 3,950 mm wheelbase • ordinary singles",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "Listed arch gap is 1,320 mm. The 1,800 mm maximum cabin width gives only 20 mm at full expansion.",
+      "check": "Measure at least 1,780 mm of finished width where the cabinet opens. Lining can use up the published 20 mm of spare width.",
+      "sources": [
+        "https://globalvans.co.uk/avm/images/vans/IVDX/Iveco%20Daily%20Brochure.pdf"
+      ]
+    },
+    {
+      "id": "daily-63",
+      "family": "Iveco Daily",
+      "firstYear": 2010,
+      "lastYear": 2014,
+      "body": "Diesel · Earlier Daily • listed H2/H3 • twin rear wheels",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "Listed 1,030 mm arch gap is 270 mm too narrow.",
+      "check": "",
+      "sources": [
+        "https://globalvans.co.uk/avm/images/vans/IVDX/Iveco%20Daily%20Brochure.pdf"
+      ]
+    },
+    {
+      "id": "daily-64",
+      "family": "Iveco Daily",
+      "firstYear": 2014,
+      "lastYear": 2026,
+      "body": "Diesel · Daily • other H2/H3 single-wheel bodies • 3,520 or 4,100 mm wheelbase (excluding 35S18HA8 V)",
+      "closed": "Conditional fit",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "The UK guide gives the door and a maximum width of 1,800 mm. A European axle table gives 1,320 mm at the arches. Confirm the UK axle and local width.",
+      "check": "Check for more than 1,300 mm between your wheel arches and at least 1,780 mm at cabinet level. Daily rear axles and linings vary.",
+      "sources": [
+        "https://www.iveco.com/uk/-/media/IVECOdotcom/docs/brochure/my2024/IVECO-Daily-MY24.pdf?rev=-1",
+        "https://www.iveco.com/-/media/IVECOdotcom/SP_Content/img/Dailyvan_IT.pdf"
+      ]
+    },
+    {
+      "id": "daily-65",
+      "family": "Iveco Daily",
+      "firstYear": 2014,
+      "lastYear": 2026,
+      "body": "Diesel · Daily • other H2/H3 twin-wheel bodies (excluding 50C18 V)",
+      "closed": "Check axle",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "A 1,030 mm twin-wheel gap fails. The UK body table omits arch width. Use the exact axle figure or a measurement.",
+      "check": "",
+      "sources": [
+        "https://www.iveco.com/uk/-/media/IVECOdotcom/docs/brochure/my2024/IVECO-Daily-MY24.pdf?rev=-1",
+        "https://www.iveco.com/-/media/IVECOdotcom/SP_Content/img/Dailyvan_IT.pdf"
+      ]
+    },
+    {
+      "id": "daily-66",
+      "family": "Iveco Daily",
+      "firstYear": 2018,
+      "lastYear": 2018,
+      "body": "Diesel · 35S18HA8 V • ordinary singles • listed H2/H3",
+      "closed": "Fits on paper",
+      "operation": "Too narrow open",
+      "result": "excluded",
+      "detail": "The factory sheet gives 1,317 mm between arches and 1,740 mm interior width. Applies to this specification. Verify the UK vehicle matches.",
+      "check": "",
+      "sources": [
+        "https://pt.scribd.com/document/446534213/ST-ENG-B30V-1310-35S18HA8-V-en"
+      ]
+    },
+    {
+      "id": "daily-67",
+      "family": "Iveco Daily",
+      "firstYear": 2016,
+      "lastYear": 2016,
+      "body": "Diesel · 50C18 V • twin rear wheels • listed H2/H3",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "The specific factory sheet gives 1,032 mm between the arches.",
+      "check": "",
+      "sources": [
+        "https://www.scribd.com/document/551101531/1120-ZZ006-ZZ154-4x2-FURGONE-50C18-V-EN"
+      ]
+    },
+    {
+      "id": "daily-68",
+      "family": "Iveco Daily",
+      "firstYear": 2023,
+      "lastYear": 2026,
+      "body": "Electric · eDaily • H2/H3",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "The exact UK electric rear opening and arch gap are missing.",
+      "check": "",
+      "sources": [
+        "https://www.iveco.com/ukivecodotcom-preview/eDaily/eDaily-Van"
+      ]
+    },
+    {
+      "id": "tge-69",
+      "family": "MAN TGE",
+      "firstYear": 2017,
+      "lastYear": 2026,
+      "body": "Diesel · TGE • High or Super-high • front drive • ordinary singles",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "1,380 mm arch gap and 1,840 mm rear door. MAN lists 1,771 mm at the axle/side door. Check whether the cabinet overlaps that point.",
+      "check": "Measure where the cabinet will open. You need 1,780 mm. MAN lists only 1,771 mm at the rear axle and sliding door.",
+      "sources": [
+        "https://www.man.eu/ntg_media/media/content_medien/doc/bw_uk_1/van_5/MAN-TGE-NEXT-LEVEL-pricelist-tech-data-uk.pdf",
+        "https://www.man.eu/content/dam/man/countries/doc/bw-master/van/datenblaetter/tge/man-tge-technical-data-uk.pdf/_jcr_content/renditions/original./man-tge-technical-data-uk.pdf"
+      ]
+    },
+    {
+      "id": "tge-70",
+      "family": "MAN TGE",
+      "firstYear": 2017,
+      "lastYear": 2026,
+      "body": "Diesel · TGE • High or Super-high • rear or all-wheel drive • ordinary singles",
+      "closed": "Check box height",
+      "operation": "Check clearance",
+      "result": "checkDoor",
+      "detail": "1,740 mm rear door. Clears 1,730 by 10 mm but falls 10 mm short at 1,750. Check the local 1,771 mm cabinet clearance.",
+      "check": "The drawing height of 1,730 mm leaves 10 mm at the published 1,740 mm rear door. The supplier manual gives 1,750 mm. Measure your clear door height. You also need 1,780 mm across the finished walls where the cabinet opens.",
+      "sources": [
+        "https://www.man.eu/ntg_media/media/content_medien/doc/bw_uk_1/van_5/MAN-TGE-NEXT-LEVEL-pricelist-tech-data-uk.pdf",
+        "https://www.man.eu/content/dam/man/countries/doc/bw-master/van/datenblaetter/tge/man-tge-technical-data-uk.pdf/_jcr_content/renditions/original./man-tge-technical-data-uk.pdf"
+      ]
+    },
+    {
+      "id": "tge-71",
+      "family": "MAN TGE",
+      "firstYear": 2017,
+      "lastYear": 2024,
+      "body": "Diesel · TGE • High or Super-high • super-single tyres",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "Listed arch gap is 1,287 mm, 13 mm too narrow.",
+      "check": "",
+      "sources": [
+        "https://www.man.eu/content/dam/man/countries/doc/bw-master/van/datenblaetter/tge/man-tge-technical-data-uk.pdf/_jcr_content/renditions/original./man-tge-technical-data-uk.pdf"
+      ]
+    },
+    {
+      "id": "tge-72",
+      "family": "MAN TGE",
+      "firstYear": 2025,
+      "lastYear": 2026,
+      "body": "Diesel · TGE • High or Super-high • super-single tyres",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "Listed arch gap is 1,280 mm, 20 mm too narrow.",
+      "check": "",
+      "sources": [
+        "https://www.man.eu/ntg_media/media/content_medien/doc/bw_uk_1/van_5/MAN-TGE-NEXT-LEVEL-pricelist-tech-data-uk.pdf"
+      ]
+    },
+    {
+      "id": "tge-73",
+      "family": "MAN TGE",
+      "firstYear": 2017,
+      "lastYear": 2026,
+      "body": "Diesel · TGE • High or Super-high • twin rear wheels",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "1,030 mm arch gap is 270 mm too narrow.",
+      "check": "",
+      "sources": [
+        "https://www.man.eu/ntg_media/media/content_medien/doc/bw_uk_1/van_5/MAN-TGE-NEXT-LEVEL-pricelist-tech-data-uk.pdf",
+        "https://www.man.eu/content/dam/man/countries/doc/bw-master/van/datenblaetter/tge/man-tge-technical-data-uk.pdf/_jcr_content/renditions/original./man-tge-technical-data-uk.pdf"
+      ]
+    },
+    {
+      "id": "tge-74",
+      "family": "MAN TGE",
+      "firstYear": 2018,
+      "lastYear": 2024,
+      "body": "Electric · eTGE • High roof",
+      "closed": "Unconfirmed",
+      "operation": "Unconfirmed",
+      "result": "review",
+      "detail": "Exact rear opening, arch clearance and usable interior width are missing.",
+      "check": "",
+      "sources": [
+        "https://www.man.eu/ntg_media/media/en/content_medien/doc/bw_master/van_1/man-tge-etge.pdf"
+      ]
+    },
+    {
+      "id": "expert-75",
+      "family": "Peugeot Expert",
+      "firstYear": 2010,
+      "lastYear": 2016,
+      "body": "Expert II • L1H1, L2H1 and L2H2",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "Even the L2H2 has only 2,584 mm of floor, 1,250 mm at the arches and a 1,630 mm rear opening.",
+      "check": "",
+      "sources": [
+        "https://www.scribd.com/document/718835754/Peugeot-expert-pricing-and-specs-april-2016"
+      ]
+    },
+    {
+      "id": "expert-76",
+      "family": "Peugeot Expert",
+      "firstYear": 2016,
+      "lastYear": 2026,
+      "body": "Expert III • listed standard and long panel vans",
+      "closed": "Does not fit",
+      "operation": "Does not fit",
+      "result": "excluded",
+      "detail": "Maximum load height is 1,397 mm. The 1,258 mm arch gap also blocks the base.",
+      "check": "",
+      "sources": [
+        "https://www.peugeot.co.uk/content/dam/peugeot/uk/b2b/buy/price---spec/pdfs/Expert.pdf"
+      ]
+    },
+    {
+      "id": "v112",
+      "family": "Nissan Interstar",
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "body": "XDD · L2H2 · front drive · single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "The factory figures give a 1,755 mm rear opening and 1,789 mm maximum interior width.",
+      "check": "Check for more than 1,750 mm at your rear door and at least 1,780 mm where the cabinet opens. Check the available payload for this van.",
+      "sources": [
+        "https://www.nissan.co.uk/vehicles/new-vehicles/nissan-interstar/dimensions.html"
+      ]
+    },
+    {
+      "id": "v113",
+      "family": "Nissan Interstar",
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "body": "XDD · L3H2 · front drive · single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "The factory figures give a 1,755 mm rear opening and 1,789 mm maximum interior width.",
+      "check": "Check for more than 1,750 mm at your rear door and at least 1,780 mm where the cabinet opens. Check the available payload for this van.",
+      "sources": [
+        "https://www.nissan.co.uk/vehicles/new-vehicles/nissan-interstar/dimensions.html"
+      ]
+    },
+    {
+      "id": "v114",
+      "family": "Nissan Interstar",
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "body": "XDD · L3H3 · front drive · single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "The factory figures give a 1,755 mm rear opening and 1,789 mm maximum interior width.",
+      "check": "Check for more than 1,750 mm at your rear door and at least 1,780 mm where the cabinet opens. Check the available payload for this van.",
+      "sources": [
+        "https://www.nissan.co.uk/vehicles/new-vehicles/nissan-interstar/dimensions.html"
+      ]
+    },
+    {
+      "id": "v115",
+      "family": "Nissan Interstar-e",
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "body": "XDD · L2H2 · front drive · single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "The factory figures give a 1,755 mm rear opening and 1,789 mm maximum interior width.",
+      "check": "Check for more than 1,750 mm at your rear door and at least 1,780 mm where the cabinet opens. Check the available payload for this van.",
+      "sources": [
+        "https://www.nissan.co.uk/vehicles/new-vehicles/nissan-interstar/dimensions.html"
+      ]
+    },
+    {
+      "id": "v116",
+      "family": "Nissan Interstar-e",
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "body": "XDD · L3H2 · front drive · single rear wheels",
+      "closed": "Fits on paper",
+      "operation": "Check clearance",
+      "result": "paper",
+      "detail": "The factory figures give a 1,755 mm rear opening and 1,789 mm maximum interior width.",
+      "check": "Check for more than 1,750 mm at your rear door and at least 1,780 mm where the cabinet opens. Check the available payload for this van.",
+      "sources": [
+        "https://www.nissan.co.uk/vehicles/new-vehicles/nissan-interstar/dimensions.html"
+      ]
+    }
+  ],
+  "checklist": [
+    "Loading: the drawing shows a closed width of 1,300 mm and height of 1,730 mm. The supplier manual lists 1,750 mm high. Allow clear space above 1,750 mm and on either side of 1,300 mm throughout the door and loading path, including between the wheel arches.",
+    "Floor: allow more than 2,800 mm of clear length for both modules. Check with your bulkhead, flooring and lining in place.",
+    "In use: allow 1,780 mm of clear width where the cabinet opens, and at least 1,860 mm of clear height. The higher settings are 1,910 mm and 1,960 mm.",
+    "Payload: the supplier manual lists 700 kg for the modules. Check your remaining payload and axle limits with occupants, water, luggage and other equipment included."
+  ],
+  "manualClosedHeightMm": 1750
+}

@@ -1,0 +1,54 @@
+{
+  "verified_on": "2026-11-18",
+  "website": "https://tekoto.com",
+  "specified_google_login": "info.talkig@gmail.com",
+  "google_ads": {
+    "account_name": "Heartoid ltd",
+    "conversion_name": "TekoTo — £99 queue payment",
+    "conversion_type_id": "7857329980",
+    "source": "Google Analytics (GA4)",
+    "source_property_name": "TekoTo.com",
+    "event": "purchase",
+    "optimisation": "Secondary",
+    "included_in_account_level_goals": false,
+    "note": "Existing GA4 import is configured. This is not itself a server-side purchase sender. An unattributed test purchase need not count as a Google Ads conversion."
+  },
+  "website_analytics": {
+    "analytics_account_name": "Heartoid Ltd",
+    "analytics_account_id": "412235507",
+    "property_name": "TekoTo.com",
+    "property_id": "559281251",
+    "stream_name": "TekoTo UK website",
+    "stream_id": "16145072265",
+    "measurement_id": "G-35WEBWHDRC",
+    "matches_website_tracking_config": true,
+    "verified_access_login": "sasa13601361@gmail.com",
+    "measurement_protocol_secrets": "Dedicated key Tekoto verified queue purchases created with user approval; stored only in production GA4_API_SECRET (secret), environment revision 12. Never store the value in this record.",
+    "info_talkig_picker": "No Tekoto property listed under either accessible Heartoid Analytics account; ToyPal, Talkig, Universal and Zambeel properties are listed."
+  },
+  "verified_implementation_faults": [
+    "Checkout start retained marketing consent but dropped analytics consent and Google identifiers.",
+    "Google purchase delivery relied only on the browser confirmation page; no server Google key configured.",
+    "One shared local-storage flag treated a queued Google or Meta event as sent to both providers."
+  ],
+  "purchase_under_investigation": {
+    "queue_number": 14,
+    "attempt_id": "290bbccd-8da0-4fd2-a0ab-cc37cdd9976f",
+    "amount": 99,
+    "currency": "GBP",
+    "paid_at": "2026-11-17T17:53:25.471Z",
+    "meta_receipt": "events_received=1",
+    "google_receipt": "Exact original transaction independently verified in GA4 Transactions report for 17 November: one purchase, GBP 99. Processing delay, not evidence of a lost purchase. No recovery submitted.",
+    "original_google_client_id": "Not retained; original visit attribution cannot be reconstructed"
+  },
+  "server_connection_verification": {
+    "purchase_debug_validation_messages": [],
+    "non_purchase_check_event": "tekoto_tracking_check",
+    "verification_id": "bd00fb6f-26f7-427a-9216-d383d05eb8ce",
+    "collection_http": 204,
+    "realtime_receipt": "Exact verification_id independently matched in GA4 Realtime on 18 November",
+    "purchase_recovery_sent": false,
+    "money_moved": false
+  },
+  "repair_status": "Server connection and consent-context repair published in version 123 on 18 November. Google purchase, consent, tracking, order-flow tests, typecheck and build pass. Follow-up records original browser receipt to suppress replay. Original customer terms and payment records unchanged."
+}

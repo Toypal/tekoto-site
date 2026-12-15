@@ -1,0 +1,216 @@
+{
+  "version": "2026-12-04-v1",
+  "currency": "GBP",
+  "pricesIncludeVAT": true,
+  "features": [
+    {
+      "id": "steel-frame",
+      "title": "Two removable, expandable steel-frame modules",
+      "image": "/images/catalogue/steel-frame.jpeg"
+    },
+    {
+      "id": "bifold-doors",
+      "title": "Side and rear polycarbonate bifold doors",
+      "image": "/images/catalogue/bifold-doors.jpeg"
+    },
+    {
+      "id": "divider",
+      "title": "Sleeping / kitchen divider",
+      "image": "/images/catalogue/divider.jpeg"
+    },
+    {
+      "id": "sofa-table",
+      "title": "Upholstered two-seat sofa and folding dining table",
+      "image": "/images/catalogue/sofa-table.jpeg"
+    },
+    {
+      "id": "bed-mattress",
+      "title": "Fold-out double bed and foam mattress",
+      "image": "/images/catalogue/bed-mattress.jpeg"
+    },
+    {
+      "id": "storage",
+      "title": "Storage cabinets and shelves",
+      "image": "/images/catalogue/storage.jpeg"
+    },
+    {
+      "id": "cabinet-finish",
+      "title": "White cabinet finish",
+      "image": "/images/catalogue/cabinet-finish.jpeg"
+    },
+    {
+      "id": "vinyl-floor",
+      "title": "Vinyl flooring",
+      "image": "/images/catalogue/vinyl-floor.png"
+    },
+    {
+      "id": "led-electrical",
+      "title": "LED lighting and standard electrical connections",
+      "image": "/images/catalogue/led-electrical.jpeg"
+    },
+    {
+      "id": "portable-fridge",
+      "title": "40 L portable fridge",
+      "image": "/images/catalogue/portable-fridge.jpeg"
+    },
+    {
+      "id": "sink-tap",
+      "title": "Stainless-steel sink and electric tap",
+      "image": "/images/catalogue/sink-tap.jpg"
+    },
+    {
+      "id": "water-tanks",
+      "title": "30 L fresh / 40 L grey tanks; drain valve and discharge hose",
+      "image": "/images/catalogue/water-tanks.jpeg"
+    },
+    {
+      "id": "shower",
+      "title": "Fold-away shower, hose and head; two 11 L water containers",
+      "image": "/images/catalogue/shower.jpeg"
+    },
+    {
+      "id": "toilet",
+      "title": "Portable toilet",
+      "image": "/images/catalogue/toilet.jpeg"
+    },
+    {
+      "id": "extinguisher",
+      "title": "Dry-powder fire extinguisher",
+      "image": "/images/catalogue/extinguisher.png"
+    },
+    {
+      "id": "co-alarm",
+      "title": "Carbon monoxide alarm",
+      "image": "/images/catalogue/co-alarm.jpeg"
+    },
+    {
+      "id": "loading",
+      "title": "External loading rails, tools and standard securing hardware",
+      "image": "/images/catalogue/loading.png"
+    }
+  ],
+  "extras": [
+    {
+      "id": "solar",
+      "title": "Portable solar panels",
+      "image": "/images/catalogue/solar.jpeg",
+      "description": "For a compatible portable power station.",
+      "options": [
+        {
+          "id": "solar-100",
+          "title": "100 W",
+          "price": 17073
+        },
+        {
+          "id": "solar-200",
+          "title": "200 W",
+          "price": 34145
+        },
+        {
+          "id": "solar-300",
+          "title": "300 W",
+          "price": 51218
+        }
+      ]
+    },
+    {
+      "id": "power-station",
+      "title": "Portable power station",
+      "image": "/images/catalogue/power-station.jpeg",
+      "description": "2,000 W output / 2,016 Wh capacity.",
+      "options": [
+        {
+          "id": "power-station",
+          "title": "2,000 W / 2,016 Wh",
+          "price": 99447
+        }
+      ]
+    },
+    {
+      "id": "battery",
+      "title": "100 Ah lead-acid battery",
+      "image": "/images/catalogue/battery.jpeg",
+      "description": "Battery option; electrical setup agreed separately.",
+      "options": [
+        {
+          "id": "battery",
+          "title": "100 Ah",
+          "price": 21341
+        }
+      ]
+    },
+    {
+      "id": "glass-doors",
+      "title": "Glass door upgrade",
+      "image": "/images/catalogue/glass-doors.jpeg",
+      "description": "Rear and side doors with aluminium frames.",
+      "options": [
+        {
+          "id": "glass-doors",
+          "title": "Glass doors",
+          "price": 48372
+        }
+      ]
+    },
+    {
+      "id": "upright-fridge",
+      "title": "Upright fridge upgrade",
+      "image": "/images/catalogue/upright-fridge.jpeg",
+      "description": "Replaces the standard 40 L portable fridge.",
+      "options": [
+        {
+          "id": "upright-fridge",
+          "title": "Upright fridge",
+          "price": 85363
+        }
+      ]
+    },
+    {
+      "id": "child-bunk",
+      "title": "Fold-away child bunk",
+      "image": "/images/catalogue/child-bunk.jpeg",
+      "description": "120 cm folding bunk.",
+      "options": [
+        {
+          "id": "child-bunk",
+          "title": "120 cm bunk",
+          "price": 61176
+        }
+      ]
+    },
+    {
+      "id": "covers",
+      "title": "Protective module covers",
+      "image": "/images/catalogue/covers.jpeg",
+      "description": "Covers for the modules when stored outside the van.",
+      "options": []
+    },
+    {
+      "id": "hot-water",
+      "title": "Hot-water system",
+      "image": "/images/catalogue/hot-water.jpeg",
+      "description": "Water heater, 45 L tank and water pump.",
+      "options": []
+    },
+    {
+      "id": "wood-finish",
+      "title": "Wood-look interior finish",
+      "image": "/images/catalogue/wood-finish.jpeg",
+      "description": "Alternative decorative interior finish.",
+      "options": []
+    },
+    {
+      "id": "audio",
+      "title": "Audio system",
+      "image": "/images/catalogue/audio.png",
+      "description": "Two internal speakers.",
+      "options": [
+        {
+          "id": "audio",
+          "title": "Two speakers",
+          "price": 42681
+        }
+      ]
+    }
+  ]
+}

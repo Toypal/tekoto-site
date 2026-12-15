@@ -1,0 +1,4 @@
+import { agreementTerms } from '../../lib/product-agreement';
+import '../my-tekoto/portal.css';
+export const metadata={title:'Customer order agreement | Tekoto UK'};
+export default async function OrderAgreement({searchParams}:{searchParams:Promise<{plan?:string}>}){const stock=(await searchParams).plan==='stock';return <main className="portal-page"><article className="portal-record"><a href="/">Tekoto home</a><h1>{stock?'UK ready-stock':'Production batch'} customer order agreement</h1><p>Standard terms for new offers. Your personal offer confirms your exact price and payment schedule. This page is not a payment request and does not change an existing agreement.</p>{agreementTerms(undefined,undefined,undefined,true,stock).split('\n\n').slice(1).map(p=><p key={p}>{p}</p>)}</article></main>;}

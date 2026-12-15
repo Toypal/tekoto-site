@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';
+export default function SigningKey({value}:{value:string}){const[shown,setShown]=useState(false),[copied,setCopied]=useState(false);return <div><label>Cal.com signing key <input type={shown?'text':'password'} readOnly value={value} autoComplete="off"/></label><button type="button" onClick={()=>setShown(!shown)}>{shown?'Hide signing key':'Show signing key'}</button><button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(value);setCopied(true)}catch{setShown(true)}}}>{copied?'Signing key copied':'Copy signing key'}</button></div>}

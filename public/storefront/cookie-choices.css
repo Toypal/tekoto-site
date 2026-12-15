@@ -1,0 +1,10 @@
+/* Scoped to the cookie panel; preserves the confirmed website layout. */
+#tekoto-cookie-banner{position:fixed;z-index:1000;left:24px;right:24px;bottom:24px;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 28px;background:var(--paper,#f6f8f7);color:var(--ink,#11383b);border:1px solid var(--line,#d9e3df);border-radius:14px;box-shadow:0 10px 55px #0b393d40;max-height:calc(100dvh - 40px);overflow:auto}
+#tekoto-cookie-banner strong{display:block;font-family:Manrope,Arial,sans-serif;font-size:1.2rem;margin-bottom:8px;letter-spacing:-.025em}
+#tekoto-cookie-banner p{max-width:710px;margin:0;font-size:.9rem;line-height:1.55}
+#tekoto-cookie-banner a{text-decoration:underline;text-underline-offset:3px}
+#tekoto-cookie-banner .cookie-actions{display:flex;flex-direction:column;gap:10px;min-width:170px;flex-shrink:0}
+#tekoto-cookie-banner .cookie-actions button{min-height:46px;border:1px solid var(--dark,#0b393d);border-radius:7px;padding:11px 17px;font-weight:600;background:var(--paper,#f6f8f7);color:var(--ink,#11383b)}
+#tekoto-cookie-banner .cookie-actions button:first-child{background:var(--green,#dff581);border-color:var(--green,#dff581);color:var(--dark,#0b393d)}
+#tekoto-cookie-banner .cookie-actions button:hover{filter:brightness(.96)}
+@media(max-width:780px){#tekoto-cookie-banner{left:12px;right:12px;bottom:12px;padding:20px;gap:18px;display:block;max-height:calc(100dvh - 24px)}#tekoto-cookie-banner .cookie-actions{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}#tekoto-cookie-banner .cookie-actions button{font-size:.88rem;padding:11px 8px}}

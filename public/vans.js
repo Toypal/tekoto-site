@@ -1,0 +1,27 @@
+/* UK large-panel-van screening list. Body labels follow each model, not Ford's system. */
+window.TekoToVans=[
+  ['Citroën','Relay',false,'L2 · H2|L3 · H2|L3 · H3|L4 · H2|L4 · H3','https://www.citroen.co.uk/content/dam/citroen/uk/b2c/tools/brochure/pdf/van-range/e-relay-and-relay-price-specifications.pdf'],
+  ['Citroën','ë-Relay',true,'L3 · H2|L3 · H3|L4 · H2|L4 · H3','https://www.citroen.co.uk/content/dam/citroen/uk/b2c/tools/brochure/pdf/van-range/e-relay-and-relay-price-specifications.pdf'],
+  ['Fiat','Ducato',false,'L2 (3,120 mm load floor) · H2 (1,932 mm load height)|L3 (3,705 mm load floor) · H2 (1,932 mm load height)|L3 (3,705 mm load floor) · H3 (2,172 mm load height)|L4 Maxi (4,070 mm load floor) · H2 (1,932 mm load height)|L4 Maxi (4,070 mm load floor) · H3 (2,172 mm load height)','https://www.fiat.co.uk/content/dam/fiat2023/professional/uk/tools/pricelist/ducato-and-e-ducato-van.pdf'],
+  ['Fiat','E-Ducato',true,'L3 (3,705 mm load floor) · H2 (1,932 mm load height)|L3 (3,705 mm load floor) · H3 (2,172 mm load height)|L4 (4,070 mm load floor) · H2 (1,932 mm load height)|L4 (4,070 mm load floor) · H3 (2,172 mm load height)','https://www.fiat.co.uk/content/dam/fiat2023/professional/uk/tools/pricelist/ducato-and-e-ducato-van.pdf'],
+  ['Ford','Transit',false,'L2 · H2|L2 · H3|L3 · H2|L3 · H3|L4 · H3','https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/cars/BRO-transit_van_25.5MY.pdf'],
+  ['Ford','E-Transit',true,'L2 · H2|L2 · H3|L3 · H2|L3 · H3|L4 · H3','https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/commercial-vehicles/BRO-E_Transit.pdf'],
+  ['Iveco','Daily',false,'L2 (3,520 mm wheelbase) · H2|L2 (3,520 mm wheelbase) · H3|L3 (3,520L mm wheelbase) · H2|L3 (3,520L mm wheelbase) · H3|L4 (4,100 mm wheelbase) · H2|L4 (4,100 mm wheelbase) · H3','https://www.iveco.com/uk/-/media/IVECOdotcom/docs/brochure/my2024/daily2.pdf?rev=-1'],
+  ['Iveco','eDaily',true,'','https://www.iveco.com/uk/eDaily/eDaily-Van'],
+  ['MAN','TGE',false,'Standard length · high roof|Long length · high roof|Long length · super-high roof|Extra-long length · high roof|Extra-long length · super-high roof','https://www.man.eu/uk/en/van/man-tge/panel-van/man-tge-panel-van.html'],
+  ['Maxus','Deliver 9',false,'L3 · H2|L3 · H3','https://www.saicmaxus.co.uk/our-range/new-vans/deliver-9/'],
+  ['Maxus','eDeliver 9',true,'L2 (3,019 mm load floor) · H2 (1,802 mm load height)|L3 (3,413 mm load floor) · H2 (1,802 mm load height)|L3 (3,413 mm load floor) · H3 (2,019 mm load height)','https://www.saicmaxus.co.uk/our-range/new-vans/edeliver-9/'],
+  ['Mercedes-Benz','Sprinter',false,'Standard length · standard roof|Standard length · high roof|Long length · standard roof|Long length · high roof|Extra-long length · standard roof|Extra-long length · high roof','https://www.mercedes-benz.co.uk/vans/models/sprinter/panel-van/overview.html'],
+  ['Mercedes-Benz','eSprinter',true,'Standard length · standard roof|Standard length · high roof|Long length · standard roof|Long length · high roof','https://www.mercedes-benz.co.uk/vans/models/esprinter/panel-van/overview.html'],
+  ['Nissan','Interstar',false,'L2 (3,225 mm load floor) · H2 (1,885 mm load height)|L3 (3,855 mm load floor) · H2 (1,885 mm load height)|L3 (3,855 mm load floor) · H3 (2,138 mm load height)','https://www.nissan.co.uk/content/dam/Nissan/gb/brochures/ALL-NEW%20INTERSTAR%20Brochure%20April%202025%20(1).pdf'],
+  ['Nissan','Interstar-e',true,'L2 (3,225 mm load floor) · H2 (1,885 mm load height)|L3 (3,855 mm load floor) · H2 (1,885 mm load height)','https://www.nissan.co.uk/content/dam/Nissan/gb/brochures/ALL-NEW%20INTERSTAR%20Brochure%20April%202025%20(1).pdf'],
+  ['Peugeot','Boxer',false,'L2 · H2|L3 · H2|L3 · H3|L4 · H2|L4 · H3','https://www.peugeot.co.uk/content/dam/peugeot/uk/b2b/buy/price---spec/pdfs/boxer.pdf'],
+  ['Peugeot','E-Boxer',true,'L3 · H2|L3 · H3|L4 · H2|L4 · H3','https://www.peugeot.co.uk/models/peugeot-boxer.html'],
+  ['Renault','Master',false,'L2 · H2|L3 · H2','https://business.renault.co.uk/master-range/master-panel-van.html'],
+  ['Renault','Master E-Tech',true,'L2 · H2|L3 · H2','https://business.renault.co.uk/master-range/master-panel-van.html'],
+  ['Toyota','Proace Max',false,'L2 · H2|L3 · H2|L3 · H3','https://media.toyota.co.uk/on-sale-now-proace-max-toyotas-first-heavy-duty-van/'],
+  ['Toyota','Proace Max Electric',true,'L3 · H2|L3 · H3|L4 · H3','https://media.toyota.co.uk/on-sale-now-proace-max-toyotas-first-heavy-duty-van/'],
+  ['Vauxhall','Movano',false,'L2 · H2|L3 · H2|L3 · H3|L4 · H2|L4 · H3','https://www.vauxhall.co.uk/content/dam/vauxhall/Home/PDFs/Vans/new-movano/price-guides/Movano_PSG_19_February_2026-March_Update_Library.pdf'],
+  ['Vauxhall','Movano Electric',true,'L3 · H2|L3 · H3|L4 · H2|L4 · H3','https://www.vauxhall.co.uk/content/dam/vauxhall/Home/PDFs/Vans/new-movano/price-guides/Movano_PSG_19_February_2026-March_Update_Library.pdf'],
+  ['Volkswagen','Crafter',false,'Medium wheelbase · high roof|Long wheelbase · high roof|Long wheelbase · super-high roof|Long wheelbase Maxi · high roof|Long wheelbase Maxi · super-high roof','https://www.volkswagen-vans.co.uk/en/new-vehicles/crafter-panel-van.html/__layer/layers/showrooms/crafter_panel_van/crafter-panel-dimensions-and-tech-specs/master.layer']
+].map(([make,model,electric,bodies,source])=>({make,model,electric,bodies:bodies?bodies.split('|'):[],source}));

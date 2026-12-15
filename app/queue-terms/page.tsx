@@ -1,0 +1,3 @@
+import { queueContractText,stockQueueTerms } from "../../lib/contract-text";
+import "../my-tekoto/portal.css";
+export default async function QueueTerms({searchParams}:{searchParams:Promise<{plan?:string}>}){const stock=(await searchParams).plan==='stock';return <main className="portal-page"><article className="portal-record"><a href="/#configure">← Back to £99 reservation</a><h1>{stock?'UK ready-stock':'Production batch'} · £99 queue terms</h1><p><a href={stock?'/queue-terms':'/queue-terms?plan=stock'}>Read the {stock?'production batch':'ready-stock'} queue terms</a></p><pre style={{whiteSpace:'pre-wrap',font:'inherit'}}>{stock?stockQueueTerms:queueContractText}</pre><p><a href="/returns">Product cancellation, returns and refunds</a></p></article></main>;}
