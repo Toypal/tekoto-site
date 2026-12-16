@@ -34,11 +34,12 @@ assert.match(messages[0].subject,/Confirm/);assert.ok(!messages[0].body.includes
 assert.equal(JSON.parse(sql.prepare('SELECT selection_json FROM website_brochure_leads').get().selection_json).phone,'+447700900123');
 const token=messages[0].body.match(/confirm\?t=([a-f0-9]{64})/)[1];const lead=await api.findLead(token);assert.equal(lead.verified_at,null);
 assert.ok(!JSON.stringify(lead).includes(token));assert.equal((await api.requestBrochure(request())).status,429);assert.equal(messages.length,1);
-assert.equal((await api.confirmBrochure('bad')).ok,false);assert.equal((await api.confirmBrochure(token)).ok,true);assert.equal(messages.length,2);assert.match(messages[1].body,/download\?t=/);assert.match(messages[1].body,/unsubscribe\?t=/);
-assert.equal((await api.confirmBrochure(token)).ok,true);assert.equal(messages.length,2);
-const approvedBrochure=ctx.funnelEmails.find(email=>email.id==='01-brochure');assert.equal(messages[1].subject,approvedBrochure.subject);for(const paragraph of approvedBrochure.paragraphs)assert.ok(messages[1].body.includes(paragraph));assert.ok(!messages[1].body.includes('delivery starts from'));assert.equal((messages[1].body.match(/Unsubscribe:/g)||[]).length,1);
-const unsub=messages[1].body.match(/unsubscribe\?t=([a-f0-9]{64})/)[1];assert.notEqual(token,unsub);assert.equal((await api.findLead(unsub,'unsubscribe')).id,lead.id);
-sql.prepare('UPDATE website_brochure_leads SET stopped_at=1 WHERE id=?').run(lead.id);assert.equal((await api.confirmBrochure(token)).ok,false);assert.equal(messages.length,2);
+// Klaviyo's single lead flow sends the brochure; the site itself sends only the confirmation email.
+assert.equal((await api.confirmBrochure('bad')).ok,false);assert.equal((await api.confirmBrochure(token)).ok,true);assert.equal(messages.length,1);assert.ok(sql.prepare('SELECT brochure_sent_at FROM website_brochure_leads').get().brochure_sent_at>0);
+assert.equal((await api.confirmBrochure(token)).ok,true);assert.equal(messages.length,1);
+
+
+sql.prepare('UPDATE website_brochure_leads SET stopped_at=1 WHERE id=?').run(lead.id);assert.equal((await api.confirmBrochure(token)).ok,false);assert.equal(messages.length,1);
 // A new explicit request gets a new link; expired links cannot confirm, and mail failure is never success.
 sql.prepare('UPDATE website_brochure_leads SET last_attempt=0').run();r=await api.requestBrochure(request());assert.equal(r.status,200);assert.equal(await api.findLead(token),null);
 const replacement=messages.at(-1).body.match(/confirm\?t=([a-f0-9]{64})/)[1];sql.prepare('UPDATE website_brochure_leads SET expires_at=1').run();assert.equal((await api.confirmBrochure(replacement)).ok,false);

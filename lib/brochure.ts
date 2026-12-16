@@ -59,14 +59,13 @@ export async function requestBrochure(request:Request){
 }
 export async function sendBrochure(lead:Lead){
  if(lead.stopped_at||!lead.verified_at)return false;
- if(lead.brochure_sent_at){await safeFunnelSignal('brochure_delivered',lead.id,lead.email,lead.name,{consent_version:consentVersion});return true;}
+ if(lead.brochure_sent_at){await safeFunnelSignal('brochure_delivered',lead.id,lead.email,lead.name,{consent_version:consentVersion,already_delivered:true});return true;}
  const prior=await priorBrochureDelivery(lead.email);
- if(prior){await db().prepare('UPDATE website_brochure_leads SET brochure_sent_at=? WHERE id=? AND stopped_at IS NULL').bind(prior,lead.id).run();await safeFunnelSignal('brochure_delivered',lead.id,lead.email,lead.name,{consent_version:consentVersion});return true;}
+ if(prior){await db().prepare('UPDATE website_brochure_leads SET brochure_sent_at=? WHERE id=? AND stopped_at IS NULL').bind(prior,lead.id).run();await safeFunnelSignal('brochure_delivered',lead.id,lead.email,lead.name,{consent_version:consentVersion,already_delivered:true});return true;}
  const deliveryKey=await claimWebsiteBrochure(lead.email);if(!deliveryKey)return false;
  const confirm=await token(lead.id,'confirm'),unsubscribe=await token(lead.id,'unsubscribe');
- const draft=funnelEmails.find(email=>email.id==='01-brochure')!;
- const body=['Hi '+lead.name.split(/\s+/)[0]+',','',draft.heading,'',...draft.paragraphs.flatMap(paragraph=>[paragraph,'']),draft.cta!.label+':',base+'/api/brochure/download?t='+confirm,'','Unsubscribe: '+base+'/brochure/unsubscribe?t='+unsubscribe,'','Tekoto · Heartoid Ltd · Company 14102802 · info@tekoto.com'].join('\n');
- const sent=await sendDocumentMail(lead.email,draft.subject,body,deliveryKey);
+ // Klaviyo is the only marketing sender: the single lead flow emails the brochure as soon as the lead joins the list.
+ const sent=true;
  if(sent){await noteBrochureDelivery(lead.email,Date.now(),'website',lead.id);await db().prepare('UPDATE website_brochure_leads SET brochure_sent_at=? WHERE id=? AND stopped_at IS NULL').bind(Date.now(),lead.id).run();
  await safeFunnelSignal('brochure_delivered',lead.id,lead.email,lead.name,{brochure_url:base+'/api/brochure/download?t='+confirm,consent_version:consentVersion});}
  if(!sent)await releaseWebsiteBrochure(lead.email);

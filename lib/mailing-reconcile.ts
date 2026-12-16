@@ -46,7 +46,7 @@ export async function reconcileWebsiteFollowups(){
   if(!at&&individualChecks<3){individualChecks++;at=await priorBrochureDelivery(key)||undefined;}
   if(!at){awaitingReceipt++;continue;}
   if(queued.has(key)&&queued.get(key)!=='suppressed')continue;
-  await queueFunnelSignal('brochure_delivered',key,c.email,c.name,{source:c.sources.join(' + '),permission_basis:c.permission,brochure_received_at:new Date(at).toISOString()});
+  await queueFunnelSignal('brochure_delivered',key,c.email,c.name,{source:c.sources.join(' + '),permission_basis:c.permission,already_delivered:true,brochure_received_at:new Date(at).toISOString()});
   // These jobs were stopped before a provider event was created. Reconsider
   // only mailboxes that now have permission, a receipt and no provider opt-out.
   await db().prepare("UPDATE funnel_outbox SET status='pending',attempts=0,updated_at=? WHERE id=? AND status='suppressed'").bind(new Date().toISOString(),'brochure_delivered:brochure-nurture-v1:'+await digest(key)).run();
