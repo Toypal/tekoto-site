@@ -133,10 +133,10 @@ fs.cpSync('public/storefront/assets/payments','/tmp/tekoto-account-review/storef
 console.log('PASS: customer account rendered, current amounts and controls, processing hold, and non-payable owner preview.');
 
 // Black Friday deadline, seven-day hold and immutable accepted legacy schedules.
-const dec31=Date.parse('2026-12-31T23:58:00Z'),jan1=Date.parse('2027-01-01T00:00:00Z');
+const dec31=Date.parse('2027-01-31T23:58:00Z'),jan1=Date.parse('2027-02-01T00:00:00Z');
 assert.equal(R.offer('batch',dec31).total,799500);
 assert.equal(R.offer('batch',jan1).total,999500);
-assert.equal(R.schedule('batch',dec31)[1].dueAt,'2027-01-07T23:59:59.999Z');
+assert.equal(R.schedule('batch',dec31)[1].dueAt,'2027-02-07T23:59:59.999Z');
 assert.equal(R.schedule('batch',dec31)[1].amount,150000);
 assert.equal(R.schedule('batch',jan1).reduce((sum,s)=>sum+s.amount,0),999500);
 assert.equal(R.schedule('batch',jan1)[1].amount,190000);
@@ -156,4 +156,4 @@ assert.equal(personalised.payment_schedule[0].amount_pence,savedState.schedule[1
 assert.equal(personalised.payment_schedule[0].due_at,savedState.schedule[1].dueAt);
 assert.equal(personalised.payment_schedule[0].first,true);
 assert.equal(personalised.payment_schedule.length,4);
-console.log('PASS: Black Friday reservation cutoff, 31 December to 7 January hold, standard pricing after cutoff, unsigned legacy extension, accepted agreement preservation and actual extras-adjusted email schedule.');
+console.log('PASS: Black Friday reservation cutoff, 31 January to 7 February hold, standard pricing after cutoff, unsigned legacy extension, accepted agreement preservation and actual extras-adjusted email schedule.');

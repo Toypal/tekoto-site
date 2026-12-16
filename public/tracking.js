@@ -6,6 +6,7 @@
   let choice = null;
   let config = null;
   let analyticsReady = false;
+  let clarityReady = false;
   let marketingReady = false;
   let adsReady = false, adsPage = '';
   const adsConsent = () => {const c=window.TekoToPrivacy?.get()||choice;return c?.marketing===true && c?.openaiAds===true;};
@@ -105,6 +106,11 @@
       window.gtag('config', ids.ga4MeasurementId, {client_id:identity().clientId,send_page_view:false, page_location:safeLocation(),allow_google_signals:!!choice?.marketing,allow_ad_personalization_signals:!!choice?.marketing});
       script(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids.ga4MeasurementId)}`);
     }
+    if (choice?.analytics && ids.clarityProjectId && !clarityReady && location.pathname !== '/checkout-result') {
+      clarityReady = true;
+      window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+      script(`https://www.clarity.ms/tag/${encodeURIComponent(ids.clarityProjectId)}`);
+    }
     if (choice?.marketing && ids.metaPixelId && !marketingReady) {
       marketingReady = true;
       const fbq = function(){ fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); };
@@ -160,13 +166,13 @@
     return {googleQueued:!parameters.skip_google&&parameters.purchase_transport!=='server'&&analyticsReady&&choice?.analytics===true,metaQueued:!parameters.skip_meta&&marketingReady&&choice?.marketing===true};
   }
   function closeBanner(){ document.getElementById('tekoto-cookie-banner')?.remove(); }
-  function clearOptionalCookies(){document.cookie.split(';').forEach(part=>{const name=part.split('=')[0].trim();if(name.startsWith('_ga')||name==='_gid'||name==='_fbp'||name==='_fbc'){document.cookie=`${name}=; Max-Age=0; path=/`;document.cookie=`${name}=; Max-Age=0; path=/; domain=tekoto.com`;}});if(!choice?.analytics){measurement=null;try{localStorage.removeItem('tekoto-ga-client');sessionStorage.removeItem('tekoto-ga-session');}catch{}}}
-  function save(analytics,marketing){const revoke=(analyticsReady&&!analytics)||(marketingReady&&!marketing)||(adsReady&&!marketing);choice={analytics,marketing,openaiAds:marketing,at:new Date().toISOString()};if(window.TekoToPrivacy)window.TekoToPrivacy.set(choice);else try{localStorage.setItem(key,JSON.stringify(choice));}catch{}if(!marketing){try{if(adsReady)window.oaiq('consent',false);for(const n of ['__oppref','__obref'])for(const d of ['','; domain=tekoto.com'])document.cookie=n+'=; Max-Age=0; path=/'+d;}catch{}}closeBanner();lastPage='';if(!analytics||!marketing)clearOptionalCookies();window.dispatchEvent(new CustomEvent('tekoto:cookie-choice',{detail:{analytics,marketing}}));if(revoke)location.reload();else activate();}
+  function clearOptionalCookies(){document.cookie.split(';').forEach(part=>{const name=part.split('=')[0].trim();if(name.startsWith('_ga')||name==='_gid'||name==='_fbp'||name==='_fbc'||name==='_clck'||name==='_clsk'){document.cookie=`${name}=; Max-Age=0; path=/`;document.cookie=`${name}=; Max-Age=0; path=/; domain=tekoto.com`;}});if(!choice?.analytics){measurement=null;try{localStorage.removeItem('tekoto-ga-client');sessionStorage.removeItem('tekoto-ga-session');}catch{}}}
+  function save(analytics,marketing){const revoke=(analyticsReady&&!analytics)||(clarityReady&&!analytics)||(marketingReady&&!marketing)||(adsReady&&!marketing);choice={analytics,marketing,openaiAds:marketing,at:new Date().toISOString()};if(window.TekoToPrivacy)window.TekoToPrivacy.set(choice);else try{localStorage.setItem(key,JSON.stringify(choice));}catch{}if(!marketing){try{if(adsReady)window.oaiq('consent',false);for(const n of ['__oppref','__obref'])for(const d of ['','; domain=tekoto.com'])document.cookie=n+'=; Max-Age=0; path=/'+d;}catch{}}closeBanner();lastPage='';if(!analytics||!marketing)clearOptionalCookies();window.dispatchEvent(new CustomEvent('tekoto:cookie-choice',{detail:{analytics,marketing}}));if(revoke)location.reload();else activate();}
   function banner(force=false){
     if (!force && choice && typeof choice.analytics==='boolean' && typeof choice.marketing==='boolean' && (!choice.marketing || typeof choice.openaiAds==='boolean' || !window.TekoToPrivacy || !adsSurface())) return;
     if (document.getElementById('tekoto-cookie-banner')) return;
     const box=document.createElement('section');box.id='tekoto-cookie-banner';box.className='cookie-banner';box.setAttribute('aria-label','Cookie choices');
-    box.innerHTML='<div><strong>Your privacy choices</strong><p>We use essential storage for the queue and checkout. Accept all also allows Google Analytics, Meta and OpenAI advertising measurement, including matching checkout events using a hashed email. You can change your choice later. <a href="/privacy">Privacy notice</a></p></div><div class="cookie-actions"><button type="button" data-cookie="all">Accept all</button><button type="button" data-cookie="necessary">Accept necessary</button></div>';
+    box.innerHTML='<div><strong>Your privacy choices</strong><p>We use essential storage for the queue and checkout. Accept all also allows Google Analytics, Microsoft Clarity, Meta and OpenAI advertising measurement, including matching checkout events using a hashed email. You can change your choice later. <a href="/privacy">Privacy notice</a></p></div><div class="cookie-actions"><button type="button" data-cookie="all">Accept all</button><button type="button" data-cookie="necessary">Accept necessary</button></div>';
     box.addEventListener('click',e=>{const button=e.target.closest('[data-cookie]');if(!button)return;const all=button.dataset.cookie==='all';save(all,all);});
     document.body.appendChild(box);
   }

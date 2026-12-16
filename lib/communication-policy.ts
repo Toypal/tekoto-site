@@ -11,7 +11,7 @@ export const communicationPolicy={
  rules:[
   'Deliver the promised information before asking for another action. Match the message to the customer’s stage.',
   'Use specific subjects and useful preview text. Avoid fake replies, invented scarcity, hype, pressure or unsupported claims.',
-  'Use real deadlines only. Explain the qualifying payment alongside an offer: a £99 reservation paid by 31 December 2026 holds the £2,000 Black Friday saving for seven days; the first product instalment must be paid within that week.',
+  'Use real deadlines only. Explain the qualifying payment alongside an offer: a £99 reservation paid by 31 January 2027 holds the £2,000 Black Friday saving for seven days; the first product instalment must be paid within that week.',
   'Use current approved product facts and each customer’s saved agreement. Do not promise a guaranteed fit from registration alone or change an agreed price.',
   'Keep one primary call to action. Appointment messages focus on attendance and changing the booking; receipts and account access focus on their service purpose.',
   'Use original Tekoto wording. King Kong’s short, specific sales correspondence informed the structure; it does not supply Tekoto claims or results.',

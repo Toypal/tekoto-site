@@ -43,7 +43,7 @@ const variantB=await browser({search:'?offer=B'});
 variantB.context.TekoToTracking.event('begin_checkout',{currency:'GBP',value:99});
 assert.equal(variantB.google().find(x=>x[0]==='event'&&x[1]==='begin_checkout')[2].campaign_variant,'B');
 assert.equal(variantB.meta().find(x=>x[1]==='InitiateCheckout')[2].campaign_variant,'B');
-assert.equal(analyticsOnly.scripts.length,1);
+assert.equal(analyticsOnly.scripts.length,2);assert.ok(analyticsOnly.scripts.includes('https://www.clarity.ms/tag/ztorlfwmj4'));assert.ok(!accepted.scripts.some(x=>x.includes('clarity.ms')));assert.ok(!no.scripts.some(x=>x.includes('clarity.ms')));
 assert.equal(analyticsOnly.google().find(x=>x[0]==='consent'&&x[1]==='update')[2].ad_user_data,'denied');
 assert.equal(analyticsOnly.meta().length,0);
 const funnel=fs.readFileSync('public/campaign-journey.js','utf8');

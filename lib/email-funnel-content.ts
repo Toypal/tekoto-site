@@ -85,10 +85,10 @@ export const funnelEmails:FunnelEmail[]=[
     "owner": "Klaviyo",
     "timing": "Day 8",
     "subject": "Save £2,000 with Tekoto’s Black Friday offer",
-    "preview": "Reserve for £99 by 31 December, then start your instalments within seven days.",
+    "preview": "Reserve for £99 by 31 January, then start your instalments within seven days.",
     "heading": "£2,000 off: your Tekoto for £7,995",
     "paragraphs": [
-      "Save £2,000 with our Black Friday offer: £7,995 including VAT when you pay your £99 reservation no later than 31 December 2026. The standard system price is £9,995 including VAT.",
+      "Save £2,000 with our Black Friday offer: £7,995 including VAT when you pay your £99 reservation no later than 31 January 2027. The standard system price is £9,995 including VAT.",
       "Reserve your place for just £99. This holds your discounted price for seven days, with your first product instalment due within that week.",
       "Pay the rest in instalments as your modules move through manufacturing and shipment, rather than all at once. Your £99 counts towards the price.",
       "Delivery is quoted separately by postcode; the van and installation are not included. Start with your van’s fit."
@@ -97,7 +97,7 @@ export const funnelEmails:FunnelEmail[]=[
       "label": "Check if it fits your van",
       "url": "https://tekoto.com/#van"
     },
-    "guard": "Dated Black Friday offer: eligible unreserved contacts only, no reply/call hold or unsubscribe. Never send after 31 December 2026. A verified £99 reservation by the deadline holds the saving until the first product instalment deadline, seven calendar days later. Existing agreed prices remain unchanged."
+    "guard": "Dated Black Friday offer: eligible unreserved contacts only, no reply/call hold or unsubscribe. Never send after 31 January 2027. A verified £99 reservation by the deadline holds the saving until the first product instalment deadline, seven calendar days later. Existing agreed prices remain unchanged."
   },
   {
     "id": "06-question",
@@ -241,13 +241,13 @@ export const funnelEmails:FunnelEmail[]=[
     "paragraphs": [
       "Reserve your Tekoto for £99, then pay the remaining price in instalments while your modules move through manufacturing and shipment.",
       "For the £7,995 Black Friday system, your £99 comes off the first 20%. The base instalments are shown below. Extras selected with your first product payment are added to the remaining instalments; you review the exact amounts before paying.",
-      "Pay your £99 reservation by 31 December 2026 to hold the £2,000 saving for seven days. Your first product instalment is due within that week."
+      "Pay your £99 reservation by 31 January 2027 to hold the £2,000 saving for seven days. Your first product instalment is due within that week."
     ],
     "cta": {
       "label": "Ask Tekoto for help",
       "url": "mailto:info@tekoto.com?subject=Help%20with%20my%20reservation"
     },
-    "guard": "Eligible marketing permission, identified checkout, provider confirmed unpaid and not processing, one reminder only. No paid/test checkouts. Black Friday version only through 31 December 2026. Show saved quote amounts if available; otherwise label the base schedule as an example excluding extras.",
+    "guard": "Eligible marketing permission, identified checkout, provider confirmed unpaid and not processing, one reminder only. No paid/test checkouts. Black Friday version only through 31 January 2027. Show saved quote amounts if available; otherwise label the base schedule as an example excluding extras.",
     "schedule": "example"
   },
   {

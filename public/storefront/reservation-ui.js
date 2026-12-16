@@ -10,7 +10,7 @@
   document.querySelector('.hero-price strong').setAttribute('aria-label','System price '+R.money(offer.total));
   document.querySelector('.original-price').hidden=!promo;
   document.querySelector('.price-saving').textContent=promo?'Save £2,000 · Black Friday':'';
-  document.querySelector('.promotion').textContent=promo?'£2,000 Black Friday saving · reserve by 31 December 2026':'Tekoto removable camper system';
+  document.querySelector('.promotion').textContent=promo?'£2,000 Black Friday saving extended · reserve for £99 by 31 January 2027':'Tekoto removable camper system';
   const batchCard=document.querySelector('[data-reservation-plan="batch"]');
   batchCard.querySelector('.offer-price').textContent=R.money(offer.total)+' including VAT';
   batchCard.querySelector('.offer-saving').textContent=promo?'SAVE £2,000 · BLACK FRIDAY':'STANDARD PRICE';
