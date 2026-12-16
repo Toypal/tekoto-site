@@ -2,19 +2,19 @@
   // Test deployment on Sam's own Cloudflare account (not the live site).
   // Live tekoto.com is still served by ChatGPT Sites until the switch.
   "name": "tekoto-test",
-  "main": "dist/server/index.js",
+  "main": "../dist/server/index.js",
   "compatibility_date": "2026-05-15",
   "compatibility_flags": ["nodejs_compat"],
   "no_bundle": true,
   "rules": [{ "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }],
-  "assets": { "directory": "dist/client", "binding": "ASSETS" },
+  "assets": { "directory": "../dist/client", "binding": "ASSETS" },
   "workers_dev": true,
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "tekoto",
       "database_id": "b763927c-c589-472d-a403-9db91cad25fd",
-      "migrations_dir": "drizzle"
+      "migrations_dir": "../drizzle"
     }
   ],
   "vars": {
