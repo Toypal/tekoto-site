@@ -212,3 +212,10 @@ html:fullscreen body, body:has(.walkthrough-player.is-expanded) { overflow: hidd
 #photo-dialog .gallery-bar button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.7rem;line-height:1;cursor:pointer}
 #photo-dialog .gallery-count{margin:0;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
 #photo-dialog .gallery-other{display:block;margin:12px auto 0;min-height:44px;padding:10px 18px;border-radius:7px;border:1px solid var(--green);background:var(--green);color:var(--dark);font-weight:600;font-size:.95rem;cursor:pointer}
+
+/* Next steps after a confirmed van fit */
+.fit-next-price{margin:0 0 16px;font-size:1.02rem}
+.fit-next-price span{white-space:nowrap}
+.fit-next-call{margin:16px 0 0;font-size:.98rem}
+.fit-next-call a{font-weight:600}
+.fit-next-price[hidden],.fit-next-call[hidden]{display:none}
