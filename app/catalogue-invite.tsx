@@ -23,11 +23,11 @@ export default function CatalogueInvite() {
     let variant=new URLSearchParams(location.search).get("offer");
     if(!variant)try{variant=sessionStorage.getItem("tekoto-campaign-variant");}catch{}
     try {
-      const r=await fetch("/api/catalogue",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        email:data.get("email"),website:data.get("website"),purpose:"catalogue-v1",source:origin.current,variant,
+      const r=await fetch("/api/brochure/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        name:data.get("name"),phone:data.get("phone"),email:data.get("email"),emailConfirm:data.get("emailConfirm"),consentVersion:"tekoto-brochure-double-opt-in-2026-12-03",
       })});
-      const result=await r.json() as {ok?:boolean;requestAccepted?:boolean;error?:string} | null;
-      if(!r.ok || result?.ok!==true) throw new Error(result?.error || "We couldn’t send the email. Please try again.");
+      const result=await r.json() as {sent?:boolean;requestAccepted?:boolean;message?:string} | null;
+      if(!r.ok || result?.sent!==true) throw new Error(result?.message || "We couldn’t send the email. Please try again.");
       setStatus("sent");
       if(result.requestAccepted){
         const tracker=(window as Window & {TekoToTracking?:{adsEvent?:(type:string)=>void;event?:(name:string,data:Record<string,unknown>)=>void}}).TekoToTracking;
@@ -42,15 +42,15 @@ export default function CatalogueInvite() {
       <button type="button" className="tek-invite-close" aria-label="Close catalogue invitation" onClick={()=>dialog.current?.close()}>×</button>
       <div className="tek-invite-inner">
         <h2 id="tek-invite-title">{status==="sent"?"Check your inbox":"Get the Tekoto catalogue"}</h2>
-        <p id="tek-invite-copy">{status==="sent"?"Look for “Your Tekoto photo catalogue”. You can also view it below.":"See inside both modules, from the kitchen and fold-out double bed to the shower. We’ll email you the photos."}</p>
+        <p id="tek-invite-copy">{status==="sent"?"Confirm your email using the link in your inbox. Your brochure and Tekoto follow-ups will then arrive through Klaviyo.":"See inside both modules, from the kitchen and fold-out double bed to the shower. We’ll email you the photos."}</p>
         {status==="sent"? <a className="button" href="/catalogue">Open the photo catalogue</a> :
         <form onSubmit={submit}>
-          <label htmlFor="tek-catalogue-email">Email address</label>
+          <label>First name<input name="name" required maxLength={100} autoComplete="given-name"/></label><label>Phone number<input name="phone" type="tel" required autoComplete="tel"/></label><label htmlFor="tek-catalogue-email">Email address</label>
           <input id="tek-catalogue-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com"/>
-          <label className="tek-form-trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off"/></label>
+          <label>Confirm email<input name="emailConfirm" type="email" required maxLength={254} autoComplete="email"/></label><label className="tek-form-trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off"/></label>
           <button className="button" type="submit" disabled={status==="sending"}>{status==="sending"?"Sending…":"Email me the catalogue"}</button>
           {feedback && <p role="alert">{feedback}</p>}
-          <small>One email. No mailing list. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a></small>
+          <small>Request the brochure and Tekoto product follow-up emails. Confirm your email first. Unsubscribe at any time. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a></small>
         </form>}
         <button type="button" className="tek-invite-dismiss" onClick={()=>dialog.current?.close()}>{status==="sent"?"Close":"Not now"}</button>
       </div>
