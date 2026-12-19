@@ -224,3 +224,13 @@ html:fullscreen body, body:has(.walkthrough-player.is-expanded) { overflow: hidd
 .standard-module.gallery-card{cursor:pointer;position:relative;grid-template-rows:1fr auto}
 .standard-module.gallery-card::after{content:"View all photos \203A";grid-column:1/-1;justify-self:start;align-self:end;margin:12px 16px 16px;padding:9px 14px;border-radius:7px;border:1px solid var(--green);background:var(--green);color:var(--dark);font-weight:600;font-size:.92rem}
 .standard-module.gallery-card:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+
+/* Keep the gallery arrows on screen: the photo shrinks to fit the window */
+#photo-dialog #large-photo{display:block;margin:0 auto;max-width:100%;width:auto;height:auto;max-height:calc(90dvh - 130px);object-fit:contain}
+#photo-dialog.is-gallery{overflow:hidden;display:none;flex-direction:column}
+#photo-dialog.is-gallery[open]{display:flex}
+#photo-dialog.is-gallery #large-photo{max-height:calc(90dvh - 285px);min-height:120px}
+#photo-dialog.is-gallery #large-photo-label{margin:8px 0 0;text-align:center}
+#photo-dialog .gallery-bar{flex:none}
+#photo-dialog .gallery-bar button{background:var(--dark);border-color:var(--dark);color:#fff;min-width:52px;min-height:52px;font-size:1.9rem}
+#photo-dialog .gallery-bar button:hover{opacity:.85}
