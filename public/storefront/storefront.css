@@ -202,3 +202,13 @@ html:fullscreen body, body:has(.walkthrough-player.is-expanded) { overflow: hidd
 }
 .walkthrough-player { background: #101819 url('assets/tekoto-walkthrough-poster.jpg') center / contain no-repeat; }
 @media (max-width: 780px) { .hero-picture { object-fit: contain; } }
+
+/* Photo gallery */
+.gallery-trigger{cursor:pointer}
+#photo-dialog .gallery-title{margin:0 0 10px;font-weight:600;font-size:1.05rem}
+#photo-dialog.is-gallery #large-photo{touch-action:pan-y;user-select:none}
+#photo-dialog .gallery-bar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+#photo-dialog .gallery-bar[hidden],#photo-dialog .gallery-other[hidden],#photo-dialog .gallery-title[hidden]{display:none}
+#photo-dialog .gallery-bar button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.7rem;line-height:1;cursor:pointer}
+#photo-dialog .gallery-count{margin:0;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+#photo-dialog .gallery-other{display:block;margin:12px auto 0;min-height:44px;padding:10px 18px;border-radius:7px;border:1px solid var(--green);background:var(--green);color:var(--dark);font-weight:600;font-size:.95rem;cursor:pointer}

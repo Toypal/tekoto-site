@@ -11,11 +11,17 @@
  let furthestScroll = 0;
  let previousScroll = window.scrollY;
  const started = performance.now();
- try { offered = localStorage.getItem(offeredKey) === '1'; } catch {}
- const home = () => location.pathname === '/' && ['', '#home', '#main'].includes(location.hash);
+ // An offer is remembered for seven days, not for ever, so a returning visitor
+ // who still has not asked for the brochure can be offered it again.
+ const quietPeriod = 7 * 86400000;
+ try {
+  const saved = localStorage.getItem(offeredKey);
+  offered = saved === '1' ? false : Number(saved) > 0 && Date.now() - Number(saved) < quietPeriod;
+ } catch {}
+ const home = () => location.pathname === '/' && ['', '#home', '#main', '#van'].includes(location.hash);
  function remember() {
   offered = true;
-  try { localStorage.setItem(offeredKey, '1'); } catch {}
+  try { localStorage.setItem(offeredKey, String(Date.now())); } catch {}
  }
  function requested() {
   try { return (JSON.parse(localStorage.getItem('tekoto-three-step-v1') || 'null')?.records || []).some(r => r.email); }
@@ -24,7 +30,7 @@
  function offer() {
   if (offered || !home() || requested() || performance.now() - started < minimumVisit ||
       document.visibilityState !== 'visible' ||
-      document.querySelector('dialog[open], [aria-modal="true"], #tekoto-cookie-banner, #support-panel:not([hidden])') ||
+      document.querySelector('dialog[open], [aria-modal="true"], #support-panel:not([hidden])') ||
       document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')) return;
   remember();
   dialog.showModal();
