@@ -18,7 +18,10 @@
   const saved = localStorage.getItem(offeredKey);
   offered = saved === '1' ? false : Number(saved) > 0 && Date.now() - Number(saved) < quietPeriod;
  } catch {}
- const home = () => location.pathname === '/' && ['', '#home', '#main', '#van'].includes(location.hash);
+ // Offer on every step of the journey, including the delivery and reservation
+ // step, where a visitor who is about to leave is most worth keeping in touch
+ // with. Never after a completed reservation.
+ const home = () => location.pathname === '/' && location.hash !== '#thanks';
  function remember() {
   offered = true;
   try { localStorage.setItem(offeredKey, String(Date.now())); } catch {}

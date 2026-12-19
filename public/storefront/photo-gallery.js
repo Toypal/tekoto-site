@@ -53,13 +53,30 @@
   const single=event.target?.closest?.('[data-photo]');
   if(single)leave();
  },true);
- // The "included" pictures and the two-module overview open the gallery too.
- document.querySelectorAll('.standard-module').forEach((article,at)=>{
-  const picture=article.querySelector('img');if(!picture||!sets[at]?.length)return;
-  picture.classList.add('gallery-trigger');picture.tabIndex=0;picture.setAttribute('role','button');
-  picture.setAttribute('aria-label','View '+modules[at].name+' photos');
-  const go=()=>open(at,0);picture.addEventListener('click',go);
-  picture.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();go();}});
+ // On the delivery and payment step, each module card under "Your two-module
+ // system" opens that module's photos. Delegated, so it keeps working if the
+ // cards are redrawn.
+ const cards=()=>[...document.querySelectorAll('.standard-module')];
+ function decorate(){
+  cards().forEach((card,at)=>{
+   if(!sets[at]?.length||card.dataset.galleryCard)return;
+   card.dataset.galleryCard=String(at);card.classList.add('gallery-card');card.tabIndex=0;card.setAttribute('role','button');
+   card.setAttribute('aria-label','View all '+modules[at].name+' photos');
+  });
+ }
+ decorate();
+ const grid=document.querySelector('.standard-module-grid');
+ if(grid&&window.MutationObserver)new MutationObserver(decorate).observe(grid,{childList:true,subtree:true});
+ document.addEventListener('click',event=>{
+  const card=event.target?.closest?.('.standard-module');if(!card)return;
+  const at=cards().indexOf(card);if(at<0||!sets[at]?.length)return;
+  open(at,0);
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'&&event.key!==' ')return;
+  const card=event.target?.closest?.('.standard-module');if(!card||event.target!==card)return;
+  const at=cards().indexOf(card);if(at<0||!sets[at]?.length)return;
+  event.preventDefault();open(at,0);
  });
  const overview=document.querySelector('.module-hero-image img');
  if(overview){overview.classList.add('gallery-trigger');overview.tabIndex=0;overview.setAttribute('role','button');overview.setAttribute('aria-label','View Tekoto photos');

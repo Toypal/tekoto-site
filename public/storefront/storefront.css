@@ -219,3 +219,8 @@ html:fullscreen body, body:has(.walkthrough-player.is-expanded) { overflow: hidd
 .fit-next-call{margin:16px 0 0;font-size:.98rem}
 .fit-next-call a{font-weight:600}
 .fit-next-price[hidden],.fit-next-call[hidden]{display:none}
+
+/* Module cards on the delivery step open that module's photos */
+.standard-module.gallery-card{cursor:pointer;position:relative;grid-template-rows:1fr auto}
+.standard-module.gallery-card::after{content:"View all photos \203A";grid-column:1/-1;justify-self:start;align-self:end;margin:12px 16px 16px;padding:9px 14px;border-radius:7px;border:1px solid var(--green);background:var(--green);color:var(--dark);font-weight:600;font-size:.92rem}
+.standard-module.gallery-card:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
