@@ -1,6 +1,6 @@
 {
-  // Test deployment on Sam's own Cloudflare account (not the live site).
-  // Live tekoto.com is still served by ChatGPT Sites until the switch.
+  // Production: tekoto.com runs on Sam's own Cloudflare account (since 20 Dec 2026).
+  // Every push to main on GitHub deploys straight to the live site.
   "name": "tekoto-test",
   "main": "../dist/server/index.js",
   "compatibility_date": "2026-05-15",
@@ -23,7 +23,7 @@
   ],
   "vars": {
     "META_TEKOTO_PIXEL_ID": "1480411273955175",
-    // Safe values for the test copy: no Klaviyo events, checkout closed.
+    // Live values: Klaviyo events on, checkout open.
     "TEKOTO_CHECKOUT_OPEN": "true",
     "TEKOTO_FUNNEL_MODE": "live"
   },
