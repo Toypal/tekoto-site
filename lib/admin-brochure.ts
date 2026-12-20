@@ -23,7 +23,7 @@ export function brochureContacts(earlier:EarlierRequest[],signups:BrochureSignup
  for(const person of people.values()){
  // The owner explicitly confirmed permission for imported enquiries on 8 Dec
  // 2026. Retain this basis separately from a website email confirmation.
- if(person.channels.some(c=>c==='meta'||c==='tally')||earlier.some(r=>contactKey(r.email)===contactKey(person.email))){person.permission='Owner-confirmed mailing permission · 8 December 2026';person.permissionState='confirmed';}
+ if(person.email && (person.channels.some(c=>c==='meta'||c==='tally')||earlier.some(r=>contactKey(r.email)===contactKey(person.email)))){person.permission='Owner-confirmed mailing permission · 8 December 2026';person.permissionState='confirmed';}
  const matches=signups.filter(r=>contactKey(r.email)===contactKey(person.email));
  if(matches.some(r=>!!r.stopped_at)){person.permission='Unsubscribed';person.permissionState='stopped';}
  person.emailAliases=Array.from(new Set([...earlier,...signups,...meta,...tally,...bookings].filter(r=>r.email&&contactKey(r.email)===contactKey(person.email)).map(r=>r.email.trim().toLowerCase())));
