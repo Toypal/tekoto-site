@@ -241,3 +241,6 @@ html:fullscreen body, body:has(.walkthrough-player.is-expanded) { overflow: hidd
 .hero-plan .refundable{color:var(--green)}
 .assurance-grid{grid-template-columns:repeat(5,1fr)}@media(max-width:1100px){.assurance-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:900px){.assurance-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.assurance-grid{grid-template-columns:1fr}}
 #fit-dialog{width:min(520px,94vw);text-align:left}#fit-dialog h2{margin:6px 0 10px}#fit-dialog .fit-dialog-van{color:var(--muted);margin:0 0 12px;font-size:.95rem}#fit-dialog .fit-dialog-price span{color:var(--muted)}#fit-dialog .button{width:100%;margin:10px 0 6px}#fit-dialog .fit-dialog-call{font-size:.92rem;margin:6px 0 0}#fit-dialog .close{position:absolute;top:10px;right:12px}
+.offer-options:has([data-reservation-plan="batch"][aria-pressed="true"]) [data-reservation-plan="stock"]{display:none}.offer-options:has([data-reservation-plan="batch"][aria-pressed="true"]){grid-template-columns:1fr}
+.pay-assurances{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}.pay-assurances li::before{content:"✓ ";color:var(--green-dark,#3d7a43);font-weight:700}
+.pay-summary{margin:14px 0 10px;padding:10px 12px;border-radius:8px;background:#eef6e6;font-size:.95rem}

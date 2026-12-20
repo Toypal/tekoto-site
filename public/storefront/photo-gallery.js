@@ -79,8 +79,9 @@
   event.preventDefault();open(at,0);
  });
  const overview=document.querySelector('.module-hero-image img');
- if(overview){overview.classList.add('gallery-trigger');overview.tabIndex=0;overview.setAttribute('role','button');overview.setAttribute('aria-label','View Tekoto photos');
-  const go=()=>open(sets[0].length?0:1,0);overview.addEventListener('click',go);
+ if(overview){overview.classList.add('gallery-trigger');overview.tabIndex=0;overview.setAttribute('role','button');overview.setAttribute('aria-label','Enlarge this picture');
+  // Section two: enlarge the same picture only. The module galleries live in the next section.
+  const go=()=>{leave();image.src=overview.currentSrc||overview.src;image.alt=overview.alt||'Tekoto';const cap=dialog.querySelector('#large-photo-label');if(cap)cap.textContent=overview.alt||'';if(!dialog.open)dialog.showModal();};overview.addEventListener('click',go);
   overview.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();go();}});}
 
  bar.querySelector('.gallery-prev').addEventListener('click',()=>step(-1));
