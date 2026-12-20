@@ -44,17 +44,18 @@ export async function requestBrochure(request:Request){
  if(input.website)return reply({sent:true});
  const name=String(input.name||'').trim(),email=normalizeEmail(input.email),phone=contactPhone(input.phone);
  if(!phone)return reply({message:'Enter a phone number, including the country code for numbers outside the UK.'},400);
- if(!name||name.length>100||/[\r\n\x00-\x1f]/.test(name)||!email||String(input.email||'').trim().toLowerCase()!==String(input.emailConfirm||'').trim().toLowerCase()||input.consentVersion!==consentVersion)return reply({message:'Check your name and matching email addresses.'},400);
+ if(!name||name.length>100||/[\r\n\x00-\x1f]/.test(name)||!email||(input.emailConfirm!==undefined&&input.emailConfirm!==''&&String(input.email||'').trim().toLowerCase()!==String(input.emailConfirm||'').trim().toLowerCase())||input.consentVersion!==consentVersion)return reply({message:'Check your name and matching email addresses.'},400);
  if(!await rateLimit(request,'brochure',12))return reply({message:'Please wait before requesting another email.'},429);
  const now=Date.now(),id=crypto.randomUUID(),confirm=await token(id,'confirm'),unsubscribe=await token(id,'unsubscribe');
  const lead=await db().prepare(`INSERT INTO website_brochure_leads(id,email,name,token_hash,unsubscribe_hash,expires_at,requested_at,last_attempt,consent_version,selection_json)
  VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(email) DO UPDATE SET id=excluded.id,name=excluded.name,token_hash=excluded.token_hash,unsubscribe_hash=excluded.unsubscribe_hash,expires_at=excluded.expires_at,requested_at=excluded.requested_at,last_attempt=excluded.last_attempt,consent_version=excluded.consent_version,selection_json=excluded.selection_json,verification_sent_at=NULL,verified_at=NULL,brochure_sent_at=website_brochure_leads.brochure_sent_at,stopped_at=NULL WHERE website_brochure_leads.last_attempt<=? RETURNING id`)
  .bind(id,email,name,await hash(confirm),await hash(unsubscribe),now+48*3600000,now,now,consentVersion,JSON.stringify({phone,vanLabel:String(input.vanLabel||'').slice(0,300)}),now-60000).first<{id:string}>();
  if(!lead)return reply({message:'Please wait a minute before requesting another confirmation. Check your inbox and spam folder.'},429);
- const body=['Hi '+name.split(/\s+/)[0]+',','','Please confirm your email to receive the Tekoto brochure, layouts and specifications:','',base+'/brochure/confirm?t='+confirm,'','This link expires in 48 hours. Your brochure will be sent after you confirm. You also requested Tekoto product follow-up emails; you can unsubscribe at any time.','If you did not make this request, ignore this message. This email only confirms your brochure request and does not take any payment.','','Tekoto · Heartoid Ltd · info@tekoto.com'].join('\n');
- const sent=await sendDocumentMail(email,'Confirm your email for the Tekoto brochure',body,'brochure-confirm-'+id);
- if(!sent)return reply({message:'We could not send the confirmation email. Please try again in a minute or contact info@tekoto.com.'},503);
- await db().prepare('UPDATE website_brochure_leads SET verification_sent_at=? WHERE id=?').bind(Date.now(),id).run();
+ // No confirmation step: the request itself starts the brochure email (sent by the Klaviyo lead flow).
+ await db().prepare('UPDATE website_brochure_leads SET verification_sent_at=?,verified_at=? WHERE id=?').bind(now,now,id).run();
+ const saved=await findLead(confirm);
+ const sent=saved?await sendBrochure(saved):false;
+ if(!sent)return reply({message:'We could not send your brochure. Please try again in a minute or contact info@tekoto.com.'},503);
  return reply({sent:true,reference:id});
 }
 export async function sendBrochure(lead:Lead){

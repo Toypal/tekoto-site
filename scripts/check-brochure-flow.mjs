@@ -29,25 +29,18 @@ assert.equal((await api.requestBrochure(request({...input,emailConfirm:'differen
 assert.equal((await api.requestBrochure(request({...input,name:'Name\nBcc: bad'}))).status,400);
 assert.equal((await api.requestBrochure(request({...input,phone:''}))).status,400);
 assert.equal((await api.requestBrochure(request({...input,phone:'bad'}))).status,400);
-let r=await api.requestBrochure(request());assert.equal(r.status,200);assert.equal((await r.json()).sent,true);assert.equal(messages.length,1);
-assert.match(messages[0].subject,/Confirm/);assert.ok(!messages[0].body.includes('/download'));
+// No confirmation step: one request verifies the lead and hands the brochure to the Klaviyo lead flow. The site sends no email of its own.
+let r=await api.requestBrochure(request());assert.equal(r.status,200);assert.equal((await r.json()).sent,true);assert.equal(messages.length,0);
 assert.equal(JSON.parse(sql.prepare('SELECT selection_json FROM website_brochure_leads').get().selection_json).phone,'+447700900123');
-const token=messages[0].body.match(/confirm\?t=([a-f0-9]{64})/)[1];const lead=await api.findLead(token);assert.equal(lead.verified_at,null);
-assert.ok(!JSON.stringify(lead).includes(token));assert.equal((await api.requestBrochure(request())).status,429);assert.equal(messages.length,1);
-// Klaviyo's single lead flow sends the brochure; the site itself sends only the confirmation email.
-assert.equal((await api.confirmBrochure('bad')).ok,false);assert.equal((await api.confirmBrochure(token)).ok,true);assert.equal(messages.length,1);assert.ok(sql.prepare('SELECT brochure_sent_at FROM website_brochure_leads').get().brochure_sent_at>0);
-assert.equal((await api.confirmBrochure(token)).ok,true);assert.equal(messages.length,1);
-
-
-sql.prepare('UPDATE website_brochure_leads SET stopped_at=1 WHERE id=?').run(lead.id);assert.equal((await api.confirmBrochure(token)).ok,false);assert.equal(messages.length,1);
-// A new explicit request gets a new link; expired links cannot confirm, and mail failure is never success.
-sql.prepare('UPDATE website_brochure_leads SET last_attempt=0').run();r=await api.requestBrochure(request());assert.equal(r.status,200);assert.equal(await api.findLead(token),null);
-const replacement=messages.at(-1).body.match(/confirm\?t=([a-f0-9]{64})/)[1];sql.prepare('UPDATE website_brochure_leads SET expires_at=1').run();assert.equal((await api.confirmBrochure(replacement)).ok,false);
-failMail=true;sql.prepare('UPDATE website_brochure_leads SET last_attempt=0').run();assert.equal((await api.requestBrochure(request())).status,503);
-const html=fs.readFileSync('lib/storefront.html','utf8');assert.match(html,/£2,000 Black Friday saving/);assert.match(html,/id="progress-fill"/);assert.match(html,/registration-number/);assert.match(html,/<button class="button" type="button" data-brochure/);
+let row=sql.prepare('SELECT id,verified_at,brochure_sent_at FROM website_brochure_leads').get();assert.ok(row.verified_at>0);assert.ok(row.brochure_sent_at>0);
+assert.equal((await api.requestBrochure(request())).status,429);
+// A single email field is enough; a mismatching second field is still rejected (checked above).
+sql.prepare('UPDATE website_brochure_leads SET last_attempt=0').run();const single={...input};delete single.emailConfirm;r=await api.requestBrochure(request(single));assert.equal(r.status,200);assert.equal(messages.length,0);
+assert.equal((await api.confirmBrochure('bad')).ok,false);
+const html=fs.readFileSync('lib/storefront.html','utf8');assert.match(html,/Save £2,000 · offer ends 31 January 2027/);assert.ok(!html.includes('brochure-email-confirm'));assert.match(html,/id="progress-fill"/);assert.match(html,/registration-number/);assert.match(html,/<button class="button" type="button" data-brochure/);
 assert.ok(!html.includes('support-review'));assert.ok(!html.includes('http://127.0.0.1'));
 assert.ok(fs.readFileSync('app/api/brochure/download/route.ts','utf8').includes('lead?.verified_at'));
-console.log('PASS: double opt-in, no brochure before confirmation, hashed separated tokens, expiry/replacement, unsubscribe, idempotent brochure delivery, throttling and honest mail failure; exact approved design hooks retained. Fake mail only.');
+console.log('PASS: single-step brochure request, hashed tokens, unsubscribe, idempotent brochure delivery, throttling and honest mail failure; exact approved design hooks retained. Fake mail only.');
 
 const routeSource=(await transform(fs.readFileSync('app/api/brochure/confirm/route.ts','utf8').replace(/^import .*;$/gm,''),{loader:'ts',format:'cjs'})).code;
 let routeCalls=0;

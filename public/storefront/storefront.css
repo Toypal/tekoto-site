@@ -234,3 +234,8 @@ html:fullscreen body, body:has(.walkthrough-player.is-expanded) { overflow: hidd
 #photo-dialog .gallery-bar{flex:none}
 #photo-dialog .gallery-bar button{background:var(--dark);border-color:var(--dark);color:#fff;min-width:52px;min-height:52px;font-size:1.9rem}
 #photo-dialog .gallery-bar button:hover{opacity:.85}
+.hero-plan{margin:14px 0 20px;max-width:560px}.hero-plan-lead{margin:0 0 10px;font-size:.98rem;line-height:1.45}.hero-plan-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px;padding:0}.hero-plan-steps li{border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:8px 6px;text-align:center}.hero-plan-steps b{display:block;font-size:.98rem}.hero-plan-steps span{display:block;font-size:.74rem;opacity:.85}.hero-assurances{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;font-size:.86rem}.hero-assurances li::before{content:"✓ ";color:var(--green);font-weight:700}
+@media(max-width:780px){.hero-plan-steps{grid-template-columns:repeat(2,1fr)}}
+.site-assurance{padding:48px 24px;max-width:1080px;margin:0 auto}.assurance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}.assurance-grid>div{border:1px solid var(--line,#dfe6e3);border-radius:10px;padding:18px;background:#fff}.assurance-grid h3{margin:0 0 6px;font-size:1.02rem}.assurance-grid p{margin:0;font-size:.93rem;line-height:1.45}.assurance-contact{margin-top:18px}
+@media(max-width:900px){.assurance-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.assurance-grid{grid-template-columns:1fr}}
+.hero-plan .refundable{color:var(--green)}
