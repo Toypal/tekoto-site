@@ -9,6 +9,10 @@
   "rules": [{ "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }],
   "assets": { "directory": "../dist/client", "binding": "ASSETS" },
   "workers_dev": true,
+  "routes": [
+    { "pattern": "tekoto.com", "custom_domain": true },
+    { "pattern": "www.tekoto.com", "custom_domain": true }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
@@ -20,8 +24,8 @@
   "vars": {
     "META_TEKOTO_PIXEL_ID": "1480411273955175",
     // Safe values for the test copy: no Klaviyo events, checkout closed.
-    "TEKOTO_CHECKOUT_OPEN": "false",
-    "TEKOTO_FUNNEL_MODE": "paused"
+    "TEKOTO_CHECKOUT_OPEN": "true",
+    "TEKOTO_FUNNEL_MODE": "live"
   },
   "observability": { "enabled": true }
 }
