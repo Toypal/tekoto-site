@@ -147,7 +147,7 @@ const VANS = [
     "yearFrom": 2014,
     "yearTo": 2026,
     "body": "L2H2",
-    "drive": "AWD",
+    "drive": "RWD/AWD",
     "wheels": "SRW • 350",
     "doorHeight": 1648.0,
     "doorWidth": 1565.0,
@@ -160,7 +160,7 @@ const VANS = [
     "additionalSource": "https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/cars/BRO-transit_van_25.5MY.pdf#page=11",
     "sourceRow": 16,
     "years": "2014–2026",
-    "variant": "L2H2 · AWD · SRW • 350"
+    "variant": "L2H2 · RWD/AWD · SRW • 350"
   },
   {
     "id": "v061@2014-2026",
@@ -193,7 +193,7 @@ const VANS = [
     "yearFrom": 2014,
     "yearTo": 2026,
     "body": "L2H3",
-    "drive": "AWD",
+    "drive": "RWD/AWD",
     "wheels": "SRW • 350",
     "doorHeight": 1887.0,
     "doorWidth": 1565.0,
@@ -206,7 +206,7 @@ const VANS = [
     "additionalSource": "https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/cars/BRO-transit_van_25.5MY.pdf#page=11",
     "sourceRow": 18,
     "years": "2014–2026",
-    "variant": "L2H3 · AWD · SRW • 350"
+    "variant": "L2H3 · RWD/AWD · SRW • 350"
   },
   {
     "id": "v063@2014-2026",
@@ -239,7 +239,7 @@ const VANS = [
     "yearFrom": 2014,
     "yearTo": 2026,
     "body": "L3H2",
-    "drive": "AWD",
+    "drive": "RWD/AWD",
     "wheels": "SRW • 350",
     "doorHeight": 1648.0,
     "doorWidth": 1565.0,
@@ -252,7 +252,7 @@ const VANS = [
     "additionalSource": "https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/cars/BRO-transit_van_25.5MY.pdf#page=11",
     "sourceRow": 20,
     "years": "2014–2026",
-    "variant": "L3H2 · AWD · SRW • 350"
+    "variant": "L3H2 · RWD/AWD · SRW • 350"
   },
   {
     "id": "v065@2014-2026",
@@ -285,7 +285,7 @@ const VANS = [
     "yearFrom": 2014,
     "yearTo": 2026,
     "body": "L3H3",
-    "drive": "AWD",
+    "drive": "RWD/AWD",
     "wheels": "SRW • 350",
     "doorHeight": 1887.0,
     "doorWidth": 1565.0,
@@ -298,7 +298,7 @@ const VANS = [
     "additionalSource": "https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/cars/BRO-transit_van_25.5MY.pdf#page=11",
     "sourceRow": 22,
     "years": "2014–2026",
-    "variant": "L3H3 · AWD · SRW • 350"
+    "variant": "L3H3 · RWD/AWD · SRW • 350"
   },
   {
     "id": "v067@2014-2026",
@@ -331,7 +331,7 @@ const VANS = [
     "yearFrom": 2025,
     "yearTo": 2025,
     "body": "L4H3",
-    "drive": "AWD",
+    "drive": "RWD/AWD",
     "wheels": "SRW • 350",
     "doorHeight": 1887.0,
     "doorWidth": 1565.0,
@@ -344,7 +344,7 @@ const VANS = [
     "additionalSource": "https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/cars/BRO-transit_van_25.5MY.pdf#page=11",
     "sourceRow": 24,
     "years": "2025–2025",
-    "variant": "L4H3 · AWD · SRW • 350"
+    "variant": "L4H3 · RWD/AWD · SRW • 350"
   },
   {
     "id": "v204@2010-2018",
