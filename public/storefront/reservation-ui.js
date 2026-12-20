@@ -38,7 +38,7 @@
  }
  for(const card of document.querySelectorAll('[data-reservation-plan]'))card.addEventListener('click',()=>{
   if(card.disabled||!R.offer(card.dataset.reservationPlan).available)return;
-  if(selectedPlan!==card.dataset.reservationPlan){selectedPlan=card.dataset.reservationPlan;try{sessionStorage.setItem('tekoto-reservation-plan',selectedPlan)}catch{}checkoutId=null;for(const input of form.querySelectorAll('input[type="checkbox"][required]'))input.checked=false;status.textContent='';}
+  if(selectedPlan!==card.dataset.reservationPlan){selectedPlan=card.dataset.reservationPlan;window.TekoToTracking?.event('add_to_cart',{currency:'GBP',value:99,content_name:'Tekoto reservation · '+selectedPlan,content_type:'product',content_ids:['tekoto-reservation-'+selectedPlan]});try{sessionStorage.setItem('tekoto-reservation-plan',selectedPlan)}catch{}checkoutId=null;for(const input of form.querySelectorAll('input[type="checkbox"][required]'))input.checked=false;status.textContent='';}
   render();
   requestAnimationFrame(()=>{$('#reservation-payment-box').focus({preventScroll:true});$('#reservation-payment-box').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
  });

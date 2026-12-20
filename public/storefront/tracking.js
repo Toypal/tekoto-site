@@ -151,7 +151,7 @@
     // a second browser purchase against the payment webhook.
     if (!skip_google && analyticsReady && choice?.analytics && !(name==='purchase'&&parameters.purchase_transport==='server')) window.gtag('event', name, {...parameters,...typeof event_callback==='function'?{event_callback}:{},send_to:config.ga4MeasurementId,page_location:safeLocation(),business:'Tekoto'});
     if (!skip_meta && marketingReady && choice?.marketing) {
-      const metaNames={view_item:'ViewContent',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',add_payment_info:'AddPaymentInfo',purchase:'Purchase'};
+      const metaNames={view_item:'ViewContent',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',add_payment_info:'AddPaymentInfo',purchase:'Purchase',generate_lead:'Lead'};
       const meta=metaNames[name];
       if (meta) window.fbq('track',meta,parameters,parameters.event_id?{eventID:parameters.event_id}:undefined);
       else window.fbq('trackCustom',name==='test_purchase'?'TestPurchase':name,parameters,parameters.event_id?{eventID:parameters.event_id}:undefined);
