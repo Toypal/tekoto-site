@@ -10,9 +10,9 @@ export async function ensureReservationAccess(queue:number,attempt:string,email:
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.TEKOTO_MAIL_WEBHOOK_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
  const raw=hex(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode('tekoto-reservation-account-access:'+queue+':'+attempt+':'+email.toLowerCase()))),hash=await digest(raw),now=new Date().toISOString();
  await db().prepare('INSERT INTO customer_access_links(token_hash,queue_number,email,created_at,expires_at) VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING').bind(hash,queue,email.toLowerCase(),now,new Date(Date.now()+72*3600000).toISOString()).run();
- return queueMail('reservation-'+queue+'-account-access',queue,email,'Your Tekoto account · secure sign-in link',[
- 'Hi '+name.trim().split(/\s+/)[0]+',','','Your private Tekoto account is ready. Your payment receipt is sent separately.','','OPEN YOUR ACCOUNT','https://tekoto.com/my-tekoto/access?t='+raw,'','Select “Open my Tekoto account” on that page to sign in. No password is needed. This link can be used once and expires after 72 hours. Keep it private.','','Your account shows your included two-module system, payment due dates, receipts, and production and delivery updates. Each payment is marked paid when verified.','','Your payment email: '+email,'Reservation #'+queue,'','If this link has expired or you return later, visit https://tekoto.com/my-tekoto and request a new sign-in code using your payment email.','','Tekoto · Heartoid Ltd · info@tekoto.com'
- ].join('\n'));
+ return queueMail('reservation-'+queue+'-account-access',queue,email,'Open your Tekoto account: your secure sign-in link',[
+ 'Your private Tekoto account is ready. It shows your camper kit, payment due dates, receipts, and production and delivery updates.','Select “Open my Tekoto account” on that page to sign in. No password is needed. This link can be used once and expires after 72 hours. Keep it private.','Each payment is marked paid when verified. Your payment receipt is sent separately.','Your payment email: '+email+'\nReservation #'+queue,'If this link has expired or you return later, visit https://tekoto.com/my-tekoto and request a new sign-in code using your payment email.'
+ ].join('\n\n'),{hi:name,action:['Open your account','https://tekoto.com/my-tekoto/access?t='+raw]});
 }
 export async function accessLink(raw:string){
  if(!/^[a-f0-9]{64}$/.test(raw))return null;

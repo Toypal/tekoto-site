@@ -4,7 +4,7 @@ const OWNER_INBOX = 'info@tekoto.com';
 
 function doPost(e) {
   const reply = value => ContentService.createTextOutput(value);
-  if (!e || !e.postData || !e.postData.contents || e.postData.contents.length > 100000) return reply('invalid');
+  if (!e || !e.postData || !e.postData.contents || e.postData.contents.length > 200000) return reply('invalid');
   let data;
   try { data = JSON.parse(e.postData.contents); } catch (_) { return reply('invalid'); }
   const key = PropertiesService.getScriptProperties().getProperty('TEKOTO_SHARED_SECRET');
@@ -23,7 +23,13 @@ function doPost(e) {
       const properties = PropertiesService.getScriptProperties();
       const key = 'mail_' + deliveryKey;
       if (properties.getProperty(key)) return reply('sent');
-      MailApp.sendEmail({to, subject: clean(data.subject), body: data.body, name: 'Tekoto', replyTo: OWNER_INBOX});
+      const mail = {to, subject: clean(data.subject), body: data.body, name: 'Tekoto', replyTo: OWNER_INBOX};
+      // Optional branded version; the plain text body is always sent as well.
+      if (typeof data.html === 'string' && data.html && data.html.length <= 100000) mail.htmlBody = data.html;
+      // Owner alerts only: reply straight to the customer who wrote in.
+      const replyTo = clean(data.replyTo).toLowerCase();
+      if (to === OWNER_INBOX && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo) && replyTo.length <= 254) mail.replyTo = replyTo;
+      MailApp.sendEmail(mail);
       properties.setProperty(key, new Date().toISOString());
       return reply('sent');
     } finally { lock.releaseLock(); }
@@ -34,14 +40,20 @@ function doPost(e) {
     const loginId = clean(data.loginId);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to) || to.length > 254 || !/^\d{6}$/.test(code)) return reply('invalid');
     const codeUrl = /^[0-9a-f-]{36}$/.test(loginId) ? 'https://tekoto.com/my-tekoto?login=' + loginId : 'https://tekoto.com/my-tekoto';
-    MailApp.sendEmail({ to, subject: 'Your Tekoto sign-in code', body: [
+    MailApp.sendEmail({ to, subject: 'Your Tekoto sign-in code: open your account', body: [
+      'Hi,',
+      '',
       'Your one-time Tekoto sign-in code is: ' + code,
       '',
-      'Open this link and enter the six-digit code: ' + codeUrl,
+      'Enter your code: ' + codeUrl,
+      '',
       'The code expires in 10 minutes. The link works in another browser or on your phone.',
       'If you did not request this code, ignore this email.',
       '',
-      'Tekoto · Heartoid Ltd'
+      'Questions? Reply to this email, WhatsApp us on +44 7355 468973 (https://wa.me/447355468973) or book a 15-minute call: https://cal.com/tekoto-van-camper-consultation/15min?cal.tz=Europe/London',
+      'Sam, Tekoto',
+      '',
+      'Heartoid Ltd, company 14102802'
     ].join('\n'), name: 'Tekoto', replyTo: OWNER_INBOX });
     return reply('sent');
   }

@@ -80,7 +80,8 @@ export async function receiveCal(request:Request){
  const label=parsed.event==='BOOKING_RESCHEDULED'?'Appointment rescheduled':b.status==='cancelled'?'Appointment cancelled':b.status==='no_show'?'Missed appointment':'New appointment';
  await database.prepare('INSERT INTO funnel_attention(id,title,body,href,created_at) VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING').bind('cal:'+id,label+' · '+b.name,new Date(b.start_at).toLocaleString('en-GB',{timeZone:'Europe/London'}),'/admin/email-flow#booking-'+b.uid,now).run();
  await queueFunnelSignal('booking_updated',id,b.email,b.name,{booking_uid:b.uid,event:parsed.event});
- if(funnelLive())await queueMail('cal-owner-'+id,0,'info@tekoto.com','Tekoto '+label.toLowerCase(),[b.name,b.email,new Date(b.start_at).toLocaleString('en-GB',{timeZone:'Europe/London'}),'Duration: 15 minutes','Manage: https://tekoto.com/admin/email-flow#booking-'+b.uid].join('\n'));
+ if(funnelLive()){let phone=b.phone;if(!phone){await ensureBookingPhones();phone=(await database.prepare('SELECT phone FROM funnel_booking_phones WHERE uid=?').bind(b.uid).first<{phone:string}>())?.phone;}
+ await queueMail('cal-owner-'+id,0,'info@tekoto.com','Tekoto '+label.toLowerCase(),[b.name,b.email,'Phone: '+(phone||'not provided'),new Date(b.start_at).toLocaleString('en-GB',{timeZone:'Europe/London'}),'Duration: 15 minutes','Manage: https://tekoto.com/admin/email-flow#booking-'+b.uid].join('\n'));}
  }
  await database.prepare("UPDATE funnel_inbox SET status='processed' WHERE id=?").bind(id).run();
  return Response.json({received:true,updated:!!saved,paused:!funnelLive()});
