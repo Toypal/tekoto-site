@@ -102,7 +102,9 @@ export async function dispatchFunnel(batchSize=3){
  try{
  const s=await contactState(j.email),providerAddress=contactKey(j.email);
  if(j.kind==='brochure_delivered'&&!s.eligible){await database.prepare("UPDATE funnel_outbox SET status='suppressed',updated_at=? WHERE id=?").bind(now,j.id).run();return;}
- const data=JSON.parse(j.payload_json),properties={tekoto_source:s.source,tekoto_permission_basis:s.permissionBasis,tekoto_marketing_permission:s.confirmed&&!s.stopped?'confirmed':'not_recorded',tekoto_nurture_paused:!s.eligible,tekoto_reserved:s.paid,tekoto_call_pending:s.callPending,tekoto_black_friday_deadline:'2027-01-31T23:59:59+00:00',...(j.kind==='brochure_delivered'&&data.already_delivered?{tekoto_brochure_sent:true}:{})};
+ // A booked call awaiting its outcome pauses nurture; cancellation clears the call flag,
+ // while consent, reservation and owner holds still decide whether nurture resumes.
+ const data=JSON.parse(j.payload_json),properties={tekoto_source:s.source,tekoto_permission_basis:s.permissionBasis,tekoto_marketing_permission:s.confirmed&&!s.stopped?'confirmed':'not_recorded',tekoto_nurture_paused:!s.eligible,tekoto_reserved:s.paid,tekoto_call_pending:s.callPending,tekoto_call_booked:s.callPending,tekoto_black_friday_deadline:'2027-01-31T23:59:59+00:00',...(j.kind==='brochure_delivered'&&data.already_delivered?{tekoto_brochure_sent:true}:{})};
  // Owner-confirmed permission is explicit provenance, not invented form wording.
  // Provider suppressions and contact opt-outs remain authoritative.
  const imported=await klaviyo('profile-import','POST',{data:{type:'profile',attributes:{email:providerAddress,first_name:j.name.split(/\s+/)[0]||undefined,properties}}},deadline);

@@ -59,3 +59,11 @@ assert.ok(ownerContacts.every(c=>c.permissionState==='confirmed'));
 const optedOut=contacts.brochureContacts([],[{email:'meta@fixture.invalid',name:'Meta',requested_at:1,stopped_at:1}], [{lead_id:'fixture',email:'meta@fixture.invalid',created_at:when}]);
 assert.equal(optedOut[0].permissionState,'stopped');
 console.log('PASS: owner-confirmed Meta, Tally and earlier website permission, with explicit provenance and opt-out precedence.');
+// A booked call marks the profile and pauses nurture; cancelling clears both for an otherwise eligible contact.
+env.TEKOTO_FUNNEL_MODE='live';sql.exec('DELETE FROM funnel_outbox;DELETE FROM funnel_contact_holds;');
+const profile=()=>calls.filter(c=>c.url.endsWith('/profile-import')).at(-1).body.data.attributes.properties;
+await service.receiveCal(await request(fixture('BOOKING_CREATED','call-flag','2026-12-05T10:00:00.000Z')));await service.dispatchFunnel();
+assert.equal(profile().tekoto_call_booked,true);assert.equal(profile().tekoto_nurture_paused,true);
+await service.receiveCal(await request(fixture('BOOKING_CANCELLED','call-flag','2026-12-05T11:00:00.000Z')));await service.dispatchFunnel();
+assert.equal(profile().tekoto_call_booked,false);assert.equal(profile().tekoto_nurture_paused,false);
+env.TEKOTO_FUNNEL_MODE='paused';
