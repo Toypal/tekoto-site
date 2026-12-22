@@ -1,14 +1,13 @@
 {
-  "version": "2026-12-06-final-v1",
+  "version": "2026-12-22-v2",
   "pages": 14,
-  "bytes": 5518132,
-  "sha256": "89637543d02ce073cb10fe82b5f3d7482796dbb97c78c6818202595f412fefdf",
-  "finalised_on": "2026-12-06",
+  "bytes": 4252998,
+  "sha256": "ef92166aec8b3006474849de9ed39cdfd72519668ffcf9fed26af25196830b10",
+  "finalised_on": "2026-12-22",
   "green_cover_and_closing": true,
   "logo": "Transparent white-and-lime vector, traced from approved original logo geometry",
   "original_logo_sha256": "da2ed977aa771176c36d23d0f0d0b0ff1fdafa4429de52ce2998cdce5948ebfa",
-  "offer": "Black Friday £7,995 incl VAT; £99 by 31 January 2027 holds discount seven calendar days; standard £9,995",
-  "retained_product_images": 47,
-  "retained_links": 4,
+  "offer": "£7,995 incl VAT, save £2,000; £99 by 31 January 2027 holds the price seven calendar days; standard £9,995",
+  "retained_links": 6,
   "optional_extra": "Optional extra: bunk bed, £620 (not included in the £7,995 price)"
 }
