@@ -7,6 +7,11 @@ import {dispatchFunnel} from '../lib/email-funnel';
 export default {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const url = new URL(request.url);
+    // One address for search engines: www goes to tekoto.com (page loads only, so form posts are untouched).
+    if (url.hostname === 'www.tekoto.com' && ['GET','HEAD'].includes(request.method)) {
+      url.hostname = 'tekoto.com';
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === '/' && ['GET','HEAD'].includes(request.method)) {
       return new Response(request.method === 'HEAD' ? null : storefront, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
     }

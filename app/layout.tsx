@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Tekoto · Your van. More possibilities.",
+  icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/icons/tekoto-48.png", sizes: "48x48", type: "image/png" }, { url: "/icons/tekoto-96.png", sizes: "96x96", type: "image/png" }, { url: "/icons/tekoto-192.png", sizes: "192x192", type: "image/png" }], apple: "/icons/apple-touch-icon.png" },
   description: "Explore the Tekoto removable camper system. Check your van and reserve a queue place for £99. Allow about 90 days from the start of batch production to UK port arrival; handover follows clearance.",
 };
 
