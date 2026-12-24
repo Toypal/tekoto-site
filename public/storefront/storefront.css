@@ -249,3 +249,16 @@ html:fullscreen body, body:has(.walkthrough-player.is-expanded) { overflow: hidd
 .hero-values{list-style:none;display:grid;gap:6px;margin:10px 0 14px;padding:0;max-width:520px;font-size:1rem;font-weight:600}
 .hero-values li{padding-left:1.5em;position:relative}
 .hero-values li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+
+.hero .hero-copy h1{max-width:680px}
+.hero-copy>p.hero-sub{font-size:clamp(1.25rem,3.4vw,1.6rem);font-weight:600;line-height:1.25;max-width:620px;margin:0 0 8px}
+.hero-copy>p.hero-note{font-size:1rem;max-width:620px;margin:0 0 14px}
+.site-values{background:var(--dark);color:#fff;padding:64px 24px}
+.site-values>*{max-width:1080px;margin-left:auto;margin-right:auto}
+.site-values .eyebrow{color:var(--green)}
+.site-values h2{color:#fff;margin-bottom:28px}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px}
+.values-grid h3{margin:0 0 8px;font-size:clamp(1.25rem,2.4vw,1.55rem);line-height:1.2;color:var(--green)}
+.values-grid p{margin:0;font-size:1rem;line-height:1.5;color:#e6efee}
+@media(max-width:900px){.values-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.values-grid{grid-template-columns:1fr}.site-values{padding:44px 5%}}
