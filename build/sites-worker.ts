@@ -4,6 +4,21 @@ import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 import {dispatchFunnel} from '../lib/email-funnel';
 
+
+const swap = (html:string, from:string, to:string) => { if (!html.includes(from)) throw new Error('van fit page: missing '+from.slice(0,40)); return html.replace(from, to); };
+const fitTitle = 'Will Tekoto fit my van? Van fit check | Tekoto';
+const fitDescription = 'Check in a minute whether the Tekoto removable camper kit fits your van. Enter your UK registration or pick your make, model and year: Sprinter, Transit, Crafter, Ducato, Relay, Boxer, Movano, Master and more.';
+const vanFitPage = [
+  ['<title>Tekoto | Your everyday van. Your next escape.</title>', '<title>'+fitTitle+'</title>'],
+  ['content="Tekoto is a removable two-module camper interior for large vans: bed, kitchen, shower and living space. £7,995 including VAT, reserve for £99. Check if it fits your van."', 'content="'+fitDescription+'"'],
+  ['<link rel="canonical" href="https://tekoto.com/">', '<link rel="canonical" href="https://tekoto.com/van-fit">'],
+  ['<meta property="og:title" content="Tekoto | Your everyday van. Your next escape.">', '<meta property="og:title" content="'+fitTitle+'">'],
+  ['<meta property="og:url" content="https://tekoto.com/">', '<meta property="og:url" content="https://tekoto.com/van-fit">'],
+  ['<div data-page="0">', '<div data-page="0" hidden>'],
+  ['<div data-page="1" hidden>', '<div data-page="1">'],
+  ['<p class="lead">Enter your UK registration, or choose your van below.</p>', '<p class="lead">Enter your UK registration, or choose your van below.</p><p class="small">The check covers the Mercedes-Benz Sprinter, Ford Transit, Volkswagen Crafter, MAN TGE, Fiat Ducato, Citroën Relay, Peugeot Boxer, Vauxhall Movano, Renault Master, Iveco Daily and Nissan Interstar, by model year and body size. Compact vans such as the Vauxhall Vivaro and Peugeot Expert are too small for the kit.</p>'],
+].reduce((html, [from, to]) => swap(html, from, to), storefront);
+
 export default {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const url = new URL(request.url);
@@ -11,6 +26,11 @@ export default {
     if (url.hostname === 'www.tekoto.com' && ['GET','HEAD'].includes(request.method)) {
       url.hostname = 'tekoto.com';
       return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname === '/van-fit/' && ['GET','HEAD'].includes(request.method)) return Response.redirect('https://'+url.host+'/van-fit', 301);
+    // The van fit check has its own address so search engines can list it as a separate page.
+    if (url.pathname === '/van-fit' && ['GET','HEAD'].includes(request.method)) {
+      return new Response(request.method === 'HEAD' ? null : vanFitPage, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
     }
     if (url.pathname === '/' && ['GET','HEAD'].includes(request.method)) {
       return new Response(request.method === 'HEAD' ? null : storefront, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});

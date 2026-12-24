@@ -10,7 +10,7 @@
   let marketingReady = false;
   let adsReady = false, adsPage = '';
   const adsConsent = () => {const c=window.TekoToPrivacy?.get()||choice;return c?.marketing===true && c?.openaiAds===true;};
-  const adsSurface = () => ['/', '/catalogue','/checkout-result'].includes(location.pathname) && !new URLSearchParams(location.search).has('test');
+  const adsSurface = () => ['/', '/van-fit', '/catalogue','/checkout-result'].includes(location.pathname) && !new URLSearchParams(location.search).has('test');
   function startAds(ids) {
     if(adsReady || !ids.openaiAdsPixelId || !adsConsent() || !adsSurface())return;
     try {
