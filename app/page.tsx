@@ -5,7 +5,7 @@ import CatalogueInvite from "./catalogue-invite";
 export default function Home() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
-    <div className="demo-bar"><span>TEKOTO UK</span><span>Removable camper interiors</span></div>
+    <div className="demo-bar"><span>TEKOTO UK</span><span>A camper in minutes, not months.</span></div>
     <header className="site-header">
       <a href="#home" className="brand" aria-label="Tekoto home"><strong>Tek</strong><span>oto</span></a>
     </header>
