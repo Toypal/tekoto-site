@@ -1,13 +1,14 @@
 {
-  "version": "2026-12-22-v2",
-  "pages": 14,
-  "bytes": 4252998,
-  "sha256": "ef92166aec8b3006474849de9ed39cdfd72519668ffcf9fed26af25196830b10",
-  "finalised_on": "2026-12-22",
+  "version": "2026-12-24-v3",
+  "pages": 15,
+  "bytes": 4362483,
+  "sha256": "401c6e37db5cf0f43bf3e9ab4031655fa5fb52c8879afa8a46708bad3eeee503",
+  "finalised_on": "2026-12-24",
   "green_cover_and_closing": true,
   "logo": "Transparent white-and-lime vector, traced from approved original logo geometry",
   "original_logo_sha256": "da2ed977aa771176c36d23d0f0d0b0ff1fdafa4429de52ce2998cdce5948ebfa",
   "offer": "£7,995 incl VAT, save £2,000; £99 by 31 January 2027 holds the price seven calendar days; standard £9,995",
   "retained_links": 6,
-  "optional_extra": "Optional extra: bunk bed, £620 (not included in the £7,995 price)"
+  "optional_extra": "Optional extra: bunk bed, £620 (not included in the £7,995 price)",
+  "value_proposition": "Cover: A full camper in minutes, not months. Page 3: build it yourself or skip the build."
 }
