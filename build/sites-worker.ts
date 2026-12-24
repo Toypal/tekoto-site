@@ -9,10 +9,10 @@ const swap = (html:string, from:string, to:string) => { if (!html.includes(from)
 const fitTitle = 'Will Tekoto fit my van? Van fit check | Tekoto';
 const fitDescription = 'Check in a minute whether the Tekoto removable camper kit fits your van. Enter your UK registration or pick your make, model and year: Sprinter, Transit, Crafter, Ducato, Relay, Boxer, Movano, Master and more.';
 const vanFitPage = [
-  ['<title>Tekoto | Your everyday van. Your next escape.</title>', '<title>'+fitTitle+'</title>'],
+  ['<title>Tekoto | A camper van in minutes, not months</title>', '<title>'+fitTitle+'</title>'],
   ['content="Tekoto is a removable two-module camper interior for large vans: bed, kitchen, shower and living space. £7,995 including VAT, reserve for £99. Check if it fits your van."', 'content="'+fitDescription+'"'],
   ['<link rel="canonical" href="https://tekoto.com/">', '<link rel="canonical" href="https://tekoto.com/van-fit">'],
-  ['<meta property="og:title" content="Tekoto | Your everyday van. Your next escape.">', '<meta property="og:title" content="'+fitTitle+'">'],
+  ['<meta property="og:title" content="Tekoto | A camper van in minutes, not months">', '<meta property="og:title" content="'+fitTitle+'">'],
   ['<meta property="og:url" content="https://tekoto.com/">', '<meta property="og:url" content="https://tekoto.com/van-fit">'],
   ['<div data-page="0">', '<div data-page="0" hidden>'],
   ['<div data-page="1" hidden>', '<div data-page="1">'],
