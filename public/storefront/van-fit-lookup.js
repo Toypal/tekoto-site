@@ -1,6 +1,6 @@
 /* Exact reproduction of the website workbook's catalogue consensus and four-dimension fallback. */
 (function(root){'use strict';
-const MIN={doorHeight:1740,doorWidth:1320,archGap:1320,loadLength:2800};
+const MIN={doorHeight:1740,doorWidth:1320,archGap:1320,loadLength:2820};
 function evaluate(input,rows){
  const measures=input.measurements||{},values=Object.keys(MIN).map(k=>measures[k]);
  if(values.every(v=>typeof v==='number'&&Number.isFinite(v))){if(values.some(v=>v<=0))return {status:'measurements',title:'Check the measurements.',canContinue:false};const fits=Object.keys(MIN).every(k=>measures[k]>=MIN[k]);return {status:fits?'fits':'does_not_fit',title:fits?'It fits.':'This van does not fit.',canContinue:fits,basis:'Four clear measurements',row:{id:'measured:'+Object.keys(MIN).map(k=>measures[k]).join('-'),make:input.make||'',model:input.model||'Your van',years:input.year?String(input.year):'',variant:'Measured clear space',verdict:fits?'Fits':'Does not fit',measurements:{...measures},basis:'Four clear measurements',minimums:{...MIN}}};}
