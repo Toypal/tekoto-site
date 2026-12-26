@@ -112,3 +112,10 @@ box.addEventListener('change',function(e){var t=e.target;if(!t||t.name!=='checko
 function on(n){pins.forEach(function(p){p.classList.toggle('is-on',p.dataset.hot===n)});rows.forEach(function(r){r.classList.toggle('is-on',r.dataset.hot===n)})}
 pins.forEach(function(p){p.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();on(p.dataset.hot)})});
 rows.forEach(function(r){r.addEventListener('click',function(){on(r.dataset.hot)})});});})();
+// Photos zoom out gently as they scroll into view (prototype effect).
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=[].slice.call(document.querySelectorAll('[data-zoom],[data-zoom-box] .photo-open img'));if(!els.length)return;var tick=false;
+function run(){tick=false;var H=innerHeight;els.forEach(function(el){var b=(el.closest('[data-zoom-box]')||el.parentElement).getBoundingClientRect();if(b.bottom<0||b.top>H)return;var p=Math.max(0,Math.min(1,(H-b.top)/(H+b.height)));el.style.setProperty('--sc',(1.14-p*0.14).toFixed(3))})}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();})();
+// Big price buttons open the matching dropdown.
+document.querySelectorAll('[data-open-drop]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector('.'+a.dataset.openDrop+' details.drop');if(d)d.open=true})});
