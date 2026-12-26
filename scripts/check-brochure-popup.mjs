@@ -44,7 +44,7 @@ const markup = fs.readFileSync('lib/storefront.html', 'utf8');
 assert.ok(markup.includes('/storefront/exit-brochure.js?v=20261219'));
 assert.ok(fs.readFileSync('public/storefront/app.js', 'utf8').includes("fetch('/api/brochure/request'"));
 const optional = 'Optional extra: bunk bed, £620 (not included in the £7,995 price)';
-assert.ok(markup.includes(optional));
+assert.ok(markup.includes('class="checkout-extras"') && markup.includes('Fold-away child bunk'));
 assert.equal(JSON.parse(fs.readFileSync('lib/brochure-document.json')).optional_extra, optional);
 for (const path of ['public/storefront/support-core.js', 'lib/website-support.cjs']) {
  const source = fs.readFileSync(path, 'utf8');

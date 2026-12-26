@@ -97,3 +97,15 @@ window.addEventListener('resize', stickyPrimary);
 window.addEventListener('hashchange', stickyPrimary);
 document.addEventListener('tekoto:walkthrough-fullscreen', stickyPrimary);
 stickyPrimary();
+// Checkout extras: one option per extra, running total of what was ticked.
+(function(){var box=document.querySelector('.checkout-extras');if(!box)return;var total=box.querySelector('.pick-total');
+function money(p){return '£'+(p/100).toLocaleString('en-GB',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2})}
+box.addEventListener('change',function(e){var t=e.target;if(!t||t.name!=='checkout-extra')return;
+ if(t.checked)box.querySelectorAll('input[name="checkout-extra"][data-group="'+t.dataset.group+'"]').forEach(function(o){if(o!==t)o.checked=false});
+ var sum=0,n=0;box.querySelectorAll('input[name="checkout-extra"]:checked').forEach(function(o){sum+=Number(o.dataset.price)||0;n++});
+ total.hidden=!n;total.textContent=n?(n+(n===1?' extra':' extras')+' chosen: '+money(sum)+' including VAT. Added to your order when you confirm it; nothing extra today.'):'';});})();
+// Room labels: tapping a number highlights its line, and the reverse.
+(function(){document.querySelectorAll('.photo-group').forEach(function(g){var pins=g.querySelectorAll('.hot-pin'),rows=g.querySelectorAll('.hot-list li');if(!pins.length)return;
+function on(n){pins.forEach(function(p){p.classList.toggle('is-on',p.dataset.hot===n)});rows.forEach(function(r){r.classList.toggle('is-on',r.dataset.hot===n)})}
+pins.forEach(function(p){p.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();on(p.dataset.hot)})});
+rows.forEach(function(r){r.addEventListener('click',function(){on(r.dataset.hot)})});});})();

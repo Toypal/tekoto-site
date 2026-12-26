@@ -31,3 +31,12 @@ export function savedPayment(requestJSON:string,amount:number):{payload:any;pric
  if(!Number.isSafeInteger(pricing.baseAmount)||!Number.isSafeInteger(pricing.extrasAmount)||pricing.baseAmount<0||pricing.extrasAmount<0||pricing.baseAmount+pricing.extrasAmount!==amount)throw Error('Saved payment pricing needs review. Do not pay again.');
  return {payload,pricing};
 }
+
+// Extras ticked at the £99 reservation are only a wish list: keep priced catalogue
+// options, one per group, so the account page can pre-select them for the first order payment.
+export function extrasInterest(value:unknown):string[]{
+ if(!Array.isArray(value))return [];
+ const out:string[]=[],groups=new Set<string>();
+ for(const id of value.slice(0,20)){if(typeof id!=='string')continue;const group=catalogue.extras.find(x=>x.options.some(o=>o.id===id&&Number.isSafeInteger(o.price)&&o.price>0));if(!group||groups.has(group.id))continue;groups.add(group.id);out.push(id);}
+ return out;
+}

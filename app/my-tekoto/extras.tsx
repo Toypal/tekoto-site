@@ -1,12 +1,12 @@
 'use client';
 import {createContext,useContext,useMemo,useState,useId,type ReactNode} from 'react';
-import {catalogue,formatGBP,quoteExtras,type ExtraPlan,type ExtraStage} from '../../lib/extras-core';
+import {catalogue,formatGBP,quoteExtras,extrasInterest,type ExtraPlan,type ExtraStage} from '../../lib/extras-core';
 import type {Payment} from '../../lib/reservation-account';
 type Context={schedule:ExtraStage[];paidIds:string[];plans:ExtraPlan[];selected:string[];setSelected:(ids:string[])=>void;locked:boolean;quote:ReturnType<typeof quoteExtras>};
 const ExtrasContext=createContext<Context|null>(null);
 export function useExtras(){const value=useContext(ExtrasContext);if(!value)throw Error('Extras context is required.');return value;}
-export function ExtrasProvider({schedule,paidIds,plans,locked,children}:{schedule:ExtraStage[];paidIds:string[];plans:ExtraPlan[];locked:boolean;children:ReactNode}){
- const [selected,setSelected]=useState<string[]>([]),quote=useMemo(()=>quoteExtras(schedule,paidIds,plans,selected),[schedule,paidIds,plans,selected]);
+export function ExtrasProvider({schedule,paidIds,plans,locked,initial,children}:{schedule:ExtraStage[];paidIds:string[];plans:ExtraPlan[];locked:boolean;initial?:unknown;children:ReactNode}){
+ const [selected,setSelected]=useState<string[]>(()=>plans.length||locked||paidIds.includes('order')?[]:extrasInterest(initial)),quote=useMemo(()=>quoteExtras(schedule,paidIds,plans,selected),[schedule,paidIds,plans,selected]);
  return <ExtrasContext.Provider value={{schedule,paidIds,plans,selected,setSelected,locked,quote}}>{children}</ExtrasContext.Provider>;
 }
 export function StageAmount({id}:{id:string}){const {quote}=useExtras();return <>{formatGBP(quote.schedule.find(s=>s.id===id)?.amount||0)}</>;}

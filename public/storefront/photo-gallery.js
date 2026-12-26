@@ -6,21 +6,21 @@
 (() => {
  const dialog=document.getElementById('photo-dialog'),image=document.getElementById('large-photo'),label=document.getElementById('large-photo-label');
  if(!dialog||!image||!label||typeof dialog.showModal!=='function')return;
- const modules=[
-  {name:'Living & sleeping module',groups:['Sofa & dining','Bed']},
-  {name:'Kitchen & shower module',groups:['Kitchen','Shower','Storage']}
- ];
- const sets=modules.map(()=>[]);
+ // Rooms in page order. Tapping a photo shows that photo first, then the rest of
+ // its room, then every other room in order, each captioned with its room name.
+ const rooms=[];
  document.querySelectorAll('.photo-group').forEach(group=>{
-  const heading=group.querySelector('h3')?.textContent.trim()||'';
-  const at=modules.findIndex(m=>m.groups.includes(heading));
-  if(at<0)return;
+  const heading=group.querySelector('h3')?.textContent.trim()||'Tekoto';
+  const at=rooms.length,entries=[];
   group.querySelectorAll('[data-photo]').forEach(button=>{
-   const entry={src:button.dataset.photo,alt:button.dataset.alt||heading};
-   sets[at].push(entry);button.dataset.galleryModule=String(at);button.dataset.galleryIndex=String(sets[at].length-1);
+   entries.push({src:button.dataset.photo,alt:button.dataset.alt||heading,room:heading});
+   button.dataset.galleryModule=String(at);button.dataset.galleryIndex=String(entries.length-1);
   });
+  if(entries.length)rooms.push({name:heading,entries});
  });
- if(!sets.some(s=>s.length))return;
+ if(!rooms.length)return;
+ const sets=[[]];
+ const modules=[{name:'Living & sleeping module',groups:['Sofa & dining','Bed']},{name:'Kitchen & shower module',groups:['Kitchen','Shower','Storage']}];
 
  const bar=document.createElement('div');bar.className='gallery-bar';bar.hidden=true;
  bar.innerHTML='<button type="button" class="gallery-prev" aria-label="Previous photo">&#8249;</button><p class="gallery-count" aria-live="polite"></p><button type="button" class="gallery-next" aria-label="Next photo">&#8250;</button>';
@@ -30,23 +30,21 @@
  let current=-1,index=0;
 
  function show(){
-  const set=sets[current],entry=set[index];
-  image.src=entry.src;image.alt=entry.alt;label.textContent=entry.alt;
-  title.textContent=modules[current].name;
+  const set=sets[0],entry=set[index];
+  image.src=entry.src;image.alt=entry.alt;label.textContent=entry.alt===entry.room?'':entry.alt;
+  title.textContent=entry.room;
   bar.querySelector('.gallery-count').textContent=(index+1)+' / '+set.length;
-  const next=sets.findIndex((s,i)=>i!==current&&s.length);
-  other.hidden=next<0;if(next>=0){other.textContent='See the '+modules[next].name.toLowerCase()+' photos';other.dataset.module=String(next);}
  }
- function open(module,at){
-  if(!sets[module]?.length)return;
-  current=module;index=Math.max(0,Math.min(at||0,sets[module].length-1));
-  bar.hidden=false;title.hidden=false;dialog.classList.add('is-gallery');show();
+ function open(room,at){
+  const r=rooms[room];if(!r)return;
+  const own=r.entries.slice(at||0).concat(r.entries.slice(0,at||0));
+  sets[0]=own.concat(...rooms.filter((_,i)=>i!==room).map(x=>x.entries));
+  current=0;index=0;bar.hidden=false;title.hidden=false;dialog.classList.add('is-gallery');show();
   if(!dialog.open)dialog.showModal();
  }
- function step(by){if(current<0)return;const n=sets[current].length;index=(index+by+n)%n;show();}
+ function step(by){if(current<0)return;const n=sets[0].length;index=(index+by+n)%n;show();}
  function leave(){current=-1;bar.hidden=true;other.hidden=true;title.hidden=true;dialog.classList.remove('is-gallery');}
 
- // Capture phase: take over gallery photos before the single-photo handler runs.
  document.addEventListener('click',event=>{
   const button=event.target?.closest?.('[data-gallery-module]');
   if(button){event.preventDefault();event.stopImmediatePropagation();open(Number(button.dataset.galleryModule),Number(button.dataset.galleryIndex));return;}
@@ -56,10 +54,11 @@
  // On the delivery and payment step, each module card under "Your two-module
  // system" opens that module's photos. Delegated, so it keeps working if the
  // cards are redrawn.
+ const roomFor=at=>{const i=rooms.findIndex(r=>modules[at]?.groups.includes(r.name));return i<0?0:i;};
  const cards=()=>[...document.querySelectorAll('.standard-module')];
  function decorate(){
   cards().forEach((card,at)=>{
-   if(!sets[at]?.length||card.dataset.galleryCard)return;
+   if(card.dataset.galleryCard)return;
    card.dataset.galleryCard=String(at);card.classList.add('gallery-card');card.tabIndex=0;card.setAttribute('role','button');
    card.setAttribute('aria-label','View all '+modules[at].name+' photos');
   });
@@ -69,14 +68,14 @@
  if(grid&&window.MutationObserver)new MutationObserver(decorate).observe(grid,{childList:true,subtree:true});
  document.addEventListener('click',event=>{
   const card=event.target?.closest?.('.standard-module');if(!card)return;
-  const at=cards().indexOf(card);if(at<0||!sets[at]?.length)return;
-  open(at,0);
+  const at=cards().indexOf(card);if(at<0)return;
+  open(roomFor(at),0);
  });
  document.addEventListener('keydown',event=>{
   if(event.key!=='Enter'&&event.key!==' ')return;
   const card=event.target?.closest?.('.standard-module');if(!card||event.target!==card)return;
-  const at=cards().indexOf(card);if(at<0||!sets[at]?.length)return;
-  event.preventDefault();open(at,0);
+  const at=cards().indexOf(card);if(at<0)return;
+  event.preventDefault();open(roomFor(at),0);
  });
  const overview=document.querySelector('.module-hero-image img');
  if(overview){overview.classList.add('gallery-trigger');overview.tabIndex=0;overview.setAttribute('role','button');overview.setAttribute('aria-label','Enlarge this picture');
@@ -86,7 +85,7 @@
 
  bar.querySelector('.gallery-prev').addEventListener('click',()=>step(-1));
  bar.querySelector('.gallery-next').addEventListener('click',()=>step(1));
- other.addEventListener('click',()=>open(Number(other.dataset.module),0));
+ 
  dialog.addEventListener('keydown',event=>{
   if(current<0)return;
   if(event.key==='ArrowLeft'){event.preventDefault();step(-1);}

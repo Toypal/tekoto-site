@@ -399,3 +399,58 @@ html:not(:fullscreen) .walkthrough-player:not(.is-expanded) .walkthrough-heading
 .site-assurance{background:var(--paper)}
 .site-assurance .assurance-grid>div{background:#fff}
 .site-faq{background:#fff}
+/* round 3: dropdowns for comparison and steps, install video, checkout extras, no plus on photos */
+.tile-zoom{display:none}
+.checkout-note{margin:6px 0 4px;font-weight:600;color:var(--ink)}
+.drop .drop-body{padding:4px 16px 18px}
+.site-compare .drop,.site-steps .drop{margin-top:6px}
+.site-compare .drop .compare-wrap{margin-top:8px}
+.site-steps .drop .steps-grid{margin-top:16px}
+.install-video{margin:8px 0 6px}
+.install-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#0b393d}
+.install-video .small{margin:8px 0 0}
+.checkout-extras{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.checkout-extras h3{font-size:1.35rem;margin:0 0 8px}
+.checkout-extras>p{color:var(--muted);margin:0 0 14px}
+.pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pick-grid li{align-items:start}
+.pick-grid li>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pick-grid .extra-tag{align-self:flex-start}
+.pick-grid small{color:var(--muted);line-height:1.35}
+.pick{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:.95rem}
+.pick input{width:20px;height:20px;margin:0;flex:none;accent-color:#11383B}
+.pick span{flex:1}
+.pick b{font-size:1rem;white-space:nowrap}
+.pick:has(input:checked){border-color:#11383B;background:#F1F8D8}
+.pick input:focus-visible{outline:2px solid #11383B;outline-offset:2px}
+.pick-quote{margin:2px 0 0;font-size:.95rem;color:var(--muted)}
+.pick-quote a{color:var(--ink);font-weight:600}
+.pick-total{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#F1F8D8;font-weight:600}
+.pick-total[hidden]{display:none}
+@media(max-width:780px){
+ .module-hero .module-hero-visuals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .module-hero .module-hero-overview{grid-column:1/-1!important}
+ .module-hero .module-hero-overview .module-hero-image{aspect-ratio:4/3}
+ .pick-grid{grid-template-columns:minmax(0,1fr)}
+ .pick-grid li{grid-template-columns:76px 1fr}
+ .pick-grid img{width:76px;height:76px}
+ .drop .drop-body{padding:2px 12px 14px}
+}
+.dimensions .dim-3d{margin-top:0}.dimensions .dim-3d img{background:#fff}
+.dimensions .dim-3d{display:block;height:auto;aspect-ratio:auto;padding:0}.dimensions .dim-3d img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+/* rooms: one photo per room with numbered labels */
+.catalogue .catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.catalogue .photo-group:first-child{grid-column:1/-1}
+.hot{position:relative;border-radius:12px;overflow:hidden}
+.hot .photo-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.hot .photo-open img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.hot-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#11383B;color:#DFF581;font:700 14px/1 Manrope,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);transition:transform .2s ease,background-color .2s}
+.hot-pin:hover,.hot-pin.is-on{background:#DFF581;color:#11383B;transform:translate(-50%,-50%) scale(1.12)}
+.hot-pin:focus-visible{outline:2px solid #DFF581;outline-offset:2px}
+.hot-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.hot-list li{display:flex;gap:10px;align-items:center;font-size:.98rem;line-height:1.35;padding:4px 6px;border-radius:8px;transition:background-color .2s}
+.hot-list li span{flex:none;width:24px;height:24px;border-radius:50%;background:#11383B;color:#DFF581;font:700 12px/24px Manrope,sans-serif;text-align:center}
+.hot-list li.is-on{background:#F1F8D8}
+@media(max-width:780px){.catalogue .catalogue-grid{grid-template-columns:minmax(0,1fr)}.hot-pin{width:28px;height:28px;font-size:13px}}
+.catalogue .hot .photo-open img,.catalogue .photo-group:first-child .hot img{height:auto!important;aspect-ratio:4/3!important;object-fit:cover}
+.catalogue .hot.tall .photo-open img{aspect-ratio:683/797!important}
