@@ -68,7 +68,10 @@ restoreFit();
 showPage();
 const heroLoop = createTekotoLoopPlayer($('#hero-video'), $('.hero-picture'));
 const heroPlay = $('#hero-play');
-heroLoop.onUpdate = () => { heroPlay.hidden = heroLoop.playing; };
+const hcBar=$('#hero-controls'),hcSeek=$('#hc-seek'),hcTime=$('#hc-time'),hcPlay=$('#hc-play');let hcDrag=false;
+const hcFmt=t=>{t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+heroLoop.onUpdate = () => { heroPlay.hidden = heroLoop.playing; if(hcBar){hcBar.classList.toggle('is-paused',!heroLoop.playing);hcPlay.setAttribute('aria-label',heroLoop.playing?'Pause video':'Play video');if(!hcDrag){hcSeek.value=Math.round(heroLoop.time/heroLoop.duration*1000)}hcTime.textContent=hcFmt(heroLoop.time)} };
+if(hcBar){hcPlay.addEventListener('click',()=>heroLoop.toggle());hcSeek.addEventListener('input',()=>{hcDrag=true;heroLoop.seek(hcSeek.value/1000*heroLoop.duration);hcTime.textContent=hcFmt(heroLoop.time)});hcSeek.addEventListener('change',()=>{hcDrag=false})}
 heroPlay.addEventListener('click', () => heroLoop.toggle());
 $('#hero-video').addEventListener('click', () => heroLoop.toggle());
 
