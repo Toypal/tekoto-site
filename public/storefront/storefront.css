@@ -464,3 +464,4 @@ html:not(:fullscreen) .walkthrough-player:not(.is-expanded) .walkthrough-heading
 #hc-seek{flex:1;min-width:0;margin:0;height:28px;min-height:0;padding:0;border:0;background:transparent;accent-color:#DFF581;cursor:pointer}
 .hc-time{flex:none;font-size:.85rem;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
 @media(max-width:780px){.hero{padding-bottom:34px}.hero-media .hero-controls{left:10px;right:10px;bottom:6px}.hc-play{width:34px;height:34px}}
+@media(min-width:781px){.sticky-primary{top:auto!important;right:auto!important;left:50%!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%);min-width:280px}body:has(.sticky-primary) footer{padding-bottom:96px}}
