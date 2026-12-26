@@ -118,4 +118,4 @@ var els=[].slice.call(document.querySelectorAll('[data-zoom],[data-zoom-box] .ph
 function run(){tick=false;var H=innerHeight;els.forEach(function(el){var b=(el.closest('[data-zoom-box]')||el.parentElement).getBoundingClientRect();if(b.bottom<0||b.top>H)return;var p=Math.max(0,Math.min(1,(H-b.top)/(H+b.height)));el.style.setProperty('--sc',(1.14-p*0.14).toFixed(3))})}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();})();
 // Big price buttons open the matching dropdown.
-document.querySelectorAll('[data-open-drop]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector('.'+a.dataset.openDrop+' details.drop');if(d)d.open=true})});
+document.querySelectorAll('[data-open-drop]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var sec=document.querySelector('.'+a.dataset.openDrop);var d=sec&&sec.querySelector('details.drop');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}})});

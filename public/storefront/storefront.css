@@ -492,3 +492,15 @@ html:not(:fullscreen) .walkthrough-player:not(.is-expanded) .walkthrough-heading
 .site-values .values-compare{margin-top:28px}
 .site-values .values-compare .drop{color:var(--ink);background:#fff}
 .site-values .values-compare .drop .small{color:var(--muted)}
+.hero-plan-more{margin:6px 0 14px}
+.hero-plan-more summary{cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:4px;font-weight:500;color:#fff}
+.hero-plan-more summary::-webkit-details-marker{display:none}
+.hero-plan-more[open] .hero-plan-steps{margin-top:10px}
+@media(max-width:780px){.module-hero .module-hero-overview .module-hero-image{aspect-ratio:1/1!important}}
+.module-hero .module-hero-image,.module-hero .module-hero-overview .module-hero-image,.module-hero .module-hero-step .module-hero-image{aspect-ratio:1/1!important;background:transparent!important}
+.module-hero .module-hero-image img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important}
+.bigprice-open{gap:10px}
+.bp-plus{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--green)}
+.bp-plus svg{width:11px;height:11px}
+.bigprice-line .bp-plus{background:var(--green);color:var(--dark)}
+.site-included details.drop,.site-extras details.drop{scroll-margin-top:20px}
