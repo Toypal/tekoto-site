@@ -489,3 +489,6 @@ html:not(:fullscreen) .walkthrough-player:not(.is-expanded) .walkthrough-heading
 @media(prefers-reduced-motion:reduce){[data-zoom],[data-zoom-box] img{transform:none!important}}
 .module-hero .module-hero-image,.module-hero-step .module-hero-image,.module-hero-overview .module-hero-image{background:transparent!important}
 .module-hero .module-hero-image img{object-fit:cover!important}
+.site-values .values-compare{margin-top:28px}
+.site-values .values-compare .drop{color:var(--ink);background:#fff}
+.site-values .values-compare .drop .small{color:var(--muted)}
