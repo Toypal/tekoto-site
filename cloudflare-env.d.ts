@@ -18,6 +18,8 @@ declare namespace Cloudflare {
     TEKOTO_OWNER_USER_ID?: string;
     TEKOTO_MAIL_WEBHOOK_URL?: string;
     TEKOTO_MAIL_WEBHOOK_SECRET?: string;
+    TEKOTO_SHEET_WEBHOOK_URL?: string;
+    TEKOTO_SHEET_WEBHOOK_SECRET?: string;
     META_TEKOTO_PIXEL_ID?: string;
     META_TEKOTO_CAPI_TOKEN?: string;
     GA4_API_SECRET?: string;

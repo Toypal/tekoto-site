@@ -5,6 +5,7 @@ import {normalizeEmail} from './verification';
 import {contactPhone} from './contact-phone';
 import {sendDocumentMail} from './document-mail';
 import {safeFunnelSignal} from './email-funnel';
+import {logLeadToSheet} from './lead-sheet';
 import {funnelEmails} from './email-funnel-content';
 export const consentVersion='tekoto-brochure-double-opt-in-2026-12-03';
 const base='https://tekoto.com';
@@ -56,6 +57,8 @@ export async function requestBrochure(request:Request){
  const saved=await findLead(confirm);
  const sent=saved?await sendBrochure(saved):false;
  if(!sent)return reply({message:'We could not send your brochure. Please try again in a minute or contact info@tekoto.com.'},503);
+ const rental=input.source==='rental-waitlist';
+ await logLeadToSheet(rental?'Rental requests':'Website brochure',{name,email,phone,source:rental?'rental-waitlist':'website-brochure'});
  return reply({sent:true,reference:id});
 }
 export async function sendBrochure(lead:Lead){
