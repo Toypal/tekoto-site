@@ -1,4 +1,5 @@
 import storefront from '../lib/storefront.html?raw';
+import v2Page from '../public/v2/index.html?raw';
 import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
@@ -32,7 +33,13 @@ export default {
     if (url.pathname === '/van-fit' && ['GET','HEAD'].includes(request.method)) {
       return new Response(request.method === 'HEAD' ? null : vanFitPage, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
     }
+    // Homepage: the new V2 page (public/v2), with its relative asset paths pointed at /v2/ and the noindex tag removed.
     if (url.pathname === '/' && ['GET','HEAD'].includes(request.method)) {
+      const html = v2Page.replace('<meta name="robots" content="noindex,nofollow">', '').replace(/(["'(|,])((?:img|vid)\/)/g, '$1/v2/$2').replace('data-dir="f2"', 'data-dir="/v2/f2"').replace('src="vans.js"', 'src="/v2/vans.js"');
+      return new Response(request.method === 'HEAD' ? null : html, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
+    }
+    // The previous homepage stays available at /order.
+    if ((url.pathname === '/' || url.pathname === '/order') && ['GET','HEAD'].includes(request.method)) {
       return new Response(request.method === 'HEAD' ? null : storefront, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
     }
     let binding = ctx.props?.CONNECTORS;
