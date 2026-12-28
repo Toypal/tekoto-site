@@ -2,6 +2,7 @@ import {recordReservationPayment} from '../../../../lib/reservation-payment';
 import { env } from "cloudflare:workers";
 import { allocateLive, recordLiveTest, db, json } from "../../../../lib/checkout";
 import { recordProductPayment } from "../../../../lib/product-payment";
+import {readOrderNow,finalizeOrderNow} from "../../../../lib/order-now";
 
 type StripeEvent = { created?:number; type?: string; data?: { object?: {
   id?: string; payment_status?: string; amount_total?: number; currency?: string;
@@ -43,10 +44,19 @@ export async function POST(request: Request) {
     catch{return json({error:'Product payment needs reconciliation'},500);}
   }
   const attemptId = session?.client_reference_id;
-  if (!attemptId || !session?.id || !session.payment_intent || session.payment_status !== "paid" || ![100,9900].includes(session.amount_total ?? -1) || session.currency !== "gbp") return json({ error: "Session does not match a TekoTo payment" }, 400);
-  const attempt = await db().prepare("SELECT id, mode FROM checkout_attempts WHERE id = ? AND provider = 'stripe' AND provider_reference = ? AND mode IN ('live','live_test_1gbp','live_test_refund_processing','live_test_refunded','live_test_refund_review')")
-    .bind(attemptId, session.id).first<{id:string;mode:string}>();
+  if (!attemptId || !session?.id || !session.payment_intent || session.payment_status !== "paid" || session.currency !== "gbp") return json({ error: "Session does not match a TekoTo payment" }, 400);
+  const attempt = await db().prepare("SELECT id, mode, selection_json FROM checkout_attempts WHERE id = ? AND provider = 'stripe' AND provider_reference = ? AND mode IN ('live','live_test_1gbp','live_test_refund_processing','live_test_refunded','live_test_refund_review')")
+    .bind(attemptId, session.id).first<{id:string;mode:string;selection_json:string}>();
   if (!attempt) return json({ error: "Unknown checkout" }, 404);
+  let picked:Record<string,unknown>={};try{picked=JSON.parse(attempt.selection_json)}catch{}
+  const orderNow=attempt.mode==='live'?readOrderNow(picked):null;
+  if(orderNow){
+    if(session.amount_total!==orderNow.amountPence)return json({error:"Order amount mismatch"},400);
+    const queueNumber=await allocateLive(attemptId,"stripe",session.payment_intent,event.created?new Date(event.created*1000).toISOString():undefined);
+    try{await finalizeOrderNow(queueNumber,attemptId,session);}catch(e){console.error('Tekoto order-now first payment needs review',queueNumber,e instanceof Error?e.message:e);return json({error:'Order payment needs reconciliation'},500);}
+    return json({received:true,queueNumber,orderNow:true});
+  }
+  if(![100,9900].includes(session.amount_total ?? -1))return json({ error: "Session does not match a TekoTo payment" }, 400);
   if (attempt.mode.startsWith("live_test_")) {
     if (session.amount_total !== 100) return json({ error: "Test amount mismatch" }, 400);
     await recordLiveTest(attemptId, "stripe", session.payment_intent);

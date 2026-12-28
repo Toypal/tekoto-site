@@ -12,6 +12,7 @@ import { queueContractText, stockQueueTerms,textHash } from "../../../../lib/con
 import { agreementTerms,stockCohort,stockVersion } from '../../../../lib/product-agreement';
 import {googleContext} from '../../../../lib/google-purchase';
 import {openaiCheckoutContext} from '../../../../lib/openai-ads';
+import {orderNowQuote,type OrderNow} from '../../../../lib/order-now';
 
 export async function POST(request: Request) {
   let input: { provider?: Provider; name?: string; email?: string; phone?: string; selection?: unknown; ownerTest?: boolean; promoCode?: string; termsVersion?: string; queueTermsAccepted?: boolean };
@@ -42,6 +43,13 @@ export async function POST(request: Request) {
   const stock=selected.queuePlan==='stock',version=newReservation?reservationVersion:stock?stockVersion:currentQueueTermsVersion;
   const terms=newReservation?reservationTermsFor(stock?'stock':'batch'):stock?stockQueueTerms:queueContractText;
   if(!input.ownerTest&&input.termsVersion!==version)return json({error:'Our delivery terms have changed. Refresh the page, review the current terms and try again. No payment has started.'},409);
+  let orderNow:OrderNow|null=null;
+  if(newReservation&&selected.orderNow===true){
+    if(provider!=='stripe')return json({error:'Pay your first payment by card. PayPal is available for the £99 reservation.'},400);
+    try{const ids=extrasInterest(selected.orderNowExtras),q=orderNowQuote(ids);orderNow={extras:ids,amountPence:q.amountPence,orderStagePence:q.orderStagePence,totalPence:q.totalPence,acceptedAt:new Date().toISOString()};}
+    catch(e){return json({error:e instanceof Error?e.message:'Check your extras.'},400);}
+  }
+  const charge=input.ownerTest?100:orderNow?orderNow.amountPence:9900;
   const campaignVariant = selected.campaignVariant === "B" ? "B" : "A";
   const van = selected.van && typeof selected.van === "object" ? selected.van as Record<string, unknown> : {};
   const confirmed: Record<string,any> | null = input.ownerTest ? null : (newReservation?fitReservation(van):confirmedVehicle(van));
@@ -60,16 +68,16 @@ export async function POST(request: Request) {
   const promoCode = (input.ownerTest || stock || newReservation) ? "" : automaticPromo?.code || normalizePromo(input.promoCode);
   // This checkout reserves the standard package only; legacy client-side upgrade
   // IDs must never turn unpriced optional equipment into a promised inclusion.
-  const selection = JSON.stringify({ ...(newReservation?{reservationOfferVersion:reservationVersion,reservationSystemPricePence:stock?999500:reservationPrice(),reservationPlan:stock?'stock':'batch',deliveryPostcode:String(selected.deliveryPostcode||'').slice(0,12),registration:String(selected.registration||'').slice(0,10),productEmailConsent:selected.productEmailConsent===true,reservationPreviewId:selected.reservationPreviewId,extrasInterest:extrasInterest(selected.extrasInterest)}:{}), ...openaiCheckoutContext(request, selected, !!input.ownerTest), queuePlan:stock?'stock':'batch', campaignVariant, experimentId: 'spring-message-v1', agreementPreview: input.ownerTest?null:(newReservation?reservationTermsFor(stock?'stock':'batch'):agreementTerms(undefined,undefined,undefined,true,stock)), delivery: selected.delivery === 'delivery' ? 'delivery' : 'collection', finish: String(selected.finish || '').slice(0,100), marketingConsent:selected.marketingConsent===true, ...googleContext(input.ownerTest?{}:selected), ...fitRecord, selected: [], specificationVersion: "tekoto-standard-2026-11-03", promoCode, queueCohort: input.ownerTest ? null : stock?stockCohort:currentQueueCohort, queueTermsVersion: input.ownerTest ? null : version, queueTermsSnapshot:input.ownerTest?null:terms,queueTermsHash:input.ownerTest?null:await textHash(terms), queueTermsAcceptedAt: input.ownerTest ? null : new Date().toISOString(), ...(selected.marketingConsent === true ? { userAgent: (request.headers.get("user-agent") || "").slice(0, 512) } : {}) });
+  const selection = JSON.stringify({ ...(orderNow?{orderNow}:{}), ...(newReservation?{reservationOfferVersion:reservationVersion,reservationSystemPricePence:stock?999500:reservationPrice(),reservationPlan:stock?'stock':'batch',deliveryPostcode:String(selected.deliveryPostcode||'').slice(0,12),registration:String(selected.registration||'').slice(0,10),productEmailConsent:selected.productEmailConsent===true,reservationPreviewId:selected.reservationPreviewId,extrasInterest:extrasInterest(selected.extrasInterest)}:{}), ...openaiCheckoutContext(request, selected, !!input.ownerTest), queuePlan:stock?'stock':'batch', campaignVariant, experimentId: 'spring-message-v1', agreementPreview: input.ownerTest?null:(newReservation?reservationTermsFor(stock?'stock':'batch'):agreementTerms(undefined,undefined,undefined,true,stock)), delivery: selected.delivery === 'delivery' ? 'delivery' : 'collection', finish: String(selected.finish || '').slice(0,100), marketingConsent:selected.marketingConsent===true, ...googleContext(input.ownerTest?{}:selected), ...fitRecord, selected: [], specificationVersion: "tekoto-standard-2026-11-03", promoCode, queueCohort: input.ownerTest ? null : stock?stockCohort:currentQueueCohort, queueTermsVersion: input.ownerTest ? null : version, queueTermsSnapshot:input.ownerTest?null:terms,queueTermsHash:input.ownerTest?null:await textHash(terms), queueTermsAcceptedAt: input.ownerTest ? null : new Date().toISOString(), ...(selected.marketingConsent === true ? { userAgent: (request.headers.get("user-agent") || "").slice(0, 512) } : {}) });
   const clientRequest=String(selected.reservationPreviewId||'');
   if(newReservation&&!/^TEKOTO-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(clientRequest))return json({error:'Valid reservation reference required'},400);
   const id = newReservation?clientRequest.slice(7):crypto.randomUUID();
   const prior=newReservation?await db().prepare('SELECT * FROM checkout_attempts WHERE id=?').bind(id).first<{provider:string;customer_email:string;customer_phone:string;selection_json:string;provider_reference:string}>():null;
   if(prior){let old:Record<string,unknown>={};try{old=JSON.parse(prior.selection_json)}catch{}
-    if(prior.customer_email!==email||prior.customer_phone!==phone||prior.provider!==provider||old.reservationOfferVersion!==reservationVersion||(old.van as {id?:string})?.id!==confirmed?.id)return json({error:'This request changed. Refresh and start a new reservation.'},409);
+    if(prior.customer_email!==email||prior.customer_phone!==phone||prior.provider!==provider||((old as {orderNow?:{amountPence?:number}}).orderNow?.amountPence||0)!==(orderNow?.amountPence||0)||old.reservationOfferVersion!==reservationVersion||(old.van as {id?:string})?.id!==confirmed?.id)return json({error:'This request changed. Refresh and start a new reservation.'},409);
     const paid=await db().prepare('SELECT queue_number FROM live_queue_entries WHERE attempt_id=?').bind(id).first();if(paid)return json({error:'This reservation is already paid. Open My Tekoto; do not pay again.'},409);
     if(prior.provider_reference){
-      if(provider==='stripe'){const r=await fetch('https://api.stripe.com/v1/checkout/sessions/'+encodeURIComponent(prior.provider_reference),{headers:{Authorization:'Bearer '+env.STRIPE_LIVE_SECRET_KEY}}),v=await r.json() as {status?:string;url?:string};if(r.ok&&v.status==='open'&&v.url)return json({url:v.url,attempt:id,provider,amount:9900,currency:'GBP',termsVersion:version});return json({error:'Your previous checkout is paid, processing or expired. Check your account before starting another payment.'},409);}
+      if(provider==='stripe'){const r=await fetch('https://api.stripe.com/v1/checkout/sessions/'+encodeURIComponent(prior.provider_reference),{headers:{Authorization:'Bearer '+env.STRIPE_LIVE_SECRET_KEY}}),v=await r.json() as {status?:string;url?:string};if(r.ok&&v.status==='open'&&v.url)return json({url:v.url,attempt:id,provider,amount:charge,currency:'GBP',termsVersion:version});return json({error:'Your previous checkout is paid, processing or expired. Check your account before starting another payment.'},409);}
       const bearer=await paypalLiveToken(),r=await fetch('https://api-m.paypal.com/v2/checkout/orders/'+encodeURIComponent(prior.provider_reference),{headers:{Authorization:'Bearer '+bearer}}),v=await r.json() as {status?:string;links?:{rel:string;href:string}[]};const url=v.links?.find(l=>l.rel==='approve')?.href;if(r.ok&&['CREATED','APPROVED','PAYER_ACTION_REQUIRED'].includes(v.status||'')&&url)return json({url,attempt:id,provider,amount:9900,currency:'GBP',termsVersion:version});return json({error:'Check your PayPal payment status before paying again.'},409);
     }
   }
@@ -83,12 +91,12 @@ export async function POST(request: Request) {
     let url: string;
     if (provider === "stripe") {
       const form = new URLSearchParams({
-        mode: "payment", "line_items[0][price_data][currency]": "gbp", "line_items[0][price_data][unit_amount]": input.ownerTest ? "100" : "9900",
-        "line_items[0][price_data][product_data][name]": input.ownerTest ? "Tekoto owner-only £1 payment test — no queue place" : newReservation ? "Tekoto £99 reservation — £7,995 system" : stock ? "Tekoto UK ready-stock queue — refundable £99 place" : "Tekoto production batch queue — refundable £99 place",
+        mode: "payment", "line_items[0][price_data][currency]": "gbp", "line_items[0][price_data][unit_amount]": String(charge),
+        "line_items[0][price_data][product_data][name]": input.ownerTest ? "Tekoto owner-only £1 payment test — no queue place" : orderNow ? `Tekoto order — first payment (order total £${(orderNow.totalPence/100).toLocaleString("en-GB",{minimumFractionDigits:2})} incl. VAT)` : newReservation ? "Tekoto £99 reservation — £7,995 system" : stock ? "Tekoto UK ready-stock queue — refundable £99 place" : "Tekoto production batch queue — refundable £99 place",
         "line_items[0][quantity]": "1", customer_email: email, client_reference_id: id,
         "metadata[attempt_id]": id,
         success_url: `${origin}/checkout-result?provider=stripe&attempt=${id}&session_id={CHECKOUT_SESSION_ID}${input.ownerTest ? "&test=1" : ""}`,
-        cancel_url: input.ownerTest ? `${origin}/admin/payment-test?cancelled=1` : `${origin}/#reserve`,
+        cancel_url: input.ownerTest ? `${origin}/admin/payment-test?cancelled=1` : `${origin}/?checkout=cancelled`,
       });
       if (promoCode) form.set("expires_at", String(Math.floor(Date.now() / 1000) + 3 * 60 * 60));
       const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -109,7 +117,7 @@ export async function POST(request: Request) {
       reference = data.id;
     }
     await db().prepare("UPDATE checkout_attempts SET provider_reference = ? WHERE id = ?").bind(reference, id).run();
-    return json({ url,attempt:id,provider,amount:9900,currency:"GBP",termsVersion:version });
+    return json({ url,attempt:id,provider,amount:charge,currency:"GBP",termsVersion:version });
   } catch (error) {
     if (promoCode) await cancelPromo(id);
     return json({ error: error instanceof Error ? error.message : "Checkout failed" }, 502);

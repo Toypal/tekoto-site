@@ -37,7 +37,7 @@
       }
       return;
     }
-    title.textContent = data.sandbox ? `Test queue place #${data.queueNumber}` : '£99 payment confirmed';
+    title.textContent = data.sandbox ? `Test queue place #${data.queueNumber}` : data.paidPence ? `Your first payment of £${(data.paidPence/100).toLocaleString('en-GB',{minimumFractionDigits:data.paidPence%100?2:0})} is confirmed` : '£99 payment confirmed';
     if (!data.sandbox && data.reference) {
       const reference = document.createElement('p');
       reference.textContent = `Your queue place: #${data.queueNumber} · Reference: ${data.reference}`;

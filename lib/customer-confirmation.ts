@@ -33,6 +33,8 @@ export async function ensureCustomerConfirmation(queue: number, attemptId: strin
   const reference = queueReference(queue, attemptId);
   const stored = await database().prepare("SELECT selection_json FROM checkout_attempts WHERE id=?").bind(attemptId).first<{selection_json:string}>();
   let selected:Record<string,unknown>={}; try{selected=JSON.parse(stored?.selection_json||'{}');}catch{}
+  // Order-now customers get one combined order confirmation from lib/order-now.ts instead.
+  if(isReservation(selected)&&selected.orderNow)return;
   if(isReservation(selected)){await reservationReceipt(queue,attemptId,recipient);return;}
   if(typeof selected.queueTermsSnapshot==='string'){
     const body=[`Your £99 Tekoto queue payment is confirmed.`,`Queue place: #${queue}`,`Reference: ${reference}`,`Amount paid: £99.00`,`Your account: https://tekoto.com/my-tekoto`,'',

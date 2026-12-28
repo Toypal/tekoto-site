@@ -1,3 +1,4 @@
+import {readOrderNow} from "../../../../lib/order-now";
 import {saveReservationWindow} from '../../../../lib/reservation-offer';
 import {ensureAccount} from '../../../../lib/reservation-account';
 import {ensureCustomerConfirmation} from '../../../../lib/customer-confirmation';
@@ -40,7 +41,7 @@ export async function POST(request: Request) {
     if(!isTest){await saveReservationWindow(attempt.id);await ensureAccount(existing.queue_number,attempt.id);await ensureCustomerConfirmation(existing.queue_number,attempt.id,attempt.customer_email);}
     if(!isTest){try{await ensureGoogleQueuePurchase(attempt.id);}catch{console.error('Tekoto Google Purchase delivery needs review',attempt.id);}}
     if(!isTest){try{await ensureCustomerNextSteps(existing.queue_number,attempt.id,attempt.customer_email);}catch{console.error('Tekoto next-steps email needs review',existing.queue_number);}}
-    return json(isTest ? { testPayment: true, verified: true } : { queueNumber: existing.queue_number, reference: queueReference(existing.queue_number, attempt.id), sandbox: false, queueCohort, confirmationStatus: await confirmationStatus(existing.queue_number), ...await confirmedOffer(attempt.id) });
+    return json(isTest ? { testPayment: true, verified: true } : { queueNumber: existing.queue_number, reference: queueReference(existing.queue_number, attempt.id), sandbox: false, queueCohort, confirmationStatus: await confirmationStatus(existing.queue_number), ...await confirmedOffer(attempt.id), paidPence: (()=>{try{return readOrderNow(JSON.parse(attempt.selection_json))?.amountPence}catch{return undefined}})() });
   }
   if (!liveConfigured(attempt.provider)) return json({ error: "Payment provider is not configured" }, 503);
   try {
@@ -51,7 +52,9 @@ export async function POST(request: Request) {
         headers: { Authorization: `Bearer ${env.STRIPE_LIVE_SECRET_KEY}` },
       });
       const data = await response.json() as { payment_status?: string; amount_total?: number; currency?: string; client_reference_id?: string; payment_intent?: string };
-      if (!response.ok || data.amount_total !== (isTest ? 100 : 9900) || data.currency !== "gbp" || data.client_reference_id !== attempt.id) {
+      let chosen:Record<string,unknown>={};try{chosen=JSON.parse(attempt.selection_json)}catch{}
+      const expected=isTest?100:(readOrderNow(chosen)?.amountPence??9900);
+      if (!response.ok || data.amount_total !== expected || data.currency !== "gbp" || data.client_reference_id !== attempt.id) {
         return json({ error: "Stripe payment has not been verified" }, 409);
       }
       if (data.payment_status === "unpaid") return json({ pending: true }, 202);
@@ -83,7 +86,7 @@ export async function POST(request: Request) {
       return json({ testPayment: true, verified: true });
     }
     const queueNumber = await allocateLive(attempt.id, attempt.provider, paymentId,paidAt);
-    return json({ queueNumber, reference: queueReference(queueNumber, attempt.id), sandbox: false, queueCohort, confirmationStatus: await confirmationStatus(queueNumber), ...await confirmedOffer(attempt.id) });
+    return json({ queueNumber, reference: queueReference(queueNumber, attempt.id), sandbox: false, queueCohort, confirmationStatus: await confirmationStatus(queueNumber), ...await confirmedOffer(attempt.id), paidPence: (()=>{try{return readOrderNow(JSON.parse(attempt.selection_json))?.amountPence}catch{return undefined}})() });
   } catch (error) {
     return json({ error: error instanceof Error ? error.message : "Payment verification failed" }, 502);
   }

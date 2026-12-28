@@ -240,7 +240,7 @@ export const funnelEmails:FunnelEmail[]=[
     "heading": "Let’s help you complete your reservation",
     "paragraphs": [
       "Reserve your Tekoto for £99, then pay the remaining price in instalments while your modules move through manufacturing and shipment.",
-      "For the £7,995 Black Friday system, your £99 comes off the first 20%. The base instalments are shown below. Extras selected with your first product payment are added to the remaining instalments; you review the exact amounts before paying.",
+      "For the £7,995 system, your £99 comes off your first payment. The four equal payments are shown below. Extras selected with your first product payment are added to the remaining instalments; you review the exact amounts before paying.",
       "Pay your £99 reservation by 31 January 2027 to hold the £2,000 saving for seven days. Your first product instalment is due within that week."
     ],
     "cta": {
@@ -315,7 +315,7 @@ function paymentScheduleHtml(e:FunnelEmail,review:boolean){
  if(!e.schedule)return '';
  const row=(label:string,amount:string,due:string,first=false)=>`<tr${first?' style="background:#edf6cf;font-weight:bold"':''}><td style="padding:12px 8px;border-bottom:1px solid #d4e0dc">${label}${first?' &#183; FIRST PAYMENT':''}</td><td style="padding:12px 8px;border-bottom:1px solid #d4e0dc">${amount}</td><td style="padding:12px 8px;border-bottom:1px solid #d4e0dc">${due}</td></tr>`;
  const table=(rows:string)=>'<table role="table" width="100%" style="border-collapse:collapse;font-size:14px;line-height:1.5;margin:20px 0"><tr><th scope="col" align="left">Payment</th><th scope="col" align="left">Amount</th><th scope="col" align="left">No later than</th></tr>'+rows+'</table>';
- const sample=table(row('First 20%, less your &#163;99','&#163;1,500','7 days after reservation',true)+row('25%','&#163;1,998.75','35 days after reservation')+row('35%','&#163;2,798.25','60 days after reservation')+row('Final 20%','&#163;1,599','80 days after reservation'));
+ const sample=table(row('First payment, less your &#163;99','&#163;1,900','7 days after reservation',true)+row('Second payment','&#163;1,999','Day 30')+row('Third payment','&#163;1,999','Day 60')+row('Final payment','&#163;1,998','Day 80, before delivery'));
  const actual=table('{% for payment in event.payment_schedule %}'+row('{{ payment.label }}','{{ payment.amount }}','{{ payment.due_label }}') .replace('<tr>','<tr{% if payment.first %} style="background:#edf6cf;font-weight:bold"{% endif %}>').replace('{{ payment.label }}','{{ payment.label }}{% if payment.first %} &#183; FIRST PAYMENT{% endif %}')+'{% endfor %}');
  if(review)return '<p><strong>Review illustration: base system without extras.</strong> Customer emails use their saved amounts and calendar dates when available.</p>'+sample;
  return '{% if event.payment_schedule %}'+actual+'{% else %}'+(e.schedule==='example'?'<p>Base system example, excluding extras. Dates run from your confirmed &#163;99 reservation payment.</p>'+sample:'<p>Your account shows each instalment amount and its exact &ldquo;No later than&rdquo; date. Your first product payment is due within seven days of your reservation.</p>')+'{% endif %}';
