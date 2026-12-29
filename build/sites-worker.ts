@@ -37,7 +37,7 @@ export default {
     }
     // Homepage: the new V2 page (public/v2), with its relative asset paths pointed at /v2/ and the noindex tag removed.
     if (url.pathname === '/' && ['GET','HEAD'].includes(request.method)) {
-      const html = v2Page.replace('<meta name="robots" content="noindex,nofollow">', '').replace(/(["'(|,])((?:img|vid|js)\/)/g, '$1/v2/$2').replace('data-dir="f2"', 'data-dir="/v2/f2"').replace('src="vans.js"', 'src="/v2/vans.js"');
+      const html = v2Page.replace('<meta name="robots" content="noindex,nofollow">', '').replace(/(["'(|,])((?:img|vid|js)\/)/g, '$1/v2/$2').replace('data-dir="f2"', 'data-dir="/v2/f2"').replace('data-dir-hd="f3"', 'data-dir-hd="/v2/f3"').replace('src="vans.js"', 'src="/v2/vans.js"');
       return new Response(request.method === 'HEAD' ? null : html, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'}});
     }
     // The previous homepage stays available at /order.
