@@ -786,7 +786,7 @@ addEventListener("wheel",blk,{capture:true,passive:false});
 window.__wheelPost=function(e){if(window.__fresh)owned=e.defaultPrevented};
 addEventListener("touchmove",function(e){if(inDlg(e))return;if(performance.now()-last<120){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation()}},{capture:true,passive:false});var tx0=0,ty0=0,swp=0;addEventListener("touchstart",function(e){var t=e.touches[0];tx0=t.clientX;ty0=t.clientY},{capture:true,passive:true});addEventListener("touchend",function(e){var t=e.changedTouches[0];if(t&&Math.hypot(t.clientX-tx0,t.clientY-ty0)>12)swp=performance.now()},{capture:true,passive:true});addEventListener("click",function(e){if(e.isTrusted&&performance.now()-swp<500){e.preventDefault();e.stopImmediatePropagation()}},{capture:true});})();</script>
 
-<header class="top" id="top"><img src="img/logo.png" alt="Tekoto"><div class="top-r"><button type="button" class="help-btn" id="help-btn" aria-controls="help" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h10M7 13h7" stroke="currentColor" stroke-width="1.8"/></svg><span>Help</span></button><a class="fit" href="#order" data-order>Check your van</a></div></header>
+<header class="top" id="top"><img src="img/logo.png" alt="Tekoto"><div class="top-r"><button type="button" class="help-btn" id="help-btn" aria-controls="help" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9h10M7 13h7" stroke="currentColor" stroke-width="1.8"/></svg><span>Help</span></button><a class="fit" href="#order" data-order><span class="fit-l">Check if it fits your van</span><span class="fit-s">Will it fit?</span></a></div></header>
 
 <nav class="dock" aria-label="Order or ask">
   <a class="order" href="#order" data-order>Will it fit my van?</a>
@@ -1223,11 +1223,11 @@ var mx=null;card.addEventListener('pointerdown',function(e){if(e.pointerType==='
 }
 @media(hover:hover) and (pointer:fine){
  .hv-d,.hv-l{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease!important}
- .hv-d:hover{background:var(--green)!important;color:var(--dark)!important}
- .hv-d:hover svg,.hv-d:hover svg *{stroke:var(--dark)!important}
- .hv-l:hover{background:var(--dark)!important;color:var(--green)!important}
- .hv-l:hover svg,.hv-l:hover svg *{stroke:var(--green)!important}
+ html body .hv-d:hover{background:var(--green)!important;color:var(--dark)!important}
+ html body .hv-d:hover svg,html body .hv-d:hover svg *{stroke:var(--dark)!important}
+ html body .hv-l:hover{background:var(--dark)!important;color:var(--green)!important}
+ html body .hv-l:hover svg,html body .hv-l:hover svg *{stroke:var(--green)!important}
 }
 </style><script>(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;function rgb(c){var m=c.match(/\d+/g);return m?m.map(Number):null}function near(a,b){return a&&Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])<40&&(a.length<4||a[3]>0)}
-document.addEventListener('mouseover',function(e){var el=e.target.closest&&e.target.closest('button,a,[role="button"]');if(!el||el.dataset.hv||el.classList.contains('oi-pin'))return;el.dataset.hv=1;var b=rgb(getComputedStyle(el).backgroundColor);if(near(b,[13,42,43])||near(b,[2,60,53]))el.classList.add('hv-d');else if(near(b,[223,245,129]))el.classList.add('hv-l')},true)})();</script></body>
+document.addEventListener('mouseover',function(e){var el=e.target.closest&&e.target.closest('button,a,[role="button"]');if(!el||el.dataset.hv||el.classList.contains('oi-pin'))return;el.dataset.hv=1;var b=rgb(getComputedStyle(el).backgroundColor);if(near(b,[13,42,43])||near(b,[2,60,53]))el.classList.add('hv-d');else if(near(b,[223,245,129]))el.classList.add('hv-l')},true)})();</script><style>.band:not(.s0):not(.s1):not(.s2):not(.s3) .oldp{transform:translateY(var(--oc,34vh))!important;color:rgba(255,255,255,.7)}</style><style>.fit-s{display:none}@media(max-width:520px){.fit-l{display:none}.fit-s{display:inline}}</style></body>
 </html>
