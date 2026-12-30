@@ -6,7 +6,7 @@ const body = [
   "Here’s your Tekoto photo catalogue:", "https://tekoto.com/catalogue", "",
   "Take a closer look at the two modules, from the dining and double-bed layouts to the kitchenette and fold-away shower area.",
   "Save this link to come back to the photos, or reply if you have a question about the system.", "",
-  "Tekoto", "Heartoid Ltd · info@tekoto.com", "",
+  "Tekoto", "Tekoto Ltd · info@tekoto.com", "",
   "You received this email because a Tekoto catalogue was requested for this address. No reservation has been made.",
 ].join("\n");
 const answer = (payload: object, status = 200) => Response.json(payload, { status, headers: {"Cache-Control":"no-store"} });

@@ -3,8 +3,8 @@ export const queueContractVersion = batchVersion;
 export const queueContractText = `TEKOTO — £99 REFUNDABLE QUEUE TERMS
 Version: ${queueContractVersion}
 
-Seller: Heartoid Ltd, trading as Tekoto, company 14102802.
-Correspondence: 338a Regents Park Road, Office 3 and 4, London, N3 2LN. Not a showroom or collection point.
+Seller: Tekoto Ltd, company 17659072.
+Registered office: 82a James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE. Not a showroom or collection point.
 Contact and complaints: info@tekoto.com.
 
 WHAT YOU ARE PAYING FOR
@@ -24,7 +24,7 @@ COMPATIBILITY AND LATER ORDERS
 Your van selection is an initial dimensional screen, not installation approval. Before the first product payment you receive the critical dimensions and drawing. Personally check clear loading access, operating space, obstructions and payload. No uploaded measurements are required. Our responsibility for accurate specifications, descriptions and advice is not excluded. Standard colour choices are not treated as bespoke manufacture. Product cancellation rights and the direct bulky-return cost information and return destination will be supplied before a binding product order. We do not currently offer return collection. ${freightEstimate} Read the standard customer agreement at https://tekoto.com/order-agreement.
 
 OPTIONAL MODEL CANCELLATION FORM
-To: Heartoid Ltd, trading as Tekoto, 338a Regents Park Road, Office 3 and 4, London, N3 2LN; info@tekoto.com.
+To: Tekoto Ltd, 82a James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE; info@tekoto.com.
 I/We hereby give notice that I/We cancel my/our contract for the following service: Tekoto £99 queue place.
 Ordered on:
 Name of consumer(s):
@@ -40,7 +40,7 @@ These terms do not replace any earlier terms you have already agreed.`;
 export const stockQueueTerms = `TEKOTO — £99 REFUNDABLE UK READY-STOCK QUEUE
 Version: ${stockVersion}
 
-Heartoid Ltd trading as Tekoto, company 14102802. 338a Regents Park Road, Office 3 and 4, London N3 2LN, UK. Contact: info@tekoto.com.
+Tekoto Ltd, company 17659072. 82a James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE. Contact: info@tekoto.com.
 
 The £99 payment reserves a numbered place in the UK ready-stock queue. No system or delivery slot is allocated now. It does not start a two-week delivery clock or place a product order. We will email your payment receipt and, when stock and a handover slot are available for you, a written offer. There is no guaranteed stock date.
 

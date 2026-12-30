@@ -2,7 +2,7 @@ import {freightEstimate,returnDepot} from '../lib/product-agreement';
 export default function ReturnsTerms() {
   return <div className="legal-copy">
     <p><strong>Cancellation, returns and refunds · 4 December 2026</strong></p>
-    <p>Heartoid Ltd, trading as Tekoto (company number 14102802). Correspondence: 338a Regents Park Road, Office 3 and 4, London, N3 2LN. Email <a href="mailto:info@tekoto.com">info@tekoto.com</a>. This correspondence address is not a collection point or an agreed destination for bulky returns; the return depot for new standard offers is {returnDepot}.</p>
+    <p>Tekoto Ltd (company number 17659072). Registered office: 82a James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE. Email <a href="mailto:info@tekoto.com">info@tekoto.com</a>. The registered office does not handle customer post, so please write to us by email. It is not a collection point or an agreed destination for bulky returns; the return depot for new standard offers is {returnDepot}.</p>
     <h2>1. Your refundable £99 queue place</h2>
     <p>The £99 reserves a queue place, not a product order. Before accepting a product order, you may request a full refund at any time, without giving a reason. Email us using your payment email and include your queue reference if available. Your queue place ends when you cancel; rejoining does not restore your previous position.</p>
     <p>We normally process queue refunds to the original payment method within 3–7 working days, subject to any shorter statutory deadline. Your provider may take longer to show the credit. If you proceed with a product order, the £99 is credited towards your first product payment and forms part of the payments refundable if that order is validly cancelled.</p>

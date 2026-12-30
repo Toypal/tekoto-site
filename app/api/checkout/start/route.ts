@@ -26,6 +26,7 @@ export async function POST(request: Request) {
   const email = input.ownerTest ? testOwner!.email.toLowerCase() : normalizeEmail(input.email);
   const phone = input.ownerTest ? null : normalizePhone(input.phone);
   if (provider !== "stripe" && provider !== "paypal") return json({ error: "Choose Stripe or PayPal" }, 400);
+  if (!input.ownerTest && env.TEKOTO_PAYMENTS_PAUSED !== "false") return json({ error: "Card payments are paused for a few days while we move to our new company account. Message us on WhatsApp and we will hold your place." }, 503);
   if (!input.ownerTest && env.TEKOTO_CHECKOUT_OPEN !== "true") return json({ error: "Queue payments are temporarily closed" }, 503);
   if (!name || !email || (!input.ownerTest && !phone)) return json({ error: "Enter your name, a usable email address and a valid mobile number" }, 400);
   if (!input.ownerTest && !contactMatched(await verificationRecord(request), email, phone || ""))

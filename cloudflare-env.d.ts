@@ -12,6 +12,7 @@ declare namespace Cloudflare {
     PAYPAL_LIVE_CLIENT_ID?: string;
     PAYPAL_LIVE_CLIENT_SECRET?: string;
     TEKOTO_CHECKOUT_OPEN?: string;
+    TEKOTO_PAYMENTS_PAUSED?: string;
     TEKOTO_FUNNEL_MODE?: string;
     TEKOTO_CAL_WEBHOOK_SECRET?: string;
     TEKOTO_KLAVIYO_API_KEY?: string;

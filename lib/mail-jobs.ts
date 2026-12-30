@@ -1,7 +1,7 @@
 import { db } from "./checkout";
 import { sendDocumentMail } from "./document-mail";
 // Customer layout: greeting, lead, single next step, details, sign-off; retained documents stay below the rule.
-const rule='\n\n----------\n\n',signOff='Questions? Reply to this email, WhatsApp us on +44 7355 468973 (https://wa.me/447355468973) or book a 15-minute call: https://cal.com/tekoto-van-camper-consultation/15min?cal.tz=Europe/London\nSam, Tekoto\n\nHeartoid Ltd, company 14102802';
+const rule='\n\n----------\n\n',signOff='Questions? Reply to this email, WhatsApp us on +44 7355 468973 (https://wa.me/447355468973) or book a 15-minute call: https://cal.com/tekoto-van-camper-consultation/15min?cal.tz=Europe/London\nSam, Tekoto\n\nTekoto Ltd, company 17659072';
 export type MailOptions={hi?:string;action?:[string,string];resend?:boolean};
 export async function queueMail(id:string,queue:number,recipient:string,subject:string,body:string,o:MailOptions={}){
   if(o.hi!==undefined){const [message,...below]=body.split(rule),[lead,...rest]=message.split('\n\n'),first=o.hi.trim().split(/\s+/)[0];body=['Hi'+(first?' '+first:'')+',',lead,...(o.action?[o.action.join(': ')]:[]),...rest,signOff].join('\n\n')+(below.length?rule+below.join(rule):'');}

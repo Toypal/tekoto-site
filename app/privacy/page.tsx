@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy notice · Tekoto",
-  description: "How Heartoid Ltd trading as Tekoto handles customer information and payments.",
+  description: "How Tekoto Ltd handles customer information and payments.",
 };
 
 export default function PrivacyPage() {
@@ -11,7 +11,7 @@ export default function PrivacyPage() {
     <p className="privacy-eyebrow">YOUR INFORMATION</p>
     <h1>Privacy notice</h1>
     <p className="privacy-updated">Last updated 21 November 2026</p>
-    <p>Heartoid Ltd, trading as Tekoto, is responsible for the personal information collected through this UK website and its queue service. Heartoid Ltd is registered in England and Wales (company number 14102802) at 338a Regents Park Road, Office 3 and 4, London, N3 2LN. For privacy questions or requests, email <a href="mailto:info@tekoto.com?subject=Privacy%20request">info@tekoto.com</a>. This address is for correspondence, not a showroom or collection point.</p>
+    <p>Tekoto Ltd, is responsible for the personal information collected through this UK website and its queue service. Tekoto Ltd is registered in England and Wales (company number 17659072) at 82a James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE. For privacy questions or requests, email <a href="mailto:info@tekoto.com?subject=Privacy%20request">info@tekoto.com</a>. This address is for correspondence, not a showroom or collection point.</p>
 
     <h2>What we collect and why</h2>
     <ul>

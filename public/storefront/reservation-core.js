@@ -35,7 +35,7 @@ function schedule(plan='batch',paidAt=null,total=null,firstDays=7){
 }
 function terms(plan='batch',at=Date.now()){const chosen=offer(plan,at);return [
  'TEKOTO £99 RESERVATION TERMS · '+VERSION,
- 'Heartoid Ltd trading as Tekoto, company 14102802. 338a Regents Park Road, Office 3 and 4, London N3 2LN. info@tekoto.com.',
+ 'Tekoto Ltd, company 17659072. 82a James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE. info@tekoto.com.',
  'Pay £99 to reserve the Tekoto two-module system with '+chosen.label.toLowerCase()+'. The system price is '+money(chosen.total)+' including VAT. The £99 is credited once against '+(plan==='stock'?'your remaining balance':'the first 20% payment')+'; it is not an extra charge. The remaining system payments total '+money(chosen.total-DEPOSIT)+'. The van and installation are not included. UK-wide delivery starts from £250 and varies by postcode.',
  ...(plan==='batch'&&chosen.total===TOTAL?['Save £2,000. Pay the £99 reservation by 31 January 2027, UK time, to hold the £7,995 including VAT system price for seven calendar days. Complete the first product instalment by the dated deadline in your account to keep the saving. Standard price £9,995 including VAT.']:[]),
  'Estimated delivery is approximately '+chosen.days+' calendar days from your successful £99 payment. We record the estimated date and month when payment is confirmed. It is an estimate, not a guaranteed arrival date. Inspection, shipping, customs clearance and available transport can affect timing. We notify you of changes.',
@@ -66,7 +66,7 @@ function prepare(r,kind,at=Date.now(),extra={}){
  reservation_refund:['your Tekoto £99 refund is confirmed','Your £99 reservation refund has been confirmed and your reservation is closed. Your provider may take additional time to show the credit.','View my reservation','reservation']
  };
  const t=templates[kind];if(!t)throw Error('Unknown reservation email');
- r.outbox.push({kind,key,from:'Tekoto <info@tekoto.com>',to:r.email,subject:first+', '+t[0],body:g+t[1]+'\n\nTekoto',cta:t[2],destination:t[3],marketing,status:'Prepared — not sent',preparedAt:new Date(at).toISOString(),termsVersion:VERSION,footer:'Heartoid Ltd trading as Tekoto · Company 14102802\nUnsubscribe from Tekoto follow-up emails'});
+ r.outbox.push({kind,key,from:'Tekoto <info@tekoto.com>',to:r.email,subject:first+', '+t[0],body:g+t[1]+'\n\nTekoto',cta:t[2],destination:t[3],marketing,status:'Prepared — not sent',preparedAt:new Date(at).toISOString(),termsVersion:VERSION,footer:'Tekoto Ltd · Company 17659072\nUnsubscribe from Tekoto follow-up emails'});
 }
 function create(input,at=Date.now()){
  if(!input.id||!input.name?.trim()||!/^\S+@\S+\.\S+$/.test(input.email||''))throw Error('Name and email required');
