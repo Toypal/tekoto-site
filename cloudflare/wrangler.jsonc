@@ -26,7 +26,7 @@
     // Live values: Klaviyo events on, checkout open.
     "TEKOTO_CHECKOUT_OPEN": "true",
     // Card payments are paused unless this is "false" (Tekoto Ltd bank account and Stripe not ready yet).
-    "TEKOTO_PAYMENTS_PAUSED": "true",
+    "TEKOTO_PAYMENTS_PAUSED": "false",
     "TEKOTO_FUNNEL_MODE": "live"
   },
   "observability": { "enabled": true }
