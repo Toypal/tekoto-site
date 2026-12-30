@@ -1,14 +1,16 @@
 {
-  "version": "2026-12-24-v4",
+  "version": "2026-12-30-v5",
   "pages": 17,
-  "bytes": 4386888,
-  "sha256": "c37bdc280f6c4470075bebc972e24aae3b17039ba79956de8c3020740e3e523e",
-  "finalised_on": "2026-12-24",
+  "bytes": 5346573,
+  "sha256": "df5ade4e2f2e57299469ae910c8341112c450908a84ab3a2a1a4262c95331f9a",
+  "finalised_on": "2026-12-30",
   "green_cover_and_closing": true,
   "logo": "Transparent white-and-lime vector, traced from approved original logo geometry",
   "original_logo_sha256": "da2ed977aa771176c36d23d0f0d0b0ff1fdafa4429de52ce2998cdce5948ebfa",
-  "offer": "£7,995 incl VAT, save £2,000; £99 by 31 January 2027 holds the price seven calendar days; standard £9,995",
+  "offer": "£7,995 incl VAT, save £2,000 until 31 January 2027 (standard £9,995); four payments of £1,999/£1,999/£1,999/£1,998 at day 0/30/60/80, or reserve for £99 (refundable) then £1,900 within 7 days",
   "retained_links": 6,
   "optional_extra": "Optional extra: bunk bed, £620 (not included in the £7,995 price)",
-  "value_proposition": "Cover: A camper in minutes, not months. Page 3: Self-build vs professional vs Tekoto."
+  "value_proposition": "Cover: A camper in minutes, not months. Page 3: Self-build vs professional vs Tekoto.",
+  "seller": "Tekoto Ltd, company 17659072, registered office 82a James Carter Road, Mildenhall, IP28 7DE",
+  "module_photos": "Own Tekoto 3D renders on page 5 (no third-party images)"
 }
