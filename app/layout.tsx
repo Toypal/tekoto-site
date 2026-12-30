@@ -21,6 +21,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/cookie-choices.css?v=20261116-mobile-landscape" />
     <script src="/privacy-choice.js?v=20261109" />
-    <script src="/tracking.js?v=20261121-ads" defer />
+    <script src="/tracking.js?v=20261230-noauto" defer />
   </head><body>{children}</body></html>;
 }
