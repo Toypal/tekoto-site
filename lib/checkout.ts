@@ -2,6 +2,7 @@ import {ensureAccount,reservationEmailPayload} from './reservation-account';
 import {saveReservationWindow} from './reservation-offer';
 import { env } from "cloudflare:workers";
 import { sendMetaQueuePurchase } from "./meta";
+import { readOrderNow } from "./order-now";
 import { sendOwnerAlert } from "./owner-alert";
 import { ensureCustomerConfirmation } from "./customer-confirmation";
 import {ensureGoogleQueuePurchase} from './google-purchase';
@@ -66,10 +67,10 @@ export async function allocateLive(attemptId: string, provider: Provider, paymen
       await database.prepare("UPDATE promo_reservations SET status = 'paid' WHERE attempt_id = ? AND status = 'reserved'").bind(attemptId).run();
       await database.prepare("INSERT INTO live_queue_admin (queue_number, updated_at) VALUES (?, ?) ON CONFLICT DO NOTHING")
         .bind(entry.queue_number, new Date().toISOString()).run();
-      let consent = false, userAgent = "", campaignVariant = "A";
-      try { const selection = JSON.parse(attempt.selection_json); consent = selection?.marketingConsent === true; userAgent = String(selection?.userAgent || ""); campaignVariant = selection?.campaignVariant === "B" ? "B" : "A"; } catch {}
+      let consent = false, userAgent = "", campaignVariant = "A", paidPounds = 99;
+      try { const selection = JSON.parse(attempt.selection_json); consent = selection?.marketingConsent === true; userAgent = String(selection?.userAgent || ""); campaignVariant = selection?.campaignVariant === "B" ? "B" : "A"; const on = readOrderNow(selection); if (on?.amountPence) paidPounds = on.amountPence / 100; } catch {}
       let metaStatus='not_sent',metaDetail='No advertising consent; no event sent';
-      try{const received=await sendMetaQueuePurchase(attemptId,attempt.customer_email,consent,userAgent,false,campaignVariant);metaStatus=received===1?'accepted':consent?'not_configured':'consent_denied';metaDetail=received===1?'Meta events_received=1':consent?'Dataset or token is missing':'No advertising consent; no event sent';}
+      try{const received=await sendMetaQueuePurchase(attemptId,attempt.customer_email,consent,userAgent,false,campaignVariant,paidPounds);metaStatus=received===1?'accepted':consent?'not_configured':'consent_denied';metaDetail=received===1?'Meta events_received=1':consent?'Dataset or token is missing':'No advertising consent; no event sent';}
       catch(error){metaStatus='review_required';metaDetail=error instanceof Error?error.message:'Unknown transport error';console.error('Tekoto Meta Purchase delivery failed',{attemptId,message:metaDetail});}
       await database.prepare("INSERT INTO tracking_deliveries(id,attempt_id,provider,status,detail,updated_at) VALUES(?,?,'meta',?,?,?) ON CONFLICT DO NOTHING").bind(`meta-${attemptId}`,attemptId,metaStatus,metaDetail,new Date().toISOString()).run();
       let selection: Record<string, unknown> = {};

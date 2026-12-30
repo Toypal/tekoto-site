@@ -53,7 +53,7 @@
         dispatching=true;
         try{
           if(data.openaiOrderId && !read('tekoto-openai-'+data.openaiOrderId) && await tracker.adsPurchase?.(data.openaiOrderId))mark('tekoto-openai-'+data.openaiOrderId);
-          const result=await tracker.queuePurchase({skip_google:read(googleKey),skip_meta:read(metaKey),purchase_transport:data.googlePurchaseManaged===true?'server':'browser',campaign_variant:data.campaignVariant==='B'?'B':'A',experiment_id:'spring-message-v1',currency:'GBP',value:99,transaction_id:attempt,event_id:`tekoto-queue-${attempt}`},()=>mark(googleKey));
+          const result=await tracker.queuePurchase({skip_google:read(googleKey),skip_meta:read(metaKey),purchase_transport:data.googlePurchaseManaged===true?'server':'browser',campaign_variant:data.campaignVariant==='B'?'B':'A',experiment_id:'spring-message-v1',currency:'GBP',value:(data.paidPence?data.paidPence/100:99),transaction_id:attempt,event_id:`tekoto-queue-${attempt}`},()=>mark(googleKey));
           // Google only marks the browser callback, never Meta or a shared queue.
           // Server collection has a separate durable delivery record.
           if(result.metaQueued)mark(metaKey);

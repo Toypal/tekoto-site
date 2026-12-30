@@ -6,7 +6,7 @@ async function sha256(value: string): Promise<string> {
 }
 
 // Purchase is emitted only after a payment provider has confirmed the £99 payment.
-export async function sendMetaQueuePurchase(attemptId: string, email: string, consent: boolean, userAgent: string, test = false, campaignVariant = "A"): Promise<number> {
+export async function sendMetaQueuePurchase(attemptId: string, email: string, consent: boolean, userAgent: string, test = false, campaignVariant = "A", valuePounds = 99): Promise<number> {
   if (!consent || !env.META_TEKOTO_PIXEL_ID || !env.META_TEKOTO_CAPI_TOKEN) return 0;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 3000);
@@ -24,7 +24,7 @@ export async function sendMetaQueuePurchase(attemptId: string, email: string, co
           action_source: "website",
           event_source_url: "https://tekoto.com/checkout-result",
           user_data: { em: [await sha256(email.trim().toLowerCase())], client_user_agent: userAgent },
-          custom_data: { currency: "GBP", value: test ? 1 : 99, order_id: attemptId, campaign_variant: campaignVariant === "B" ? "B" : "A", experiment_id: "spring-message-v1", ...(test ? { test_mode: true } : {}) },
+          custom_data: { currency: "GBP", value: test ? 1 : valuePounds, order_id: attemptId, campaign_variant: campaignVariant === "B" ? "B" : "A", experiment_id: "spring-message-v1", ...(test ? { test_mode: true } : {}) },
         }],
       }),
     });

@@ -1,3 +1,4 @@
+import {readOrderNow} from './order-now';
 import {env} from 'cloudflare:workers';
 
 const measurementId='G-35WEBWHDRC';
@@ -14,7 +15,7 @@ export function googlePurchasePayload(attemptId:string,selection:Record<string,u
  if(selection.analyticsConsent!==true)throw Error('Analytics consent was not recorded');
  if(!/^\d{1,20}\.\d{1,20}$/.test(ctx?.clientId||''))throw Error('Google client ID was not recorded');
  const paid=Date.parse(paidAt);if(!Number.isFinite(paid)||paid>Date.now()+60000||Date.now()-paid>72*60*60*1000)throw Error('Payment is outside Google’s 72-hour recovery window');
- return {client_id:ctx!.clientId,timestamp_micros:paid*1000,consent:{ad_user_data:selection.marketingConsent===true?'GRANTED':'DENIED',ad_personalization:selection.marketingConsent===true?'GRANTED':'DENIED'},events:[{name:'purchase',params:{transaction_id:attemptId,currency:'GBP',value:99,session_id:ctx?.sessionId||String(Math.floor(paid/1000)),engagement_time_msec:1,page_location:'https://tekoto.com/checkout-result',campaign_variant:selection.campaignVariant==='B'?'B':'A',experiment_id:'spring-message-v1',items:[{item_id:'tekoto-queue-place',item_name:'Tekoto refundable queue place',price:99,quantity:1}]}}]};
+ return {client_id:ctx!.clientId,timestamp_micros:paid*1000,consent:{ad_user_data:selection.marketingConsent===true?'GRANTED':'DENIED',ad_personalization:selection.marketingConsent===true?'GRANTED':'DENIED'},events:[{name:'purchase',params:{transaction_id:attemptId,currency:'GBP',value:(readOrderNow(selection as Record<string,unknown>)?.amountPence??9900)/100,session_id:ctx?.sessionId||String(Math.floor(paid/1000)),engagement_time_msec:1,page_location:'https://tekoto.com/checkout-result',campaign_variant:selection.campaignVariant==='B'?'B':'A',experiment_id:'spring-message-v1',items:[{item_id:'tekoto-queue-place',item_name:'Tekoto refundable queue place',price:99,quantity:1}]}}]};
 }
 async function googleRequest(body:unknown,validate:boolean){
  if(!env.GA4_API_SECRET)throw Error('Google server-side key is not configured');
