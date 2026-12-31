@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-30-v5",
+  "version": "2026-12-31-v6",
   "pages": 17,
-  "bytes": 5346573,
-  "sha256": "df5ade4e2f2e57299469ae910c8341112c450908a84ab3a2a1a4262c95331f9a",
-  "finalised_on": "2026-12-30",
+  "bytes": 5343384,
+  "sha256": "eceb99b37c2b7688618e3474f4e58880a8a2857507372c0b60d09e7129309a4c",
+  "finalised_on": "2026-12-31",
   "green_cover_and_closing": true,
   "logo": "Transparent white-and-lime vector, traced from approved original logo geometry",
   "original_logo_sha256": "da2ed977aa771176c36d23d0f0d0b0ff1fdafa4429de52ce2998cdce5948ebfa",
