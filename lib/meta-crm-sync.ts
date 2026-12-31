@@ -31,10 +31,18 @@ async function getCursor(db: D1Database): Promise<string> {
 }
 
 export async function syncKlaviyoProfilesToMeta(env: Env): Promise<{ checked: number; sent: number; error?: string }> {
+  if (!env.DB) return { checked: 0, sent: 0, error: 'no database' };
+  await ensureTable(env.DB);
+  const r = await runSync(env).catch(e => ({ checked: 0, sent: 0, error: String(e).slice(0, 300) }));
+  const at = new Date().toISOString();
+  await env.DB.prepare("INSERT OR REPLACE INTO meta_crm_sync (id, kind, sent_at, status, detail) VALUES ('lastrun','lastrun',?,?,?)").bind(at, r.error ? 'error' : 'ok', JSON.stringify(r)).run();
+  return r;
+}
+
+async function runSync(env: Env): Promise<{ checked: number; sent: number; error?: string }> {
   if (env.TEKOTO_META_CRM_SYNC === 'off') return { checked: 0, sent: 0, error: 'switched off' };
-  if (!env.TEKOTO_KLAVIYO_API_KEY || !env.META_TEKOTO_CAPI_TOKEN || !env.DB) return { checked: 0, sent: 0, error: 'missing settings' };
+  if (!env.TEKOTO_KLAVIYO_API_KEY || !env.META_TEKOTO_CAPI_TOKEN) return { checked: 0, sent: 0, error: 'missing settings' };
   const db = env.DB;
-  await ensureTable(db);
   const cursor = await getCursor(db);
   const url = new URL('https://a.klaviyo.com/api/profiles');
   url.searchParams.set('filter', `greater-than(created,${cursor})`);
