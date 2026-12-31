@@ -3,6 +3,7 @@
   // Every push to main on GitHub deploys straight to the live site.
   "name": "tekoto-test",
   "main": "../dist/server/index.js",
+  "triggers": { "crons": ["*/5 * * * *"] },
   "compatibility_date": "2026-05-15",
   "compatibility_flags": ["nodejs_compat"],
   "no_bundle": true,

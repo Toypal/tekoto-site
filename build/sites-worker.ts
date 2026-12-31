@@ -4,6 +4,7 @@ import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 import {dispatchFunnel} from '../lib/email-funnel';
+import {syncKlaviyoProfilesToMeta} from '../lib/meta-crm-sync';
 
 
 const swap = (html:string, from:string, to:string) => { if (!html.includes(from)) throw new Error('van fit page: missing '+from.slice(0,40)); return html.replace(from, to); };
@@ -21,6 +22,10 @@ const vanFitPage = [
 ].reduce((html, [from, to]) => swap(html, from, to), storefront);
 
 export default {
+  // Replaces Zapier: new Klaviyo profiles -> Meta CRM 'Subscribed' lead stage, every 5 minutes.
+  async scheduled(_event: ScheduledController, env: Cloudflare.Env, ctx: ExecutionContext) {
+    ctx.waitUntil(syncKlaviyoProfilesToMeta(env as any).then(r=>console.info('Tekoto meta crm sync',r)).catch(e=>console.error('Tekoto meta crm sync failed',String(e))));
+  },
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const url = new URL(request.url);
     // One address for search engines: www goes to tekoto.com (page loads only, so form posts are untouched).
